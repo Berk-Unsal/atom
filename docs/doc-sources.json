@@ -2553,6 +2553,14 @@
     "docs/assets/desktop-macos-files-ci.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact-source complete configured macOS file-panel evidence on arm64/Intel, with separate Print receipts; physical/minimum-OS/signing/performance/rights limits remain separate."
+    },
+    "docs/desktop-runtime-qualification.md": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Scoped supported-runtime regression and source-specific qualification; dirty diagnostics and old runtime receipts do not imply a fresh candidate or public release acceptance."
+    },
+    "docs/assets/desktop-worker-runtime-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Scoped supported-runtime regression and source-specific qualification; dirty diagnostics and old runtime receipts do not imply a fresh candidate or public release acceptance."
     }
   }
 }

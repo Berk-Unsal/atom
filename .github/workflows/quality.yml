@@ -153,6 +153,9 @@ jobs:
       - name: Native macOS smoke
         if: runner.os == 'macOS'
         run: npm run test:native --prefix desktop
+      - name: Native macOS system-launch lifecycle
+        if: runner.os == 'macOS'
+        run: npm run test:lifecycle-system-launch --prefix desktop
       - name: Native Ubuntu X11 smoke
         if: runner.os == 'Linux'
         run: xvfb-run -a dbus-run-session -- npm run test:native --prefix desktop

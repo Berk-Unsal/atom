@@ -139,6 +139,7 @@ Checks:
 npm test --prefix desktop
 npm run test:runtime --prefix desktop
 npm run test:native --prefix desktop
+npm run test:lifecycle-system-launch --prefix desktop # macOS SDK second launch through AppKit
 npm run test:dev-loop --prefix desktop
 npm test --prefix frontend-react
 npm run lint --prefix frontend-react
@@ -155,6 +156,17 @@ verify bad binary/pack rejection, check credential/generation/port rotation and
 parent-EOF listener cleanup. Tests use only their owned child PIDs and isolated
 profiles/resources. Native dialog confirmation is stubbed for menu automation;
 the project-file suite below separately exercises the approved-file workflow.
+
+The additional macOS system-launch lifecycle uses public `NSWorkspace` to open
+a distinct second instance of this checkout's SDK with the same private profile.
+It checks that the second process exits and the original window, child and
+generation survive with actual focus within the existing five-second limit.
+The default direct-executable lifecycle test remains in place, with separate
+receipts for both modes. The helper filters its environment, requires the exact
+owned SDK/workspace/profile and never changes production activation logic,
+personal settings or accessibility permissions. ARM qualification runs in
+Quality; Intel qualification runs in the package matrix. The test helper is
+excluded from production bundles.
 
 These checks do not qualify production packaging, RF accuracy or native print actions. The security suite adds hostile origins, main/subframe navigation, popups, redirects, Chromium drag events, imported project text, stored report bytes and the isolated report surface; CI also requests the private API as another OS user without a token. Follow
 `docs/active-issues-goal-plan.md` for the remaining issue acceptance gates.

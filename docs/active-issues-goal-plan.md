@@ -7,6 +7,8 @@ Current delivery: all fourteen macOS/Linux work packages have implementation PRs
 
 ## Goal and completion rule
 
+Current focus follow-up: the existing production handler passes a local second launch through public macOS `NSWorkspace` while direct-executable launch still fails. An additional guarded system-launch lifecycle mode retains the default direct test, original focus/exit waits and complete recovery assertions. [Diagnostic scope and pending committed-source proof](desktop-runtime-qualification.md#local-focus-investigation--retained-failure) preserve the separate launch paths and minimum-OS/release limits.
+
 Current memory follow-up: a bounded per-load string-sharing candidate preserves every full-pack snapshot while reducing median retained Go heap by 21.84% in five alternating local prototype pairs. Median loader time increases by 3.31%; this is not a startup-speed claim. [Raw comparison and pending native qualification](desktop-production-qualification.md#retained-metadata-candidate--2026-11-30) keep the original whole-app/startup/RF budgets and external gates unchanged.
 
 Resolve as many of the active issues as their acceptance criteria and available evidence permit. Aim to complete all fourteen remaining macOS/Linux desktop work packages (#149–#162), then the parent tracker #147. Keep Windows #163 deferred and the four RF research issues #87–#90 evidence-gated. This is an execution plan, not a promise of public desktop support or physical RF accuracy.

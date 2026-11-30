@@ -1,0 +1,114 @@
+{
+  "recorded": "2026-11-30",
+  "scope": "Temporary local SDK diagnostics with original production activation code. c17555a host/test source and separately recorded 48190b8 Go/UI resources; not the changed-Go candidate, production bundle, minimum-OS or release acceptance. The diagnostic launcher initially returned before the second app had terminated; permanent qualification separately requires its observed exit.",
+  "second_launch_observation": {
+    "source_commit": "c17555a76741469e50397c11b9d13169570a1f12",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "scope": "Owned SDK diagnostic: original production handler, second launch through NSWorkspace activates=true with an exact app/executable guard and private profile. No input, TCC or personal settings change. Not clean-machine or changed-Go qualification.",
+    "case": "launch-services-second",
+    "workspaceLaunch": {
+      "active": false,
+      "executable_verified": true,
+      "hidden": false,
+      "pid": 39421,
+      "terminated": false
+    },
+    "resource_build_commit": "48190b81187bd4bf59ce81ca86861d6bea87988b",
+    "initial": {
+      "visible": true,
+      "minimized": false,
+      "focused": false,
+      "app_active": false,
+      "app_hidden": false
+    },
+    "nativePolicy": {
+      "activation_policy": 0,
+      "active": false,
+      "hidden": false,
+      "pid": 39403
+    },
+    "result": "PASS",
+    "runtime": "44.11.6",
+    "trace": [
+      {
+        "event": "window-minimize",
+        "ms": 85,
+        "visible": false,
+        "minimized": true,
+        "focused": false,
+        "app_hidden": true,
+        "app_active": false
+      },
+      {
+        "event": "app-did-become-active",
+        "ms": 488,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "app-browser-window-focus",
+        "ms": 490,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-focus",
+        "ms": 490,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-show",
+        "ms": 501,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      }
+    ]
+  },
+  "full_lifecycle": {
+    "source_commit": "c17555a76741469e50397c11b9d13169570a1f12",
+    "resource_build_commit": "48190b81187bd4bf59ce81ca86861d6bea87988b",
+    "scope": "Temporary local full lifecycle driver; original production handler and all assertions/waits, only second launch uses NSWorkspace. Not changed-Go or clean-machine acceptance.",
+    "workspaceLaunch": {
+      "active": true,
+      "executable_verified": true,
+      "hidden": false,
+      "pid": 39601,
+      "terminated": false
+    },
+    "result": "PASS",
+    "cleanViteWithoutDist": true,
+    "repeatedLaunchFocusedExistingHost": true,
+    "crashRequiredExplicitRecovery": true,
+    "generationRotated": true,
+    "canceledStoredHtmlPreservedBytesWithoutRendering": true,
+    "sameProfileRelaunchAfterHostDeath": true,
+    "missingSidecarKeptUsableWindow": true,
+    "abruptHostDeath": {
+      "childExited": true,
+      "listenerClosed": true,
+      "milliseconds": 69
+    }
+  }
+}

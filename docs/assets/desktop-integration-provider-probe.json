@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-11-30T18:04:06.358Z",
+  "source_commit": "900382a34bb3184ca2aa8f668d21022719c89330",
+  "source_dirty": false,
+  "resource_build_commit": "900382a34bb3184ca2aa8f668d21022719c89330",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "tile": "https://tile.openstreetmap.org/12/2421/1552.png",
+  "fixture": "production host with a test-only additional deny rule allowing exactly this OSM tile; all other grid images blocked before renderer startup",
+  "initial": {
+    "sent": [
+      {
+        "user_agent": "A.T.O.M/0.13.1 (+https://github.com/Berk-Unsal/atom)",
+        "referer": null,
+        "origin": null,
+        "authorization_present": false,
+        "cache_control": null
+      }
+    ],
+    "completed": [
+      {
+        "status": 200,
+        "from_cache": false,
+        "cache_control": [
+          "max-age=97153, stale-while-revalidate=604800, stale-if-error=604800"
+        ],
+        "expires": [
+          "Tue, 01 Dec 2026 14:00:02 GMT"
+        ],
+        "etag": [
+          "\"dbe9d847c37f940e944cf2502f2b7183\""
+        ],
+        "content_type": [
+          "image/png"
+        ]
+      }
+    ]
+  },
+  "after_relaunch": {
+    "sent": [
+      {
+        "user_agent": "A.T.O.M/0.13.1 (+https://github.com/Berk-Unsal/atom)",
+        "referer": null,
+        "origin": null,
+        "authorization_present": false,
+        "cache_control": null
+      }
+    ],
+    "completed": [
+      {
+        "status": 200,
+        "from_cache": true,
+        "cache_control": [
+          "max-age=97153, stale-while-revalidate=604800, stale-if-error=604800"
+        ],
+        "expires": [
+          "Tue, 01 Dec 2026 14:00:02 GMT"
+        ],
+        "etag": [
+          "\"dbe9d847c37f940e944cf2502f2b7183\""
+        ],
+        "content_type": [
+          "image/png"
+        ]
+      }
+    ]
+  },
+  "normal_native_cache_reused_after_relaunch": true,
+  "no_pan_zoom_or_area_prefetch": true,
+  "result": "PASS"
+}

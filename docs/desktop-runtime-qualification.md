@@ -1,6 +1,6 @@
 # Supported Electron runtime refresh — 2026-11-30
 
-Status: the supported 44.11.6 runtime and initial-asset fix pass twelve hosted Quality jobs, native/package/install workflows and eighty startup launches. All 132 RF pairs match exactly. Original performance limits, local focus and external release/rights/minimum-OS/physical-output acceptance remain open. Historical blocked-asset and archive failures retain their original source/runtime scope below.
+Status: original host-fix `5a94707` passed twelve Quality jobs in its recorded scope. Latest integrated execution `73d34d3` passes native/package/install workflows, eighty startups and 132 exact RF pairs; Quality is 11/12 because Mac warm Go misses 5 s. Original performance limits, launch-history uncertainty and external release/rights/minimum-OS/physical-output acceptance remain open. Historical blocked-asset/archive failures retain their original source/runtime scope.
 
 The production host stays on the supported Electron 44 release line and pins 44.11.6. The [44.11.5 release](https://github.com/electron/electron/releases/tag/v44.11.5) fixes non-network Worker requests bypassing `protocol.handle()` and `webRequest`; [upstream change #55825](https://github.com/electron/electron/pull/55825) restores proxying of Worker script and subresource factories. The current patch also includes the [44.11.6 fixes](https://github.com/electron/electron/releases/tag/v44.11.6). Official release assets exist for all three existing targets. No major framework/Go/frontend upgrade or new support target is introduced.
 

@@ -27,10 +27,28 @@ function externalURL(raw) {
   } catch { return null; }
 }
 
-function allowRendererRequest(details, contents, devServer = "") {
+function initialAssetRequest(details, contents) {
+  if (details.method !== "GET" || !["script", "stylesheet"].includes(details.resourceType) || !isAppURL(details.url)) return false;
+  try {
+    const frame = details.frame;
+    if (!frame || frame !== contents.mainFrame || !["", "about:blank"].includes(frame.url)) return false;
+    const url = new URL(details.url);
+    const extension = details.resourceType === "script" ? "js" : "css";
+    return !url.search && !url.hash && new RegExp(`^/assets/[A-Za-z0-9_-]+\\.${extension}$`).test(url.pathname);
+  } catch { return false; }
+}
+
+function allowRendererRequest(details, contents, devServer = "", initialDocumentPending = false) {
   if (!contents || contents.isDestroyed() || details.webContentsId !== contents.id) return false;
   if (details.resourceType === "mainFrame") return isTrustedDocument(details.url);
-  if (["subFrame", "object"].includes(details.resourceType) || !isTrustedDocument(contents.getURL())) return false;
+  if (["subFrame", "object"].includes(details.resourceType)) return false;
+  const documentURL = contents.getURL();
+  if (!isTrustedDocument(documentURL)) {
+    // Chromium can request an entry bundle before the initial app
+    // document commits. Only the host's pending loadURL(app://atom/) may
+    // permit its fixed scripts/styles from the still-uncommitted main frame.
+    return initialDocumentPending === true && ["", "about:blank"].includes(documentURL) && initialAssetRequest(details, contents);
+  }
   if (!details.frame || details.frame !== contents.mainFrame) return false;
   if (isAppURL(details.url)) return true;
   try {

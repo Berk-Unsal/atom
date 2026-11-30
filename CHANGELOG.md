@@ -31,6 +31,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Fixed
 
+- Allow the owned main frame to fetch fixed bundled JS/CSS during the host's initial app navigation while its document is still uncommitted, addressing the captured early-entry-script rejection without granting API or native authority.
+
 - Patch the desktop runtime to Electron 44.11.6 so custom-scheme Worker requests reach the existing native routing guard, with a real-runtime regression for the denied Worker context.
 
 - Preserve uncached legacy Scenario bytes during recovery compaction and retain rerun flags after cache eviction, preventing native file baselines from becoming dirty after later recovery reads.

@@ -6,7 +6,7 @@ const { isAppURL, isTrustedDocument } = require("./policy.cjs");
 // a request, throw into the request callback or grow with repeated denials.
 function createRequestDiagnostics(record) {
   let remaining = 10;
-  return function rejected(details, contents) {
+  return function rejected(details, contents, initialDocumentPending = false) {
     if (!remaining) return false;
     try {
       if (!["script", "stylesheet"].includes(details.resourceType) || !isAppURL(details.url)) return false;
@@ -16,9 +16,13 @@ function createRequestDiagnostics(record) {
       const live = Boolean(contents && !contents.isDestroyed());
       const frame = details.frame, main = live ? contents.mainFrame : null;
       const both = Boolean(frame && main);
+      const documentURL = live ? contents.getURL() : undefined;
       record({ resource_type: details.resourceType, contents_live: live,
         owned_contents: Boolean(live && details.webContentsId === contents.id),
-        document_trusted: Boolean(live && isTrustedDocument(contents.getURL())),
+        document_trusted: Boolean(live && isTrustedDocument(documentURL)),
+        initial_document_pending: initialDocumentPending === true,
+        document_uncommitted: Boolean(live && ["", "about:blank"].includes(documentURL)),
+        frame_document_uncommitted: Boolean(frame && ["", "about:blank"].includes(frame.url)),
         frame_present: Boolean(frame), frame_matches_main: Boolean(both && frame === main),
         frame_document_trusted: Boolean(frame && isTrustedDocument(frame.url)),
         main_document_trusted: Boolean(main && isTrustedDocument(main.url)),

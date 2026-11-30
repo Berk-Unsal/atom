@@ -79,9 +79,10 @@ async function launch() {
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   const observeRejectedRequest = createRequestDiagnostics((fields) => logs.record("host", "renderer-request-blocked", fields));
+  let initialDocumentPending = false;
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
-    const blocked = !allowRendererRequest(details, window?.webContents, devServer);
-    if (blocked) observeRejectedRequest(details, window?.webContents);
+    const blocked = !allowRendererRequest(details, window?.webContents, devServer, initialDocumentPending);
+    if (blocked) observeRejectedRequest(details, window?.webContents, initialDocumentPending);
     callback({ cancel: blocked });
   });
   const registryFile = path.join(storage.runtime, "datasets.json");
@@ -206,7 +207,9 @@ async function launch() {
   // Start readiness before the renderer's early fetches; errors leave the UI
   // available with a bounded failure response instead of an exception dialog.
   backend.start().catch(() => {});
-  await window.loadURL(`${APP_ORIGIN}/`);
+  initialDocumentPending = true;
+  try { await window.loadURL(`${APP_ORIGIN}/`); }
+  finally { initialDocumentPending = false; }
   if (window && !window.isDestroyed() && !quitting) backend.setUIReady(true);
 }
 

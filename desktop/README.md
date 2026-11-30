@@ -5,9 +5,13 @@ This is the local Electron host developed through #149–#157. It launches the e
 Electron 44.7.0; this host pins the supported 44.11.6 runtime, retaining the
 [compromised-certificate mitigation](https://github.com/advisories/GHSA-jr5w-w6x2-84p9)
 and the [custom-scheme Worker interception fix](https://github.com/electron/electron/releases/tag/v44.11.5).
-The native regression observes the unchanged production request predicate receiving
+The native regression observes the production request predicate receiving
 and rejecting an unassociated Worker request. [Runtime qualification](../docs/desktop-runtime-qualification.md)
 keeps the earlier runtime proofs and fresh verification separate.
+Native smoke also gates the initial app navigation behind a real blank document
+to verify fixed-asset loading without native authority. The same existing file
+must then be refused to a Worker after navigation settles. Fixture assets and
+navigation gates stay outside public bundles.
 Native qualification of this production host is additive; the disposable host in
 `spike/` remains historical evidence and is not imported by this host.
 
@@ -47,6 +51,12 @@ stable `app://atom` route; host-only per-launch credentials travel to the owned
 dynamic-loopback child over inherited pipes. A non-secret client header prevents
 passive asset requests from becoming API calls. Imported report HTML never gets
 native capabilities. The host-only isolated report surface uses a separate temporary session, disabled scripts, no preload/opener/network and a bounded in-memory HTML route; the report integration connects user-approved Save/Print/PDF actions to it. See [the security boundary](SECURITY.md).
+
+The host's initial app navigation permits the same owned main frame to GET
+fixed bundled JS/CSS before its document commits. That private allowance ends
+when the load settles; API and native-capability checks still require the
+trusted document. Hosted qualification of this initial-asset fix is recorded
+separately in the [runtime work record](../docs/desktop-runtime-qualification.md).
 
 Choose **Help → Restart planning service…** for explicit recovery after a crash
 or when restarting an active service. Cancel leaves the current process alone.
@@ -407,7 +417,8 @@ and nonregular files are rejected without repairing or overwriting them.
 
 If the request guard rejects a bundled script/style, the host records at most
 ten `renderer-request-blocked` events per process with boolean document/frame
-ownership facts. These contain no URL, filename, request content or frame IDs;
+ownership facts, including whether the host's initial navigation is pending and
+whether documents are still empty/about:blank. These contain no URL, filename, request content or frame IDs;
 the guard decision is unchanged. This helps diagnose blank startup without
 retrying navigation or relaxing the request boundary.
 

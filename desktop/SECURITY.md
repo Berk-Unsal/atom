@@ -62,6 +62,15 @@ only approved tile origins can supply remote images. Chromium can create a
 has no preload, and cannot fetch scripts/API/assets through the main frame's
 session authority. Untrusted HTML is never inserted in the application's DOM.
 
+During only the host's initial `loadURL(app://atom/)`, the same owned main frame
+may fetch fixed `assets/<name>.js` scripts and `assets/<name>.css` styles with
+GET while both native document URLs are empty/about:blank. Chromium can issue
+these requests before committing the app document. The host clears this private
+pending-navigation state when that load settles. Queries, fragments, nested
+paths, API/other resource types and unassociated/foreign frames remain denied
+in this state. IPC still independently requires the committed trusted document;
+loading bootstrap code grants no native or private-API authority.
+
 Native navigation handlers deny replacement, redirects, subframes, webviews
 and new windows, while `navigateOnDragDrop` is disabled. Only the trusted main
 document can offer HTTPS links to the system browser. A report or foreign

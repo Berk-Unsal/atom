@@ -160,9 +160,17 @@ func (f feature) IDOrIndex(index int) string {
 }
 
 func (f feature) StringProperties() map[string]string {
+	return f.stringProperties(nil)
+}
+
+func (f feature) stringProperties(intern func(string) string) map[string]string {
 	tags := make(map[string]string, len(f.Properties))
 	for key, value := range f.Properties {
-		tags[strings.ToLower(key)] = strings.ToLower(toString(value))
+		key, text := strings.ToLower(key), strings.ToLower(toString(value))
+		if intern != nil {
+			key, text = intern(key), intern(text)
+		}
+		tags[key] = text
 	}
 	return tags
 }

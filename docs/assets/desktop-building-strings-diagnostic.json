@@ -1,0 +1,298 @@
+{
+  "recorded": "2026-11-30",
+  "source_commit": "c17555a76741469e50397c11b9d13169570a1f12",
+  "source_dirty": true,
+  "reference": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "kernel": "27.2.0",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "memory_bytes": 25769803776,
+    "node": "v24.22.3"
+  },
+  "scope": "Dirty local diagnostic only. Exact canonical full-pack snapshot preservation and retained Go heap; not whole-tree idle RSS, native startup, RF HTTP timing or supported-machine acceptance.",
+  "baseline_commit": "c17555a76741469e50397c11b9d13169570a1f12",
+  "candidate_files": {
+    "backend-go/raytracer/building_index.go": "86a91cfbd638f5fe84016dd01e520de0089ebf581301a9e9a127384dcccf40fb",
+    "backend-go/raytracer/geometry.go": "789140319289234a29cd8811c0ae6a3cae8d5a462e7c0f9fbf218a99f3f2dbf0",
+    "backend-go/raytracer/building_strings.go": "71ae4fc8b9da402dcbf00e04399bdb5eb6b6dfa0b76fb857d5988d5e2e85ae88"
+  },
+  "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+  "pool": {
+    "max_entries": 4096,
+    "max_string_bytes": 128,
+    "lifetime": "one building-file load; maps and values are preserved when the table is full"
+  },
+  "comparison": {
+    "scope": "Local diagnostic: five alternating full-pack baseline/candidate pairs; same Go 1.26.11 and pack. Candidate is an uncommitted prototype, not a clean native performance qualification. Each new process loads and validates the full pack; no RF scope or dataset changes.",
+    "baseline_commit": "c17555a76741469e50397c11b9d13169570a1f12",
+    "candidate_dirty": true,
+    "pairs": [
+      {
+        "index": 0,
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "allocated_bytes": 619012384,
+          "allocations": 19176231,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371369464,
+          "load_ms": 1761.375875,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 619730296,
+          "allocations": 19180426,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247856,
+          "load_ms": 1819.642,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 1,
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "allocated_bytes": 619733800,
+          "allocations": 19180423,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247680,
+          "load_ms": 1799.043042,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "baseline": {
+          "allocated_bytes": 619011232,
+          "allocations": 19176225,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371370200,
+          "load_ms": 1758.476292,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 2,
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "allocated_bytes": 619017088,
+          "allocations": 19176248,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371375352,
+          "load_ms": 1769.096708,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 619731464,
+          "allocations": 19180414,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247920,
+          "load_ms": 1806.770542,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 3,
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "allocated_bytes": 619738104,
+          "allocations": 19180421,
+          "buildings": 161784,
+          "gc_cycles": 16,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290253048,
+          "load_ms": 1822.603209,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "baseline": {
+          "allocated_bytes": 619017968,
+          "allocations": 19176290,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371377048,
+          "load_ms": 1761.865875,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 4,
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "allocated_bytes": 619015184,
+          "allocations": 19176249,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371371496,
+          "load_ms": 1758.559,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 619734744,
+          "allocations": 19180397,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247552,
+          "load_ms": 1840.807167,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      }
+    ],
+    "kernel": "27.2.0",
+    "machine": "arm64",
+    "baseline_binary_sha256": "0552482d1694dce1292c85d5ef0633da65f4396b16f69357849d95fb3536c613",
+    "candidate_binary_sha256": "b9ca79c8e28643b2315793ce40e1c8b03905c5ab0f9ee1d88f2b838f40d43c66"
+  },
+  "capacity_sweep": {
+    "scope": "Local dirty-prototype cache-capacity sweep, two alternating rounds; diagnostic only, not native acceptance. Full source values remain preserved even when the table is full.",
+    "rounds": [
+      {
+        "256": {
+          "allocated_bytes": 619060824,
+          "allocations": 19176543,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 294745880,
+          "load_ms": 1823.592458,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "1024": {
+          "allocated_bytes": 619196256,
+          "allocations": 19177313,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 291529760,
+          "load_ms": 1825.858459,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "baseline": {
+          "allocated_bytes": 619014608,
+          "allocations": 19176255,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371370024,
+          "load_ms": 1747.049167,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 619737728,
+          "allocations": 19180430,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290252264,
+          "load_ms": 1805.14075,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "256": {
+          "allocated_bytes": 619058312,
+          "allocations": 19176549,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 294745736,
+          "load_ms": 1824.210333,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "1024": {
+          "allocated_bytes": 619196960,
+          "allocations": 19177340,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 291530640,
+          "load_ms": 1817.836541,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 619737592,
+          "allocations": 19180436,
+          "buildings": 161784,
+          "gc_cycles": 16,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290252840,
+          "load_ms": 1824.270833,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "baseline": {
+          "allocated_bytes": 619013728,
+          "allocations": 19176243,
+          "buildings": 161784,
+          "gc_cycles": 13,
+          "go": "go1.26.11",
+          "live_heap_bytes": 371371528,
+          "load_ms": 1775.012625,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      }
+    ]
+  }
+}

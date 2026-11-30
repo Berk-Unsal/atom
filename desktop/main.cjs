@@ -24,6 +24,7 @@ const { DatasetRegistry } = require("./lib/dataset-registry.cjs");
 const { registerDatasets } = require("./lib/dataset-bridge.cjs");
 const { activateDataset } = require("./lib/dataset-activation.cjs");
 const { DiagnosticLogs, safeReason } = require("./lib/diagnostic-logs.cjs");
+const { createRequestDiagnostics } = require("./lib/request-diagnostics.cjs");
 const { createDiagnosticActions, notifyRuntime } = require("./lib/diagnostic-actions.cjs");
 
 const resources = app.isPackaged ? process.resourcesPath : path.resolve(process.env.ATOM_DESKTOP_TEST_RESOURCES || path.join(__dirname, "build/resources"));
@@ -77,8 +78,11 @@ async function launch() {
   session.defaultSession.setUserAgent(`A.T.O.M/${info.version} (+https://github.com/Berk-Unsal/atom)`);
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
+  const observeRejectedRequest = createRequestDiagnostics((fields) => logs.record("host", "renderer-request-blocked", fields));
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
-    callback({ cancel: !allowRendererRequest(details, window?.webContents, devServer) });
+    const blocked = !allowRendererRequest(details, window?.webContents, devServer);
+    if (blocked) observeRejectedRequest(details, window?.webContents);
+    callback({ cancel: blocked });
   });
   const registryFile = path.join(storage.runtime, "datasets.json");
   datasets = new DatasetRegistry({ settings, packsRoot: storage.packs, registryFile, bundledRoot: path.join(resources, "data-pipeline"),

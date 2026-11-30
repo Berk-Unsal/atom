@@ -405,6 +405,12 @@ Host and backend lifecycle records are separate JSONL files (`host.log` and
 Directories are private 0700 and files 0600; symlinks, hardlinks, shared modes
 and nonregular files are rejected without repairing or overwriting them.
 
+If the request guard rejects a bundled script/style, the host records at most
+ten `renderer-request-blocked` events per process with boolean document/frame
+ownership facts. These contain no URL, filename, request content or frame IDs;
+the guard decision is unchanged. This helps diagnose blank startup without
+retrying navigation or relaxing the request boundary.
+
 If the configured log directory cannot be used, the logger makes one private
 `atom-support-logs-*` directory in the OS temporary directory. Open Logs selects
 that fallback, even if logging switches after launch. It is retained for manual

@@ -14354,5 +14354,63 @@
       "owned_cleanup": true
     },
     "fixture_development": "The first gate held renderer initialization too early and Electron.launch timed out before policy observations. Those setup attempts are excluded from the before/current boundary comparison; the corrected fixture loads a real blank document first."
+  },
+  "local_permanent_regression": {
+    "source_commit": "48190b81187bd4bf59ce81ca86861d6bea87988b",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "rf_posts": [],
+    "scope": "Controlled real Electron SDK: actual main/router/guard, real blank document and a test-side app navigation gate. One harmless private asset; no fabricated frame URL or policy result. Not a performance/installed-app acceptance run.",
+    "resource_build_commit": "48190b81187bd4bf59ce81ca86861d6bea87988b",
+    "electron": "44.11.6",
+    "native": {
+      "document_uncommitted": true,
+      "frame_uncommitted": true,
+      "sandboxed": true
+    },
+    "capability": "bridge-absent",
+    "renderer": {
+      "node": "undefined",
+      "process": "undefined"
+    },
+    "asset": {
+      "outcome": "loaded",
+      "marker": true
+    },
+    "guard": [
+      {
+        "allowed": true,
+        "pending": true,
+        "owned": true,
+        "frame_present": true,
+        "same_frame": true,
+        "document_uncommitted": true,
+        "frame_uncommitted": true
+      },
+      {
+        "allowed": false,
+        "pending": false,
+        "owned": false,
+        "frame_present": false,
+        "same_frame": false,
+        "document_uncommitted": false,
+        "frame_uncommitted": false
+      }
+    ],
+    "committed_app_usable": true,
+    "worker": {
+      "outcome": "error"
+    },
+    "initial_navigation_cleared": true,
+    "result": "PASS",
+    "owned_cleanup": true
   }
 }

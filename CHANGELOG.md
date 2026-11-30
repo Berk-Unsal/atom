@@ -29,6 +29,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Fixed
 
+- Patch the desktop runtime to Electron 44.11.6 so custom-scheme Worker requests reach the existing native routing guard, with a real-runtime regression for the denied Worker context.
+
 - Preserve uncached legacy Scenario bytes during recovery compaction and retain rerun flags after cache eviction, preventing native file baselines from becoming dirty after later recovery reads.
 
 - Preserve untouched legacy Project/Scenario bytes when another Project's details, report or new Version is saved, while retaining genuine domain edits and existing portable-file semantics.

@@ -1,0 +1,68 @@
+{
+  "recorded": "2026-11-30",
+  "scope": "Local supporting dependency regression against the actual production predicate. Both runs are explicitly dirty diagnostic sources; the updated run uses previously built Go/frontend resources. These are not complete candidate/native/RF qualification.",
+  "upstream_fix": "https://github.com/electron/electron/pull/55825",
+  "release": "https://github.com/electron/electron/releases/tag/v44.11.5",
+  "before": {
+    "source_commit": "edab06a5968a1321c54bccafcdfca5d1756028eb",
+    "source_dirty": true,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "scope": "Actual production request predicate and sandboxed app, with a test-side delegating observer; no policy decision, protocol response, filesystem or RF method is replaced.",
+    "probe_url": "app://atom/assets/atom-worker-policy-probe.js",
+    "electron": "44.10.2",
+    "renderer": {
+      "node": "undefined",
+      "process": "undefined"
+    },
+    "worker": {
+      "outcome": "error"
+    },
+    "guard": [],
+    "result": "FAIL",
+    "failure": "Custom-scheme Worker main-script request must reach the actual production request predicate",
+    "owned_process_cleanup": true
+  },
+  "after": {
+    "source_commit": "edab06a5968a1321c54bccafcdfca5d1756028eb",
+    "source_dirty": true,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "scope": "Actual production request predicate and sandboxed app, with a test-side delegating observer; no policy decision, protocol response, filesystem or RF method is replaced.",
+    "probe_url": "app://atom/assets/atom-worker-policy-probe.js",
+    "resource_build_commit": "be7fb67f77c881e16d576d33af4bb8c828d6a518",
+    "electron": "44.11.6",
+    "renderer": {
+      "node": "undefined",
+      "process": "undefined",
+      "sandboxed": true
+    },
+    "worker": {
+      "outcome": "error"
+    },
+    "guard": [
+      {
+        "allowed": false,
+        "frame_present": false,
+        "owned_contents": false,
+        "resource_type": "script"
+      }
+    ],
+    "result": "PASS",
+    "owned_process_cleanup": true
+  }
+}

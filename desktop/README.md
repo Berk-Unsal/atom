@@ -2,8 +2,12 @@
 
 This is the local Electron host developed through #149–#157. It launches the existing
 `frontend-react` build and `backend-go` API. The D01 qualification selected
-Electron 44.7.0; this host pins 44.10.2 to include the
-[compromised-certificate mitigation](https://github.com/advisories/GHSA-jr5w-w6x2-84p9).
+Electron 44.7.0; this host pins the supported 44.11.6 runtime, retaining the
+[compromised-certificate mitigation](https://github.com/advisories/GHSA-jr5w-w6x2-84p9)
+and the [custom-scheme Worker interception fix](https://github.com/electron/electron/releases/tag/v44.11.5).
+The native regression observes the unchanged production request predicate receiving
+and rejecting an unassociated Worker request. [Runtime qualification](../docs/desktop-runtime-qualification.md)
+keeps the earlier runtime proofs and fresh verification separate.
 Native qualification of this production host is additive; the disposable host in
 `spike/` remains historical evidence and is not imported by this host.
 

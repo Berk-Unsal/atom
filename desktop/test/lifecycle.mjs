@@ -7,9 +7,17 @@ import net from "node:net";
 import { spawn, fork, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { waitForRuntime } from "./runtime-wait.mjs";
+import { sourceIdentity } from "./qualification-support.mjs";
 
 const require = createRequire(import.meta.url);
+const systemLaunch = process.argv.includes("--macos-system-launch");
+if (systemLaunch) assert.equal(process.platform, "darwin", "macOS system launch requires macOS");
+const { launchSecondInstance } = require("./macos-system-launch.cjs");
 const root = path.resolve(import.meta.dirname, "..");
+const identity = sourceIdentity(path.dirname(root));
+const resourceCommit = JSON.parse(await fs.readFile(path.join(root, "build/resources/build-info.json"), "utf8")).commit;
+if (!identity.source_dirty) assert.equal(resourceCommit, identity.source_commit, "Build resources for this lifecycle source");
+const suffix = systemLaunch ? "-system-launch" : "";
 const workspace = await fs.mkdtemp(path.join(os.tmpdir(), "atom-native-lifecycle-"));
 const resources = path.join(workspace, "resources");
 await fs.mkdir(resources);
@@ -30,6 +38,7 @@ const exited = (child, timeout = 10_000) => new Promise((resolve, reject) => {
 });
 let application; let nativeProcess; let childPID; let vite;
 let phase = "startup";
+let secondLaunch;
 try {
   vite = fork(path.join(root, "test/fixtures/vite-server.mjs"), [],
     { cwd: path.join(root, "../frontend-react"), env: { ...process.env, ATOM_DESKTOP_DEV: "1" }, stdio: ["ignore", "pipe", "pipe", "ipc"] });
@@ -87,8 +96,12 @@ try {
     BrowserWindow.getAllWindows()[0].minimize();
     if (process.platform === "darwin") app.hide();
   });
-  const second = spawn(require("electron"), [root], { env, stdio: "ignore" });
-  assert.equal(await exited(second), 0);
+  if (systemLaunch) secondLaunch = await launchSecondInstance({ workspace, executable: require("electron"), root, env, ownerPID: nativeProcess.pid });
+  else {
+    const second = spawn(require("electron"), [root], { env, stdio: "ignore" });
+    assert.equal(await exited(second), 0);
+    secondLaunch = { method: "direct-executable", exit_code: 0 };
+  }
   assert.equal(await application.evaluate(() => globalThis.__secondLaunches), 1);
   const focusDeadline = Date.now() + 5000;
   while (!await application.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFocused()) && Date.now() < focusDeadline) await sleep(25);
@@ -111,7 +124,7 @@ try {
   const listeners = execFileSync("lsof", ["-nP", "-a", "-p", String(childPID), "-iTCP", "-sTCP:LISTEN"], { encoding: "utf8" });
   const port = Number(/TCP 127\.0\.0\.1:(\d+) \(LISTEN\)/.exec(listeners)?.[1]); assert.ok(port);
   await fs.mkdir(path.join(root, "test-results"), { recursive: true });
-  await page.screenshot({ path: path.join(root, "test-results/vite-runtime.png") });
+  await page.screenshot({ path: path.join(root, `test-results/vite-runtime${suffix}.png`) });
   const killedAt = Date.now();
   phase = "abrupt host death";
   nativeProcess.kill("SIGKILL"); await exited(nativeProcess);
@@ -134,17 +147,17 @@ try {
   assert.equal((await failedPage.evaluate(() => window.atomDesktop.getInfo())).kind, "desktop");
   await failedPage.getByText("A.T.O.M", { exact: true }).first().waitFor({ timeout: 30_000 });
   assert.equal(apiPID(nativeProcess.pid), null);
-  await failedPage.screenshot({ path: path.join(root, "test-results/missing-sidecar.png") });
+  await failedPage.screenshot({ path: path.join(root, `test-results/missing-sidecar${suffix}.png`) });
   await application.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
   await exited(nativeProcess, 35_000);
-  const evidence = { result: "PASS", cleanViteWithoutDist: true, repeatedLaunchFocusedExistingHost: true, crashRequiredExplicitRecovery: true,
+  const evidence = { ...identity, resource_build_commit: resourceCommit, result: "PASS", secondLaunch, cleanViteWithoutDist: true, repeatedLaunchFocusedExistingHost: true, crashRequiredExplicitRecovery: true,
     generationRotated: true, canceledStoredHtmlPreservedBytesWithoutRendering: true, sameProfileRelaunchAfterHostDeath: true, missingSidecarKeptUsableWindow: true, abruptHostDeath: { childExited: true, listenerClosed: true, milliseconds: deathMs } };
-  await fs.writeFile(path.join(root, "test-results/lifecycle.json"), JSON.stringify(evidence, null, 2));
+  await fs.writeFile(path.join(root, `test-results/lifecycle${suffix}.json`), JSON.stringify(evidence, null, 2));
   console.log(JSON.stringify(evidence, null, 2));
 } catch (error) {
   await fs.mkdir(path.join(root, "test-results"), { recursive: true });
-  const failure = { phase, message: error.message };
-  await fs.writeFile(path.join(root, "test-results/failed-lifecycle.json"), JSON.stringify(failure, null, 2));
+  const failure = { ...identity, resource_build_commit: resourceCommit, secondLaunch, phase, message: error.message };
+  await fs.writeFile(path.join(root, `test-results/failed-lifecycle${suffix}.json`), JSON.stringify(failure, null, 2));
   console.error(JSON.stringify(failure));
   throw error;
 } finally {

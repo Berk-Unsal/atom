@@ -13,6 +13,7 @@
     "test": "node --test test/*.test.cjs",
     "test:runtime": "node --test test/runtime.integration.cjs",
     "test:native": "node test/window-readiness.mjs && node test/initial-assets.mjs && node test/worker-routing.mjs && node test/smoke.mjs && node test/lifecycle.mjs && node test/security.mjs",
+    "test:lifecycle-system-launch": "node test/lifecycle.mjs --macos-system-launch",
     "test:dev-loop": "node test/dev-loop.mjs",
     "test:storage": "node test/storage.mjs",
     "test:project-files": "node test/project-files.mjs",

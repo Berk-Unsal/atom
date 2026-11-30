@@ -1,0 +1,186 @@
+{
+  "recorded": "2026-11-30",
+  "scope": "Clean local SDK lifecycle, actual production handler and Go/UI resources at bdde83b. Order is system launch followed by direct launch in fresh profiles, with prior system-launch activity in this login session. This does not establish fresh-session focus or an OS root cause. NSWorkspace observes termination without an exit status; direct mode separately requires exit code zero. Not minimum-OS, installed/signed or physical-output acceptance.",
+  "order": [
+    "macos-nsworkspace",
+    "direct-executable",
+    "original-c17555a-direct-after-system-launch"
+  ],
+  "system": {
+    "source_commit": "bdde83b9e2408e6514fb924a3d4314e62cfb4ba0",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "resource_build_commit": "bdde83b9e2408e6514fb924a3d4314e62cfb4ba0",
+    "result": "PASS",
+    "secondLaunch": {
+      "method": "macos-nsworkspace",
+      "pid": 41823,
+      "executable_verified": true,
+      "second_instance_exited": true
+    },
+    "cleanViteWithoutDist": true,
+    "repeatedLaunchFocusedExistingHost": true,
+    "crashRequiredExplicitRecovery": true,
+    "generationRotated": true,
+    "canceledStoredHtmlPreservedBytesWithoutRendering": true,
+    "sameProfileRelaunchAfterHostDeath": true,
+    "missingSidecarKeptUsableWindow": true,
+    "abruptHostDeath": {
+      "childExited": true,
+      "listenerClosed": true,
+      "milliseconds": 18
+    }
+  },
+  "direct": {
+    "source_commit": "bdde83b9e2408e6514fb924a3d4314e62cfb4ba0",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "resource_build_commit": "bdde83b9e2408e6514fb924a3d4314e62cfb4ba0",
+    "result": "PASS",
+    "secondLaunch": {
+      "method": "direct-executable",
+      "exit_code": 0
+    },
+    "cleanViteWithoutDist": true,
+    "repeatedLaunchFocusedExistingHost": true,
+    "crashRequiredExplicitRecovery": true,
+    "generationRotated": true,
+    "canceledStoredHtmlPreservedBytesWithoutRendering": true,
+    "sameProfileRelaunchAfterHostDeath": true,
+    "missingSidecarKeptUsableWindow": true,
+    "abruptHostDeath": {
+      "childExited": true,
+      "listenerClosed": true,
+      "milliseconds": 69
+    }
+  },
+  "original_source_followup": {
+    "source_commit": "c17555a76741469e50397c11b9d13169570a1f12",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3"
+    },
+    "scope": "Local diagnostic; baseline retains actual handler, prototypes replace only owned second-instance handler. Not candidate/clean-machine qualification.",
+    "case": "baseline-policy-observation",
+    "initial": {
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "app_active": true,
+      "app_hidden": false
+    },
+    "nativePolicy": {
+      "activation_policy": 0,
+      "active": true,
+      "hidden": false,
+      "pid": 42156
+    },
+    "result": "PASS",
+    "runtime": "44.11.6",
+    "trace": [
+      {
+        "event": "window-minimize",
+        "ms": 593,
+        "visible": false,
+        "minimized": true,
+        "focused": false,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-hide",
+        "ms": 594,
+        "visible": false,
+        "minimized": true,
+        "focused": false,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-restore",
+        "ms": 1142,
+        "visible": true,
+        "minimized": false,
+        "focused": false,
+        "app_hidden": true,
+        "app_active": false
+      },
+      {
+        "event": "app-did-become-active",
+        "ms": 1165,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "app-browser-window-blur",
+        "ms": 1169,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-blur",
+        "ms": 1169,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "app-browser-window-focus",
+        "ms": 1169,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-focus",
+        "ms": 1169,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      },
+      {
+        "event": "window-show",
+        "ms": 1179,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "app_hidden": false,
+        "app_active": true
+      }
+    ]
+  }
+}

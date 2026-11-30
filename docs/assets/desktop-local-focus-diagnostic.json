@@ -1,0 +1,301 @@
+{
+  "scope": "Local scheduling/ordering prototypes only; original assertions and five-second focus deadline retained. No production source or personal desktop/printer/TCC setting changes.",
+  "cases": [
+    {
+      "case": "baseline",
+      "exit_code": 1,
+      "observation": {
+        "source_commit": "5a947075a5e3cacdf84c72f4905c106d431976ba",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "cpu": "Apple M4",
+          "logical_cpus": 10,
+          "memory_bytes": 25769803776,
+          "node": "v24.22.3"
+        },
+        "scope": "Local diagnostic; baseline retains actual handler, prototypes replace only owned second-instance handler. Not candidate/clean-machine qualification.",
+        "case": "baseline",
+        "initial": {
+          "visible": true,
+          "minimized": false,
+          "focused": false,
+          "app_active": false,
+          "app_hidden": false
+        },
+        "result": "FAIL",
+        "phase": "second launch focus",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    count: 1,\n+   focused: false,\n-   focused: true,\n    minimized: false,\n    visible: true\n  }\n",
+        "runtime": "44.11.6",
+        "trace": [
+          {
+            "event": "window-minimize",
+            "ms": 606,
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "app_hidden": false,
+            "app_active": false
+          },
+          {
+            "event": "window-restore",
+            "ms": 1146,
+            "visible": true,
+            "minimized": false,
+            "focused": false,
+            "app_hidden": true,
+            "app_active": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "order",
+      "exit_code": 1,
+      "observation": {
+        "source_commit": "5a947075a5e3cacdf84c72f4905c106d431976ba",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "cpu": "Apple M4",
+          "logical_cpus": 10,
+          "memory_bytes": 25769803776,
+          "node": "v24.22.3"
+        },
+        "scope": "Local diagnostic; baseline retains actual handler, prototypes replace only owned second-instance handler. Not candidate/clean-machine qualification.",
+        "case": "order",
+        "initial": {
+          "visible": true,
+          "minimized": false,
+          "focused": false,
+          "app_active": false,
+          "app_hidden": false
+        },
+        "result": "FAIL",
+        "phase": "second launch focus",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    count: 1,\n+   focused: false,\n-   focused: true,\n    minimized: false,\n    visible: true\n  }\n",
+        "runtime": "44.11.6",
+        "trace": [
+          {
+            "event": "window-minimize",
+            "ms": 598,
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "app_hidden": false,
+            "app_active": false
+          },
+          {
+            "event": "window-restore",
+            "ms": 1129,
+            "visible": true,
+            "minimized": false,
+            "focused": false,
+            "app_hidden": true,
+            "app_active": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "restore",
+      "exit_code": 1,
+      "observation": {
+        "source_commit": "5a947075a5e3cacdf84c72f4905c106d431976ba",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "cpu": "Apple M4",
+          "logical_cpus": 10,
+          "memory_bytes": 25769803776,
+          "node": "v24.22.3"
+        },
+        "scope": "Local diagnostic; baseline retains actual handler, prototypes replace only owned second-instance handler. Not candidate/clean-machine qualification.",
+        "case": "restore",
+        "initial": {
+          "visible": true,
+          "minimized": false,
+          "focused": false,
+          "app_active": false,
+          "app_hidden": false
+        },
+        "result": "FAIL",
+        "phase": "second launch focus",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    count: 1,\n+   focused: false,\n-   focused: true,\n    minimized: false,\n+   visible: false\n-   visible: true\n  }\n",
+        "runtime": "44.11.6",
+        "trace": [
+          {
+            "event": "window-minimize",
+            "ms": 76,
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "app_hidden": true,
+            "app_active": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "baseline-policy-observation",
+      "observation": {
+        "source_commit": "5a947075a5e3cacdf84c72f4905c106d431976ba",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "cpu": "Apple M4",
+          "logical_cpus": 10,
+          "memory_bytes": 25769803776,
+          "node": "v24.22.3"
+        },
+        "scope": "Actual production handler plus read-only identity-checked AppKit activation-policy observation. Local diagnostic only; no candidate acceptance or production focus change.",
+        "case": "baseline-policy-observation",
+        "initial": {
+          "visible": true,
+          "minimized": false,
+          "focused": false,
+          "app_active": false,
+          "app_hidden": false
+        },
+        "nativePolicy": {
+          "activation_policy": 0,
+          "active": false,
+          "hidden": false,
+          "pid": 29381
+        },
+        "result": "FAIL",
+        "phase": "second launch focus",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    count: 1,\n+   focused: false,\n-   focused: true,\n    minimized: false,\n    visible: true\n  }\n",
+        "runtime": "44.11.6",
+        "trace": [
+          {
+            "event": "window-minimize",
+            "ms": 82,
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "app_hidden": true,
+            "app_active": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "clean-xpc",
+      "observation": {
+        "source_commit": "5a947075a5e3cacdf84c72f4905c106d431976ba",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "cpu": "Apple M4",
+          "logical_cpus": 10,
+          "memory_bytes": 25769803776,
+          "node": "v24.22.3"
+        },
+        "scope": "Actual production handler; child environment omits only inherited XPC_SERVICE_NAME. Local diagnostic only; no candidate acceptance or production focus change.",
+        "case": "clean-xpc",
+        "initial": {
+          "visible": true,
+          "minimized": false,
+          "focused": false,
+          "app_active": false,
+          "app_hidden": false
+        },
+        "nativePolicy": {
+          "activation_policy": 0,
+          "active": false,
+          "hidden": false,
+          "pid": 29573
+        },
+        "result": "FAIL",
+        "phase": "second launch focus",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    count: 1,\n+   focused: false,\n-   focused: true,\n    minimized: false,\n    visible: true\n  }\n",
+        "runtime": "44.11.6",
+        "trace": [
+          {
+            "event": "window-minimize",
+            "ms": 88,
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "app_hidden": true,
+            "app_active": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "owned-native-activation",
+      "observation": {
+        "source_commit": "5a947075a5e3cacdf84c72f4905c106d431976ba",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "cpu": "Apple M4",
+          "logical_cpus": 10,
+          "memory_bytes": 25769803776,
+          "node": "v24.22.3"
+        },
+        "scope": "Actual production handler followed by one public AppKit activation request targeting only the identity-checked owned test PID. Local diagnostic only; no candidate acceptance or production focus change.",
+        "case": "owned-native-activation",
+        "initial": {
+          "visible": true,
+          "minimized": false,
+          "focused": false,
+          "app_active": false,
+          "app_hidden": false
+        },
+        "nativePolicy": {
+          "activation_policy": 0,
+          "active": false,
+          "hidden": false,
+          "pid": 29773
+        },
+        "nativeActivation": {
+          "activation_policy": 0,
+          "activation_request_accepted": true,
+          "active": false,
+          "hidden": false,
+          "pid": 29773
+        },
+        "result": "FAIL",
+        "phase": "second launch focus",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    count: 1,\n+   focused: false,\n-   focused: true,\n    minimized: false,\n    visible: true\n  }\n",
+        "runtime": "44.11.6",
+        "trace": [
+          {
+            "event": "window-minimize",
+            "ms": 592,
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "app_hidden": false,
+            "app_active": false
+          },
+          {
+            "event": "window-restore",
+            "ms": 1122,
+            "visible": true,
+            "minimized": false,
+            "focused": false,
+            "app_hidden": true,
+            "app_active": false
+          }
+        ]
+      }
+    }
+  ],
+  "metadata_adjustments": "One-off template scope labels for additional cases are replaced with their actual methods; observations, traces, outcomes and deadlines are unchanged."
+}

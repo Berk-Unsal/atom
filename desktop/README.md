@@ -8,6 +8,10 @@ and the [custom-scheme Worker interception fix](https://github.com/electron/elec
 The native regression observes the production request predicate receiving
 and rejecting an unassociated Worker request. [Runtime qualification](../docs/desktop-runtime-qualification.md)
 keeps the earlier runtime proofs and fresh verification separate.
+Native smoke also gates the initial app navigation behind a real blank document
+to verify fixed-asset loading without native authority. The same existing file
+must then be refused to a Worker after navigation settles. Fixture assets and
+navigation gates stay outside public bundles.
 Native qualification of this production host is additive; the disposable host in
 `spike/` remains historical evidence and is not imported by this host.
 

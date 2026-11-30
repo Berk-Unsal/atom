@@ -168,6 +168,9 @@ personal settings or accessibility permissions. ARM qualification runs in
 Quality; Intel qualification runs in the package matrix. The test helper is
 excluded from production bundles.
 
+`NSWorkspace` reports observed process termination, not an exit status. The
+default direct-launch test retains its separate exit-code-zero assertion.
+
 These checks do not qualify production packaging, RF accuracy or native print actions. The security suite adds hostile origins, main/subframe navigation, popups, redirects, Chromium drag events, imported project text, stored report bytes and the isolated report surface; CI also requests the private API as another OS user without a token. Follow
 `docs/active-issues-goal-plan.md` for the remaining issue acceptance gates.
 

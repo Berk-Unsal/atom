@@ -20,9 +20,9 @@ const fixture = path.join(scratch, "app"); await fs.mkdir(fixture);
 for (const name of ["lib", "preload.cjs", "build"]) await fs.symlink(path.join(desktop, name), path.join(fixture, name));
 await fs.copyFile(path.join(desktop, "package.json"), path.join(fixture, "package.json"));
 const original = await fs.readFile(path.join(desktop, "main.cjs"), "utf8");
-const needle = "callback({ cancel: !allowRendererRequest(details, window?.webContents, devServer) });";
+const needle = "const blocked = !allowRendererRequest(details, window?.webContents, devServer);";
 assert.ok(original.includes(needle));
-const instrumented = original.replace(needle, `callback({ cancel: !allowRendererRequest(details, window?.webContents, devServer) || (details.url.startsWith("https://tile.openstreetmap.org/") && details.url !== ${JSON.stringify(tile)}) });`)
+const instrumented = original.replace(needle, `const blocked = !allowRendererRequest(details, window?.webContents, devServer) || (details.url.startsWith("https://tile.openstreetmap.org/") && details.url !== ${JSON.stringify(tile)});`)
   .replace("session.defaultSession.setPermissionRequestHandler", `
   globalThis.__providerProbe = { sent: [], completed: [] };
   session.defaultSession.webRequest.onSendHeaders((details) => {

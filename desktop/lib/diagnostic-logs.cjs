@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { privateDirectory } = require("./native-paths.cjs");
 
-const EVENTS = new Set(["host-start", "build", "startup-failed", "renderer-gone", "renderer-load-failed", "renderer-reload", "open-logs", "open-logs-failed", "layout-write-failed", "log-fallback", "runtime", "backend-stderr", "backend-exit", "host-stop"]);
+const EVENTS = new Set(["host-start", "build", "startup-failed", "renderer-gone", "renderer-load-failed", "renderer-reload", "renderer-request-blocked", "open-logs", "open-logs-failed", "layout-write-failed", "log-fallback", "runtime", "backend-stderr", "backend-exit", "host-stop"]);
 const STATES = new Set(["starting", "loading-dataset", "ready", "failed", "restarting", "stopping", "stopped"]);
 const REASONS = new Set(["unknown", "ENOENT", "EACCES", "EPERM", "ENOSPC", "EDQUOT", "EIO", "EMFILE", "ENFILE", "EROFS", "ELOOP", "EADDRINUSE", "storage", "resources", "launch", "listener", "timeout", "exit", "control", "identity", "dataset", "crashed", "oom", "killed", "integrity-failure", "launch-failed", "abnormal-exit", "clean-exit"]);
 const safeReason = (value) => REASONS.has(value) ? value : "unknown";
@@ -16,7 +16,7 @@ const safeBuild = (value, commit) => typeof value === "string" && (commit ? /^[a
 function diagnosticRecord(component, event, fields, metadata, debug, now) {
   if (!["host", "backend"].includes(component) || !EVENTS.has(event)) return null;
   if (event === "backend-stderr" && !debug) return null;
-  const record = { time: now().toISOString(), level: ["startup-failed", "renderer-gone", "renderer-load-failed", "open-logs-failed", "layout-write-failed", "backend-exit"].includes(event) || fields.state === "failed" ? "error" : event === "backend-stderr" ? "debug" : "info",
+  const record = { time: now().toISOString(), level: ["startup-failed", "renderer-gone", "renderer-load-failed", "renderer-request-blocked", "open-logs-failed", "layout-write-failed", "backend-exit"].includes(event) || fields.state === "failed" ? "error" : event === "backend-stderr" ? "debug" : "info",
     component, event, version: safeBuild(metadata.version), commit: safeBuild(metadata.commit, true),
     platform: ["darwin", "linux"].includes(metadata.platform) ? metadata.platform : "unknown",
     arch: ["arm64", "x64"].includes(metadata.arch) ? metadata.arch : "unknown" };
@@ -25,6 +25,12 @@ function diagnosticRecord(component, event, fields, metadata, debug, now) {
   if (fields.reason !== undefined) record.reason = safeReason(fields.reason);
   for (const key of ["listener", "dataset", "ui", "fallback", "truncated"]) if (typeof fields[key] === "boolean") record[key] = fields[key];
   for (const key of ["sequence", "bytes"]) if (Number.isSafeInteger(fields[key]) && fields[key] >= 0) record[key] = Math.min(fields[key], 1_000_000_000);
+  if (event === "renderer-request-blocked") {
+    if (["script", "stylesheet"].includes(fields.resource_type)) record.resource_type = fields.resource_type;
+    for (const key of ["contents_live", "owned_contents", "document_trusted", "frame_present", "frame_matches_main", "frame_document_trusted", "main_document_trusted", "frame_process_matches", "frame_routing_matches"]) {
+      if (typeof fields[key] === "boolean") record[key] = fields[key];
+    }
+  }
   return record;
 }
 

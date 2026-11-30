@@ -51,6 +51,9 @@ try {
   assert.ok(result.guard.length > 0, "Custom-scheme Worker main-script request must reach the actual production request predicate");
   assert.ok(result.guard.every((row) => row.allowed === false), "An unassociated Worker must not bypass the owned-frame request boundary");
   assert.deepEqual(result.worker, { outcome: "error" });
+  const hostLog = await fs.readFile(path.join(scratch, "profile/native-state/logs/host.log"), "utf8");
+  result.host_denial = hostLog.trim().split("\n").map(JSON.parse).find((row) => row.event === "renderer-request-blocked" && row.resource_type === "script" && row.owned_contents === false && row.frame_present === false);
+  assert.ok(result.host_denial, "Production denial diagnostics must retain the frameless Worker ownership facts");
   result.result = "PASS";
 } catch (error) { result.result = "FAIL"; result.failure = error.message; throw error; }
 finally {

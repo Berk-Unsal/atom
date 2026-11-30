@@ -6,6 +6,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Added
 
+- Record bounded, redacted frame/ownership facts when the desktop request guard blocks a bundled script or stylesheet, to diagnose intermittent blank startup without changing routing decisions.
+
 - Add disposable macOS production Print qualification through real native accessibility controls and an owned loopback IPP test destination.
 
 - Bundle exact-version runtime dependency notices and a CycloneDX SBOM, add protected native candidate workflows and fail-closed exact-byte desktop release promotion, and document manual installation/updates while qualification and redistribution approvals remain pending.

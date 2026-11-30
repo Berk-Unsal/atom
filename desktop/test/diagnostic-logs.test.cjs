@@ -15,6 +15,19 @@ function fixture(t, options = {}) {
 }
 const read = (directory, file = "host.log") => fs.readFileSync(path.join(directory, file), "utf8").trim().split("\n").filter(Boolean).map(JSON.parse);
 
+test("request rejection records accept only enumerated resource types and boolean ownership facts", (t) => {
+  const { directory, logs } = fixture(t);
+  const secret = "private filename/token/body";
+  logs.record("host", "renderer-request-blocked", { resource_type: "script", owned_contents: false, frame_present: false,
+    document_trusted: true, frame_matches_main: secret, url: secret, body: secret, frame: { url: secret } });
+  logs.record("host", "renderer-request-blocked", { resource_type: secret, contents_live: secret });
+  const [first, second] = read(directory);
+  assert.equal(first.level, "error"); assert.equal(first.resource_type, "script"); assert.equal(first.owned_contents, false);
+  assert.equal(first.document_trusted, true); assert.equal(first.frame_present, false);
+  assert.equal(first.frame_matches_main, undefined); assert.equal(second.resource_type, undefined); assert.equal(second.contents_live, undefined);
+  assert.doesNotMatch(JSON.stringify([first, second]), /private|filename|token|body|"url"/);
+});
+
 test("release records omit arbitrary secrets, bodies, paths and unknown metadata at the schema boundary", (t) => {
   const { directory, logs } = fixture(t, { metadata: { version: "0.13.1", commit: "a".repeat(40), platform: "darwin", arch: "arm64", token: "do-not-store" } });
   const secret = "/Users/private/provider-key=secret project/report/request-content";

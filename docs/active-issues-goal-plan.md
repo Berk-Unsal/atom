@@ -1,9 +1,9 @@
 # Active GitHub issues: execution goal
 
-Snapshot: 2026-11-21, repository `Berk-Unsal/atom`, main `95389c9`, product 0.13.1.
+Snapshot: 2026-11-30, repository `Berk-Unsal/atom`, main `95389c9`, product 0.13.1.
 20 open issues; pull requests are inventoried separately and are not counted as issues.
 
-Current delivery: all fourteen desktop work packages have implementation PRs. Follow-ups #203/#204 cover production native surfaces, #205 patches the security baseline, #207 qualifies macOS Print and #208 investigates intermittent startup failures and #209 corrects native-window ordering in RF qualification. None is merged or closed. Historical check counts below retain their recorded source. The latest release → file → Print integration includes twenty-pair RF qualification, the legacy persistence fixes and Go 1.26.11/x/net 0.62.0; its real nine-dialog and eleven-action Print flows now pass on X11/Wayland. PR #205 has all nine checks green. Package integration, original performance comparators and external acceptance remain separate.
+Current delivery: all fourteen desktop work packages have implementation PRs. Follow-ups #203/#204 cover production native surfaces, #205 patches the security baseline, #207 qualifies macOS Print and #208 investigates intermittent startup failures #209 corrects native-window ordering in RF qualification, and #210 qualifies real macOS file panels. None is merged or closed. Historical check counts below retain their recorded source. The latest release → file → Print integration includes twenty-pair RF qualification, the legacy persistence fixes and Go 1.26.11/x/net 0.62.0; its real nine-dialog and eleven-action Print flows now pass on X11/Wayland. PR #205 has all nine checks green. Package integration, original performance comparators and external acceptance remain separate.
 
 ## Goal and completion rule
 
@@ -140,3 +140,6 @@ An issue is complete only when its acceptance criteria have code, tests and any 
 
 
 - #210 native Save As progression: `44819718002` reaches actual Export, legacy Open and Unicode Save As on `80cb5eb` from `c5bd9d4`, then fails the combined literal-path/clean-association check. The fixture now observes the individual predicates and requires an explicit clean state, exact file/parent identities and Unicode-equivalent filename; four filesystem regressions reject dirty, missing, wrong-file and wrong-parent cases. [Partial source-bound record](desktop-macos-files-qualification.md#save-as-association-observation) leaves full native acceptance pending.
+
+
+- #154/#156/#158/#159 complete macOS file proof: [#210](https://github.com/Berk-Unsal/atom/pull/210) passes all nine actual file-panel operations on arm64 and Intel in `44821332592`, execution `7e350d1` from `0d57642`, Electron 44.10.2. Unicode file/parent identities, clean associations, exact retained outputs, original legacy Project bytes, final Quit/owned-child cleanup and immutable bundle checks pass. [Source-bound receipts](desktop-macos-files-qualification.md#complete-arm64-and-intel-verification--recorded-2026-11-30) retain prior partial failures and separate Print sessions. A later supported runtime patch is being reviewed independently; old proofs are not relabeled as its qualification.

@@ -7,6 +7,8 @@ Current delivery: all fourteen macOS/Linux work packages have implementation PRs
 
 ## Goal and completion rule
 
+Current memory follow-up: a bounded per-load string-sharing candidate preserves every full-pack snapshot while reducing median retained Go heap by 21.84% in five alternating local prototype pairs. Median loader time increases by 3.31%; this is not a startup-speed claim. [Raw comparison and pending native qualification](desktop-production-qualification.md#retained-metadata-candidate--2026-11-30) keep the original whole-app/startup/RF budgets and external gates unchanged.
+
 Resolve as many of the active issues as their acceptance criteria and available evidence permit. Aim to complete all fourteen remaining macOS/Linux desktop work packages (#149–#162), then the parent tracker #147. Keep Windows #163 deferred and the four RF research issues #87–#90 evidence-gated. This is an execution plan, not a promise of public desktop support or physical RF accuracy.
 
 An issue is complete only when its acceptance criteria have code, tests and any required native/external evidence. Proposed changes go through reviewable PRs with issue links, checks and explicit remaining limits. Preparing a PR is tracked separately from merging or closing its issues. Preserve existing web, Docker, headless API/CLI, RF semantics, project/report formats and root VERSION. No release dates, new assignments, public release or invented evidence.

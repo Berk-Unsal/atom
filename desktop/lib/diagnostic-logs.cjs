@@ -27,7 +27,7 @@ function diagnosticRecord(component, event, fields, metadata, debug, now) {
   for (const key of ["sequence", "bytes"]) if (Number.isSafeInteger(fields[key]) && fields[key] >= 0) record[key] = Math.min(fields[key], 1_000_000_000);
   if (event === "renderer-request-blocked") {
     if (["script", "stylesheet"].includes(fields.resource_type)) record.resource_type = fields.resource_type;
-    for (const key of ["contents_live", "owned_contents", "document_trusted", "frame_present", "frame_matches_main", "frame_document_trusted", "main_document_trusted", "frame_process_matches", "frame_routing_matches"]) {
+    for (const key of ["contents_live", "owned_contents", "document_trusted", "initial_document_pending", "document_uncommitted", "frame_document_uncommitted", "frame_present", "frame_matches_main", "frame_document_trusted", "main_document_trusted", "frame_process_matches", "frame_routing_matches"]) {
       if (typeof fields[key] === "boolean") record[key] = fields[key];
     }
   }

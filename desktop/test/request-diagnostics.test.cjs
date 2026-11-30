@@ -14,9 +14,10 @@ function fixture() {
 test("denied-asset observations distinguish pending document, frame identity and request ownership", () => {
   const { frame, contents, details, records, report } = fixture();
   contents.getURL = () => "";
-  assert.equal(report(details, contents), true);
+  assert.equal(report(details, contents, true), true);
   assert.deepEqual(records[0], { resource_type: "script", contents_live: true, owned_contents: true,
-    document_trusted: false, frame_present: true, frame_matches_main: true, frame_document_trusted: true,
+    document_trusted: false, initial_document_pending: true, document_uncommitted: true, frame_document_uncommitted: false,
+    frame_present: true, frame_matches_main: true, frame_document_trusted: true,
     main_document_trusted: true, frame_process_matches: true, frame_routing_matches: true });
   report({ ...details, frame: { ...frame }, webContentsId: 8 }, contents);
   assert.equal(records[1].owned_contents, false); assert.equal(records[1].frame_matches_main, false);

@@ -223,6 +223,10 @@ cancellation.</p></li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
+<li><p>Allow the owned main frame to fetch fixed bundled JS/CSS during
+the host's initial app navigation while its document is still
+uncommitted, addressing the captured early-entry-script rejection
+without granting API or native authority.</p></li>
 <li><p>Patch the desktop runtime to Electron 44.11.6 so custom-scheme
 Worker requests reach the existing native routing guard, with a
 real-runtime regression for the denied Worker context.</p></li>

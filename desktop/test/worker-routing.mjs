@@ -21,8 +21,8 @@ try {
     const policy = require(${JSON.stringify(path.join(desktop, "lib/policy.cjs"))});
     const original = policy.allowRendererRequest;
     globalThis.__atomWorkerGuard = [];
-    policy.allowRendererRequest = function(details, contents, devServer) {
-      const allowed = original(details, contents, devServer);
+    policy.allowRendererRequest = function(details, contents, devServer, initialDocumentPending) {
+      const allowed = original(details, contents, devServer, initialDocumentPending);
       if (details.url === ${JSON.stringify(probeURL)} && globalThis.__atomWorkerGuard.length < 10) {
         globalThis.__atomWorkerGuard.push({ allowed, frame_present: Boolean(details.frame),
           owned_contents: Boolean(contents && details.webContentsId === contents.id), resource_type: details.resourceType });

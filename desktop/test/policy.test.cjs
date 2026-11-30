@@ -36,6 +36,52 @@ test("native authority belongs only to the trusted application document", () => 
   for (const raw of ["app://atom/report.html", "app://atom/assets/report.html", "app://atom/?html=untrusted", "app://evil/", "about:blank", "blob:app://atom/123"]) assert.equal(isTrustedDocument(raw), false, raw);
 });
 
+test("host-started initial navigation can load its own main-frame bundle before document commit", () => {
+  for (const documentURL of ["", "about:blank"]) for (const frameURL of ["", "about:blank"]) {
+    const frame = { url: frameURL };
+    const contents = { id: 7, mainFrame: frame, isDestroyed: () => false, getURL: () => documentURL };
+    for (const [resourceType, asset] of [["script", "index-DTjpacsW.js"], ["stylesheet", "index-Hash.css"]]) {
+      const details = { method: "GET", url: `app://atom/assets/${asset}`, resourceType, webContentsId: 7, frame };
+      assert.equal(allowRendererRequest(details, contents, "", true), true, `${documentURL}/${frameURL}/${asset}`);
+      assert.equal(allowRendererRequest(details, contents), false, "The allowance ends with the host's initial navigation");
+    }
+    assert.throws(() => assertMainFrame({ sender: contents, senderFrame: frame }, { webContents: contents, isDestroyed: () => false }),
+      "Loading a bootstrap asset must not authorize IPC from an uncommitted document");
+  }
+});
+
+test("initial-navigation allowance cannot grant foreign frames, Workers, APIs or arbitrary resources", () => {
+  const frame = { url: "about:blank" };
+  const contents = { id: 7, mainFrame: frame, isDestroyed: () => false, getURL: () => "" };
+  const request = { method: "GET", url: "app://atom/assets/index-Hash.js", resourceType: "script", webContentsId: 7, frame };
+  const check = (extra = {}, owner = contents, pending = true) => allowRendererRequest({ ...request, ...extra }, owner, "", pending);
+  for (const pending of [false, undefined, null, 1, "true"]) assert.equal(allowRendererRequest(request, contents, "", pending), false);
+  for (const extra of [{ webContentsId: 8 }, { webContentsId: undefined }, { frame: null }, { frame: { url: "about:blank" } },
+    { method: "POST" }, { method: "HEAD" }, { resourceType: "xhr" }, { resourceType: "subFrame" }, { resourceType: "object" },
+    { resourceType: "image" }, { resourceType: "font" }, { resourceType: "webSocket" }, { resourceType: "stylesheet" }]) {
+    assert.equal(check(extra), false, JSON.stringify(extra));
+  }
+  for (const url of ["app://atom/api/meta", "app://atom/", "app://atom/report.html", "app://atom/assets/secret.json",
+    "app://atom/assets/nested/file.js", "app://atom/assets/index.js?secret=x", "app://atom/assets/index.js#other",
+    "app://atom/assets/file%2fsecret.js", "app://atom/assets/index.css", "app://evil/assets/index.js", "app://user@atom/assets/index.js",
+    "file:///private/index.js", "https://evil.test/assets/index.js"]) assert.equal(check({ url }), false, url);
+  assert.equal(allowRendererRequest(request, undefined, "", true), false);
+  assert.equal(check({}, { ...contents, isDestroyed: () => true }), false);
+  for (const getURL of [() => "https://evil.test/", () => "app://atom/?untrusted", () => "app://atom/report.html"]) {
+    assert.equal(check({}, { ...contents, getURL }), false);
+  }
+  frame.url = "https://evil.test/"; assert.equal(check(), false);
+});
+
+test("disposed native frame access fails closed during the initial navigation", () => {
+  const frame = { get url() { throw Error("Disposed frame private details"); } };
+  const contents = { id: 7, mainFrame: frame, isDestroyed: () => false, getURL: () => "" };
+  const request = { method: "GET", url: "app://atom/assets/index-Hash.js", resourceType: "script", webContentsId: 7, frame };
+  assert.equal(allowRendererRequest(request, contents, "", true), false);
+  Object.defineProperty(contents, "mainFrame", { get() { throw Error("Disposed main frame"); } });
+  assert.equal(allowRendererRequest(request, contents, "", true), false);
+});
+
 test("only explicit HTTPS external links are accepted", () => {
   assert.equal(externalURL("https://example.com/docs"), "https://example.com/docs");
   for (const raw of ["file:///etc/passwd", "javascript:alert(1)", "http://example.com", "https://name:secret@example.com", {}, "a".repeat(9000)]) assert.equal(externalURL(raw), null);

@@ -39,6 +39,8 @@ Record the approving maintainer and review URL in the machine-readable record on
 
 ## Basemap service is a separate decision
 
+Provider documentation was rechecked on 2026-11-30. The [OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/) still requires application identification, visible attribution and normal caching, permits native clients without a web Referer, prohibits bulk/offline prefetch and offers best-effort service. [Stadia authentication](https://docs.stadiamaps.com/authentication/) still identifies API keys as the desktop method; the localhost exemption does not cover the native app origin. This refresh does not approve the historical dataset or grant a new provider arrangement. A bounded single-visible-tile check for the current runtime is qualified separately from routinely offline native tests.
+
 The desktop uses the visible OSM Standard fallback under the current [OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/): HTTPS, visible contributor attribution, a distinct `A.T.O.M/<version>` User-Agent with project URL, normal HTTP caching, and no area prefetch or offline tile distribution. Native requests do not spoof localhost or browser Referer headers. The public service is best-effort; denied/offline tiles leave RF overlays and explicit retry available.
 
 [Stadia authentication guidance](https://docs.stadiamaps.com/authentication/) recommends API keys for desktop applications; its localhost exemption does not establish authorization for `app://atom`. No private shared key is embedded. Unconfigured Stadia choices and hosts are therefore unavailable in the native target. Existing browser provider defaults and deployment authentication remain separate.

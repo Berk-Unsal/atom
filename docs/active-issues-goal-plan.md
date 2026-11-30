@@ -3,7 +3,7 @@
 Snapshot: 2026-11-30, repository `Berk-Unsal/atom`, main `95389c9`, product 0.13.1.
 20 open issues; pull requests are inventoried separately and are not counted as issues.
 
-Current delivery: all fourteen macOS/Linux work packages have implementation PRs; none is merged or closed. Follow-ups preserve legacy Project bytes, qualify real native file/Print workflows, patch Go/Electron security and investigate intermittent startup. [#210](https://github.com/Berk-Unsal/atom/pull/210) is ready after nine actual Mac file-panel actions pass on both architectures. [#216](https://github.com/Berk-Unsal/atom/pull/216) patches Electron to 44.11.6 with real Worker guard RED/GREEN evidence and fresh Mac package proof. [#217](https://github.com/Berk-Unsal/atom/pull/217) adds verified rejection diagnostics; [#218](https://github.com/Berk-Unsal/atom/pull/218) bounds failed Ubuntu archive downloads and has complete installed/native X11/Wayland receipts. [#219](https://github.com/Berk-Unsal/atom/pull/219) addresses the recorded early-entry-script rejection with eighty hosted startup launches, all twelve Quality jobs and a controlled native boundary regression. All sixty-six RF output pairs still match on each qualified platform; original timing/RSS bounds, older uninstrumented startup failures, local focus, minimum-OS, physical output and external release/rights gates remain open. Historical check counts below retain their source and runtime scope. A ready implementation PR is tracked separately from completing acceptance, merging or closing its issues.
+Current delivery: all fourteen macOS/Linux work packages have implementation PRs; none is merged or closed. The [combined implementation review](desktop-implementation-review.md) maps each issue to current evidence and remaining acceptance. #220 reduces retained Go heap by 21.85% in clean local comparisons; #221 adds actual macOS system-launch lifecycle coverage while retaining direct launch. Completed execution `73d34d3` passes ARM/Intel system launches and native/package/install flows, 80 startups and 132 exact RF pairs. Quality is 11/12 because Mac warm Go remains 5.311 s against 5 s. Original warm-Mac/RSS/short-RF limits, launch-history uncertainty, minimum-OS and data/provider/license/signing/release decisions remain open. Earlier failures and historical check counts retain their exact source/runtime scope. Review readiness is distinct from acceptance, merging and closure.
 
 ## Goal and completion rule
 
@@ -22,6 +22,8 @@ An issue is complete only when its acceptance criteria have code, tests and any 
 - Existing Dependabot PRs #49, #52, #146 and #175–#177 are independent of this issue plan. Avoid mixing dependency-major upgrades into desktop implementation.
 
 ## Execution order
+
+The original work-package PRs and historical head checks below preserve the implementation sequence. Use the current [integration review map](desktop-implementation-review.md) for acceptance against the combined source.
 
 | Order | Issues | Deliverable and evidence | Prerequisites / status |
 | --- | --- | --- | --- |

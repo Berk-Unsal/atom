@@ -26,6 +26,12 @@ The latest full-pack heap profile identifies retained building tag maps/strings 
 
 The source-file hashes, binaries, hardware, raw samples and dirty-prototype scope are retained. Differential tests cover missing/null/Unicode/structured/high-cardinality metadata, long values, independent maps and bounded table growth. Clean-source native/RF/startup qualification is pending. These loader-only observations do not establish whole-app RSS, passing original budgets, minimum-OS, installed/signed/physical-output or data/provider approval; all original limits remain unchanged.
 
+## Committed building-memory and system-launch qualification — 2026-11-30
+
+[Complete source-bound receipts](assets/desktop-implementation-integration-ci.json) retain #220 head `0c12124` / execution `74d1de1` and #221 head `dd4bbbb` / execution `73d34d3` separately. All actual Mac ARM/Intel file/Print/package, Linux eleven-action native and installed X11/Wayland flows pass. Both executions complete 40 startups and 66 exact RF pairs per platform. Quality is 11/12 in each, failing only Mac warm Go at 5.182/5.311 s versus 5 s.
+
+The later execution retains RSS 742.05/1175.34 MiB and short-simulation differences 74.94%/72.56%, plus Mac warm launch/child-data 5.747/4.748 s: original bounds still fail. Later network evaluation/optimization pass; earlier Mac evaluation 14.74% remains a recorded miss with the same Go code. Loader-only clean comparisons reduce retained heap by 21.85% with all complete snapshots equal. No budget is revised or cross-VM difference assigned to one code change. The [integration review](desktop-implementation-review.md) keeps acceptance, physical/reference-hardware and external release decisions distinct.
+
 ## Frozen local startup and memory result
 
 Clean macOS arm64 source/resources `dc9132f9bc398b0abb6ce0de040b83a7b93dbf10` completed all 40 launches. [Raw measurements](assets/desktop-production-startup-macos.json) record the hardware and all five owned processes. Fresh-profile launch p95 is 2,278 ms; same-profile relaunch p95 is 2,259 ms. Sidecar-start-to-dataset-ready p95 is 1,921 / 1,911 ms. All four original startup/readiness comparators pass on this host, with the filesystem-cache limitation above.

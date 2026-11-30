@@ -1,0 +1,1121 @@
+{
+  "recorded": "2026-11-30",
+  "scope": "Complete exact-source macOS file-panel qualification on hosted arm64 and Intel. Separate Print flows are additionally recorded; these are not one combined app session or physical/minimum-OS/signing/public-data acceptance.",
+  "run_id": 44821332592,
+  "head_commit": "0d57642a495111e7e77c4e98d7fc4b80027d0ff4",
+  "execution_commit": "7e350d124021808e56214324b25c0bdb653b5e85",
+  "electron": "44.10.2",
+  "architectures": {
+    "arm64": {
+      "artifact_id": 14672198387,
+      "files": {
+        "source_commit": "7e350d124021808e56214324b25c0bdb653b5e85",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3"
+        },
+        "scope": "Read-only relocated production app on disposable hosted macOS, actual System Events Open/Save/Cancel widgets, private native HOME and exact retained file/PDF checks. Not clean minimum-OS or signed/quarantined qualification.",
+        "dialogs": [
+          {
+            "pid": 18493,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Export project copy",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 486,
+                "width": 460,
+                "height": 180
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 472,
+                "width": 460,
+                "height": 208
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 458,
+                "width": 460,
+                "height": 236
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "cancel-open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 444,
+                "width": 460,
+                "height": 264
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 430,
+                "width": 460,
+                "height": 292
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 416,
+                "width": 460,
+                "height": 320
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 18493,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "last_association_observation": {
+          "associated": true,
+          "clean": true,
+          "lexical_path_matches": false,
+          "normalized_filename_matches": true,
+          "file_identity_matches": true,
+          "parent_identity_matches": true,
+          "valid": true
+        },
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "2cf130facf40d4bdc72cf0df6a6c787dec4f63c54645fa64e664c99ac089f864",
+          "path_characters": 162
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "018b25237c95ce06217a6225ed98bb2a1e4fc73b98e3ce399644507f564438ca"
+        },
+        "pdf": {
+          "bytes": 644028,
+          "sha256": "4ae1a1ae1885af48023b71e3d6514a63fededd19a624a03a4b5e42113f0f58a6"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "file_status_before_quit": [
+          {
+            "id": "project-2666bf07-c4db-4391-a8cb-395c8e68a0c4",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-2211f548-b4cd-44e6-b7c5-ba8edc22ed5c",
+            "path": "<owned-native-documents>/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-40307512-3e54-487f-9a2b-1be2475a2898",
+            "path": "<owned-native-documents>/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "separate_print_summary": {
+        "source_commit": "7e350d124021808e56214324b25c0bdb653b5e85",
+        "source_dirty": false,
+        "result": "PASS",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "cleanup_errors": [],
+        "completed_job": {
+          "bytes": 554311,
+          "sha256": "28f6f0702db0d1b444d80805b2e187f8734a8c2d94e6bec25b6137eb4851a9ee",
+          "completed_jobs": 1,
+          "rendered_project_and_run_labels": true
+        },
+        "printed_text": {
+          "characters": 23735,
+          "sha256": "1c39f0d5d6613e9985cc9b002da1a92468f830517c8a3ebe6e3133b0e0fdbea9",
+          "project_label_recovered": true,
+          "run_label_recovered": true
+        },
+        "printed_visual": {
+          "characters": 904,
+          "sha256": "a485e8059c78203e3a872236c21417c24c6e5a8706e0f07b39fa6f349ddd80b5",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        }
+      }
+    },
+    "x64": {
+      "artifact_id": 14672915711,
+      "files": {
+        "source_commit": "7e350d124021808e56214324b25c0bdb653b5e85",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "scope": "Read-only relocated production app on disposable hosted macOS, actual System Events Open/Save/Cancel widgets, private native HOME and exact retained file/PDF checks. Not clean minimum-OS or signed/quarantined qualification.",
+        "dialogs": [
+          {
+            "pid": 20318,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Export project copy",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 420,
+                "width": 460,
+                "height": 180
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 406,
+                "width": 460,
+                "height": 208
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 392,
+                "width": 460,
+                "height": 236
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "cancel-open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 378,
+                "width": 460,
+                "height": 264
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 364,
+                "width": 460,
+                "height": 292
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 350,
+                "width": 460,
+                "height": 320
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 20318,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "last_association_observation": {
+          "associated": true,
+          "clean": true,
+          "lexical_path_matches": false,
+          "normalized_filename_matches": true,
+          "file_identity_matches": true,
+          "parent_identity_matches": true,
+          "valid": true
+        },
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "8823aa40118c496daea8dfdf8d618c0c438b93de3fa75497b579e23b576cf21c",
+          "path_characters": 162
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "8a73df9e35b3162d0891a3296c85c9d8cd6b3c19d2664b9f80b44ef3368835e0"
+        },
+        "pdf": {
+          "bytes": 644041,
+          "sha256": "e211cc88f636923505c6a50ce0f7e25652003aec833c2fc3e31a70a03d739c38"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "file_status_before_quit": [
+          {
+            "id": "project-b47480ed-9d76-49f0-b514-3eca3fb088b3",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-02d1ed60-03c4-4b9f-b7c3-8d1d3f76fd15",
+            "path": "<owned-native-documents>/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-8d3545fc-b9c4-4092-a026-56b64f5fb7b8",
+            "path": "<owned-native-documents>/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "separate_print_summary": {
+        "source_commit": "7e350d124021808e56214324b25c0bdb653b5e85",
+        "source_dirty": false,
+        "result": "PASS",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "cleanup_errors": [],
+        "completed_job": {
+          "bytes": 554589,
+          "sha256": "e2e9a7dcf0e134e9eb61b7ae60d120bd5f9a9881a6a4937376b4316434554e35",
+          "completed_jobs": 1,
+          "rendered_project_and_run_labels": true
+        },
+        "printed_text": {
+          "characters": 23735,
+          "sha256": "eccd1322c2106c5050a405ba18e1fb782ae0aa8e2c1f7004e7dac09f1f528ae2",
+          "project_label_recovered": true,
+          "run_label_recovered": true
+        },
+        "printed_visual": {
+          "characters": 902,
+          "sha256": "9f9f12f8f09e18c1bbcc65ffc78beb9e08d0b16fc494781de1089c2db3fa2665",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        }
+      }
+    }
+  },
+  "redaction": "Only absolute owned document paths in final file status are replaced by an owned-documents marker; filename spelling, clean flags, identities, hashes and all other file receipt fields remain unchanged. Generated project/report/PDF/app/default-data bytes are excluded."
+}

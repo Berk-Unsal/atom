@@ -343,5 +343,185 @@
         }
       }
     }
+  },
+  "local_package": {
+    "source_commit": "391a946dc5e552fde9c56eb63de8019765e09b4f",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3",
+      "electron": "44.11.6"
+    },
+    "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+    "rf_posts": [
+      "/api/analyze-sector"
+    ],
+    "qualification": true,
+    "package": {
+      "schema": 1,
+      "version": "0.13.1",
+      "commit": "391a946dc5e552fde9c56eb63de8019765e09b4f",
+      "source_dirty": false,
+      "platform": "darwin",
+      "arch": "arm64",
+      "shell": "electron",
+      "shell_version": "44.11.6",
+      "bundle_id": "io.github.berk-unsal.atom",
+      "trust": "internal-unsigned",
+      "public_distribution": false,
+      "data_redistribution_approved": false,
+      "binary_upload_permitted": false,
+      "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+      "data_layer_sha256": {
+        "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+        "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+      },
+      "notices_complete": true,
+      "sbom_sha256": "91fb85ba3102ef69d01aadb2484e9053ba9caadbf007ea9988f2971f2bf1faa3",
+      "license_index_sha256": "36d0e1dce059b2f1823045845cf23a7df0578fca799a3f9d4806407eddc0fbb3",
+      "file_manifest_sha256": "a9dcdf9074ae9ba694dbf0ebf72d39ce693701106257f7198cc0bddfab524668",
+      "unpacked_bytes": 464335641,
+      "native_architectures": {
+        "Contents/Frameworks/A.T.O.M Helper (GPU).app/Contents/MacOS/A.T.O.M Helper (GPU)": "arm64",
+        "Contents/Frameworks/A.T.O.M Helper (Plugin).app/Contents/MacOS/A.T.O.M Helper (Plugin)": "arm64",
+        "Contents/Frameworks/A.T.O.M Helper (Renderer).app/Contents/MacOS/A.T.O.M Helper (Renderer)": "arm64",
+        "Contents/Frameworks/A.T.O.M Helper.app/Contents/MacOS/A.T.O.M Helper": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib": "arm64",
+        "Contents/Frameworks/Mantle.framework/Versions/A/Mantle": "arm64",
+        "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC": "arm64",
+        "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt": "arm64",
+        "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel": "arm64",
+        "Contents/MacOS/atom-desktop": "arm64",
+        "Contents/Resources/atom-api": "arm64"
+      },
+      "artifacts": [
+        {
+          "file": "atom-0.13.1-darwin-arm64-internal-unsigned.zip",
+          "bytes": 154063038,
+          "sha256": "c9a46a9ea6fe68799a2590d07e41d16622ee9060af9574e965f5f202d0da846c"
+        }
+      ],
+      "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+    },
+    "api_responses": [
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/datasets",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      }
+    ],
+    "renderer_errors": [],
+    "readonly_relocated_production_bundle_launched": true,
+    "installed_root_owned_bundle_launched": false,
+    "display_session": null,
+    "pdf": {
+      "bytes": 639692,
+      "sha256": "b731f0534859b9c8a30052774941449257e81a83226e8cd5770cfb25e2997ed5"
+    },
+    "restored_project_differences": [],
+    "relaunch_preserved_version_file_association_and_profile": true,
+    "bundle_bytes_and_links_unchanged": true,
+    "owned_processes_exited": true,
+    "result": "PASS"
   }
 }

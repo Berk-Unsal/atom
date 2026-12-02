@@ -2636,7 +2636,7 @@
     },
     "docs/assets/container-alpine-security-inputs.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
-      "reason": "Frozen original failed OS scan, digest-verified image package inspection and supported repository package metadata; no successful candidate image scan is inferred from index data alone."
+      "reason": "Frozen baseline OS scan and digest-verified repository/image inputs, separate clean local ARM64 healthy-image/scanner receipts and exact-source successful Ubuntu amd64 container-security job; overall Quality and external release gates remain separate."
     }
   }
 }

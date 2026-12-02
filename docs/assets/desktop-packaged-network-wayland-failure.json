@@ -1,0 +1,596 @@
+{
+  "recorded": "2026-12-02",
+  "head_commit": "943f0129b51dbeba65104e5411014b0108070af3",
+  "execution_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+  "run": 46843415106,
+  "artifact": 15585223385,
+  "scope": "Original exact-viewport assertion failure in the first installed native Wayland network case, before RF. No passing network result is inferred.",
+  "packaged": {
+    "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+    "source_dirty": false,
+    "reference": {
+      "platform": "linux",
+      "architecture": "x64",
+      "kernel": "7.0.0-1018-aws",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpus": 4,
+      "memory_bytes": 16464269312,
+      "node": "v24.22.3",
+      "electron": "44.11.6"
+    },
+    "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+    "rf_posts": [
+      "/api/analyze-sector"
+    ],
+    "qualification": true,
+    "package": {
+      "schema": 1,
+      "version": "0.13.1",
+      "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+      "source_dirty": false,
+      "platform": "linux",
+      "arch": "x64",
+      "shell": "electron",
+      "shell_version": "44.11.6",
+      "bundle_id": "io.github.berk-unsal.atom",
+      "trust": "internal-unsigned",
+      "public_distribution": false,
+      "data_redistribution_approved": false,
+      "binary_upload_permitted": false,
+      "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+      "data_layer_sha256": {
+        "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+        "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+      },
+      "notices_complete": true,
+      "sbom_sha256": "a1a3c0e6df0ccaea7b60334a7d4b6aafc47cc235e47922482ec95f47e61221ff",
+      "license_index_sha256": "c976eaf66bd8e76011e1ba87088c5fdd2a182bc0b26f246042c9c79252005526",
+      "file_manifest_sha256": "35911566612d284dc59cda8f22b0c94769fbc8744012338300661202a180c75c",
+      "unpacked_bytes": 460661137,
+      "native_architectures": {
+        "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+        "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=4RDZ7YdPBc-feRZy0FHj/wHmnO3dCEes9D_01BlAq/CyTjRqHuGVioU7uNGR6W/xduKgwyuHUZnS7HvaCiI, BuildID[sha1]=d6488e2ab8cb66c3a0f90d92867a8c2ec766ea82, with debug_info, not stripped"
+      },
+      "artifacts": [
+        {
+          "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+          "bytes": 149684886,
+          "sha256": "6cd2bfbb710ab5104f8d96a0cf723dd13a0995cab923ac5b78483d6df20402fc"
+        }
+      ],
+      "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+    },
+    "api_responses": [
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      }
+    ],
+    "renderer_errors": [],
+    "readonly_relocated_production_bundle_launched": false,
+    "installed_root_owned_bundle_launched": true,
+    "display_session": "wayland",
+    "pdf": {
+      "bytes": 361565,
+      "sha256": "23d984671eb253ae3ac5a78572c6c299ec3eb974207d20a110df1444b1ff1963"
+    },
+    "restored_project_differences": null,
+    "network": {
+      "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+      "phase": "startup",
+      "rf_posts": [],
+      "endpoints": {},
+      "viewport": {
+        "width": 1440,
+        "height": 860
+      },
+      "result": "FAIL",
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   height: 860,\n-   height: 900,\n    width: 1440\n  }\n",
+      "window_state": [
+        {
+          "visible": true,
+          "minimized": false,
+          "bounds": {
+            "x": 22,
+            "y": 19,
+            "width": 1440,
+            "height": 925
+          }
+        }
+      ],
+      "run_state": [
+        "Run needed"
+      ]
+    },
+    "result": "FAIL",
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   height: 860,\n-   height: 900,\n    width: 1440\n  }\n",
+    "failure_diagnostics": {
+      "unavailable": "renderer closed or unavailable"
+    },
+    "failure_logs": {
+      "host": [
+        {
+          "time": "2026-12-02T08:44:59.856Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-start",
+          "version": "unknown",
+          "commit": "unknown",
+          "platform": "linux",
+          "arch": "x64",
+          "fallback": false
+        },
+        {
+          "time": "2026-12-02T08:45:00.454Z",
+          "level": "info",
+          "component": "host",
+          "event": "build",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        {
+          "time": "2026-12-02T08:45:05.562Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-stop",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        {
+          "time": "2026-12-02T08:45:05.669Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-start",
+          "version": "unknown",
+          "commit": "unknown",
+          "platform": "linux",
+          "arch": "x64",
+          "fallback": false
+        },
+        {
+          "time": "2026-12-02T08:45:05.714Z",
+          "level": "info",
+          "component": "host",
+          "event": "build",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        {
+          "time": "2026-12-02T08:45:10.495Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-stop",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        }
+      ],
+      "backend": [
+        {
+          "time": "2026-12-02T08:45:00.601Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "starting",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 1
+        },
+        {
+          "time": "2026-12-02T08:45:00.612Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": false,
+          "sequence": 2
+        },
+        {
+          "time": "2026-12-02T08:45:00.709Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 3
+        },
+        {
+          "time": "2026-12-02T08:45:00.709Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 4
+        },
+        {
+          "time": "2026-12-02T08:45:03.829Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 5
+        },
+        {
+          "time": "2026-12-02T08:45:03.902Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "ready",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 6
+        },
+        {
+          "time": "2026-12-02T08:45:05.544Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopping",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 7
+        },
+        {
+          "time": "2026-12-02T08:45:05.560Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopping",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 8
+        },
+        {
+          "time": "2026-12-02T08:45:05.560Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 9
+        },
+        {
+          "time": "2026-12-02T08:45:05.562Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 10
+        },
+        {
+          "time": "2026-12-02T08:45:05.773Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "starting",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 1
+        },
+        {
+          "time": "2026-12-02T08:45:05.786Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": false,
+          "sequence": 2
+        },
+        {
+          "time": "2026-12-02T08:45:05.912Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 3
+        },
+        {
+          "time": "2026-12-02T08:45:05.912Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 4
+        },
+        {
+          "time": "2026-12-02T08:45:09.073Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 5
+        },
+        {
+          "time": "2026-12-02T08:45:09.149Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "ready",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 6
+        },
+        {
+          "time": "2026-12-02T08:45:10.477Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopping",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 7
+        },
+        {
+          "time": "2026-12-02T08:45:10.493Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopping",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 8
+        },
+        {
+          "time": "2026-12-02T08:45:10.493Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 9
+        },
+        {
+          "time": "2026-12-02T08:45:10.495Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 10
+        }
+      ]
+    },
+    "screenshot_failure": "page.screenshot: Target page, context or browser has been closed"
+  },
+  "installed": {
+    "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+    "platform": "linux",
+    "arch": "x64",
+    "display_session": "wayland",
+    "fixture": "Previous Debian package version only; app source/VERSION remain current. Tests apt upgrade dispatch, not a real historical product migration.",
+    "phases": [],
+    "result": "FAIL",
+    "failure": "Command failed: /opt/hostedtoolcache/node/24.22.3/x64/bin/node /home/runner/work/atom/atom/desktop/test/packaged.mjs --installed"
+  }
+}

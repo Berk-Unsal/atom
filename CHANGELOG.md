@@ -31,6 +31,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Fixed
 
+- Pin supported Alpine runtime security updates for BusyBox and OpenSSL in the production and Core Lab adapter container images.
+
 - Update frontend lint and desktop packaging dependencies for current cross-spawn, minimatch and glob security advisories while retaining supported tool major versions.
 
 - Share repeated immutable building metadata strings within each validated load, using a bounded table while preserving independent tag maps and complete footprint values. Native timing and whole-app memory qualification remain separate.

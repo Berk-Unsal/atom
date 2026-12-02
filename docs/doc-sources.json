@@ -2629,6 +2629,14 @@
     "docs/assets/desktop-tooling-security-audit.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Frozen exact-lock before/after npm tooling audits; retains historical versus current scope and does not establish shipped-app exploitability or public-release acceptance."
+    },
+    "docs/container-security-follow-up.md": {
+      "classification": "INTERNAL DESIGN",
+      "reason": "Unmerged exact supported-package security patch proposal; actual final image qualification and independent desktop/release gates remain explicit."
+    },
+    "docs/assets/container-alpine-security-inputs.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen original failed OS scan, digest-verified image package inspection and supported repository package metadata; no successful candidate image scan is inferred from index data alone."
     }
   }
 }

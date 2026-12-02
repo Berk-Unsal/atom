@@ -31,6 +31,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Fixed
 
+- Pin supported Alpine runtime security updates for BusyBox and OpenSSL in the production and Core Lab adapter container images.
+
 - Share repeated immutable building metadata strings within each validated load, using a bounded table while preserving independent tag maps and complete footprint values. Native timing and whole-app memory qualification remain separate.
 
 - Allow the owned main frame to fetch fixed bundled JS/CSS during the host's initial app navigation while its document is still uncommitted, addressing the captured early-entry-script rejection without granting API or native authority.

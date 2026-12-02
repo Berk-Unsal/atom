@@ -1,0 +1,84 @@
+{
+  "recorded": "2026-12-02",
+  "baseline_run": 46843415254,
+  "baseline_head": "943f0129b51dbeba65104e5411014b0108070af3",
+  "baseline_execution": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+  "scope": "Read-only digest-verified official Alpine amd64 package-layer inspection and supported-repository index metadata. Original failed Trivy lines retained; actual candidate image build/scan is separate.",
+  "registry": {
+    "baseline": {
+      "index_digest": "sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a",
+      "amd64_manifest_digest": "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b",
+      "packages": {
+        "busybox": "1.37.0-r31",
+        "busybox-binsh": "1.37.0-r31",
+        "libcrypto3": "3.5.9-r0",
+        "libssl3": "3.5.9-r0",
+        "ssl_client": "1.37.0-r31",
+        "zlib": "1.3.2-r1"
+      }
+    },
+    "current": {
+      "index_digest": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "amd64_manifest_digest": "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b",
+      "packages": {
+        "busybox": "1.37.0-r31",
+        "busybox-binsh": "1.37.0-r31",
+        "libcrypto3": "3.5.9-r0",
+        "libssl3": "3.5.9-r0",
+        "ssl_client": "1.37.0-r31",
+        "zlib": "1.3.2-r1"
+      }
+    }
+  },
+  "supported_repository": {
+    "repository": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+    "packages": {
+      "busybox": {
+        "V": "1.37.0-r32",
+        "C": "Q1Ka9nTpjodDZNtwcyx2biecwq7Lw=",
+        "o": "busybox",
+        "c": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
+      },
+      "busybox-binsh": {
+        "V": "1.37.0-r32",
+        "C": "Q1viLH9/ClfO3oEZyBE2+wChHtF6M=",
+        "o": "busybox",
+        "c": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
+      },
+      "libcrypto3": {
+        "V": "3.5.10-r0",
+        "C": "Q12DIotz1BRwXHvzuX/0smESEbadw=",
+        "o": "openssl",
+        "c": "cfb6d6707229d0229667025f983ba271d3c02bec"
+      },
+      "libssl3": {
+        "V": "3.5.10-r0",
+        "C": "Q1IFFMjb8Nw35w9C5uz7N2tpnl970=",
+        "o": "openssl",
+        "c": "cfb6d6707229d0229667025f983ba271d3c02bec"
+      },
+      "ssl_client": {
+        "V": "1.37.0-r32",
+        "C": "Q1Fudj49vylaWnBGweFhD0ZXdEsBY=",
+        "o": "busybox",
+        "c": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
+      },
+      "zlib": {
+        "V": "1.4-r0",
+        "C": "Q14j+c5OMsvdJ78cidhOg7phxCkLw=",
+        "o": "zlib",
+        "c": "bdf501c870a92a05c097857401f69c48c4810384"
+      }
+    }
+  },
+  "original_scan_lines": [
+    "container-security\tScan production image\t2026-12-02T08:42:04.3094529Z Total: 7 (HIGH: 7, CRITICAL: 0)",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3098635Z │ busybox       │ CVE-2026-140044 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3102245Z │ busybox-binsh │                 │          │        │                   │               │                                                              │",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3105744Z │ libcrypto3    │ CVE-2026-107494 │          │        │ 3.5.9-r0          │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3109394Z │               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3113025Z │ libssl3       │ CVE-2026-107494 │          │        │                   │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3116925Z │               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │",
+    "container-security\tScan production image\t2026-12-02T08:42:04.3120935Z │ ssl_client    │ CVE-2026-140044 │          │        │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │"
+  ]
+}

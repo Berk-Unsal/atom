@@ -179,15 +179,17 @@ class Guest:
         deadline = time.monotonic() + 180
         session = None
         while time.monotonic() < deadline:
-            rows = self.ssh("loginctl", "list-sessions", "--no-legend", check=False).stdout.splitlines()
-            for row in rows:
-                parts = row.split()
-                if len(parts) < 3 or parts[2] != self.user:
-                    continue
-                details = self.ssh("loginctl", "show-session", parts[0], "-p", "Active", "-p", "Type", "-p", "Class").stdout
-                values = dict(line.split("=", 1) for line in details.splitlines() if "=" in line)
-                if values.get("Active") == "yes" and values.get("Class") == "user" and values.get("Type") in ["wayland", "x11"]:
-                    session = {"type": values["Type"], "active": True, "class": "user"}
+            session = None
+            # Each SSH observation creates a short-lived login session. Query
+            # the actual local seat instead, and tolerate its setup transition
+            # disappearing between read-only observations within the same bound.
+            active = self.ssh("loginctl", "show-seat", "seat0", "-p", "ActiveSession", "--value", check=False)
+            if active.returncode == 0 and active.stdout.strip():
+                details = self.ssh("loginctl", "show-session", active.stdout.strip(), "-p", "Active", "-p", "Type", "-p", "Class", "-p", "Name", check=False)
+                values = dict(line.split("=", 1) for line in details.stdout.splitlines() if "=" in line)
+                if (details.returncode == 0 and values.get("Name") == self.user and values.get("Active") == "yes"
+                        and values.get("Class") == "user" and values.get("Type") in ["wayland", "x11"]):
+                    session = {"seat": "seat0", "type": values["Type"], "active": True, "class": "user"}
             shell = self.ssh("pgrep", "-u", str(self.uid), "-x", "gnome-shell", check=False)
             if session and shell.returncode == 0:
                 break
@@ -196,7 +198,7 @@ class Guest:
             raise RuntimeError("A logged-in full GNOME session did not become ready")
         installed = self.ssh("dpkg-query", "-W", "-f=${Package}\t${Version}\n", "gnome-shell", "gnome-software", "gdm3", "ubuntu-session").stdout
         tools = self.ssh("sh", "-c", "for tool in node npm go git docker cc gcc; do command -v \"$tool\" && true; done; true").stdout.splitlines()
-        assert not tools, "Developer tool unexpectedly present in fresh guest"
+        assert not tools, "Developer tool unexpectedly present in fresh guest: " + ", ".join(tools)
         assert self.ssh("id", "-u").stdout.strip() == str(self.uid)
         fixture_fs = self.ssh("findmnt", "--noheadings", "--output", "FSTYPE", "--target", str(self.share)).stdout.strip()
         assert fixture_fs == "9p", "Private fixture share was not mounted"

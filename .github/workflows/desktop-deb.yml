@@ -95,6 +95,8 @@ jobs:
         run: |
           python3 desktop/test/native_dialog_driver_test.py
           python3 desktop/test/fresh_gnome_gui_test.py
+          python3 desktop/test/native_print_driver_test.py
+          python3 desktop/test/fresh_gnome_print_test.py
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -105,7 +107,7 @@ jobs:
       - name: Prepare only disposable runner virtualization tools
         run: |
           sudo apt-get -o Acquire::Retries=3 update --error-on=any
-          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends dpkg-dev binutils desktop-file-utils appstream file libgtk-3-0t64 libnss3 libasound2t64 libgbm1 libxss1 libxshmfence1 libxkbcommon0 libatk-bridge2.0-0t64 libcups2t64 acl qemu-system-x86 qemu-system-gui seabios cloud-image-utils openssh-client python3-pil tesseract-ocr
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends dpkg-dev binutils desktop-file-utils appstream file libgtk-3-0t64 libnss3 libasound2t64 libgbm1 libxss1 libxshmfence1 libxkbcommon0 libatk-bridge2.0-0t64 libcups2t64 acl qemu-system-x86 qemu-system-gui seabios cloud-image-utils openssh-client python3-pil tesseract-ocr poppler-utils
           sudo usermod -aG kvm "$(id -un)"
           if [ -c /dev/kvm ]; then sudo setfacl -m "u:$(id -u):rw" /dev/kvm; fi
       - run: npm ci --prefix frontend-react
@@ -132,6 +134,7 @@ jobs:
             desktop/test-results/fresh-gnome-install-first-minute.png
             desktop/test-results/fresh-gnome-smoke.json
             desktop/test-results/fresh-gnome-smoke-failure.png
-            desktop/test-results/fresh-gnome-print-dialog.png
+            desktop/test-results/fresh-gnome-print-cancel-dialog.png
+            desktop/test-results/fresh-gnome-print-print-dialog.png
           if-no-files-found: warn
           retention-days: 30

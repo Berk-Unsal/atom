@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Observe the owned VM's real Print controls, then send one native Escape."""
+"""Operate the owned VM's observed native Print dialog exactly once."""
 import argparse
 import importlib.util
 import json
@@ -20,12 +20,23 @@ def module(name, filename):
     return loaded
 
 
+def tablet_click(qmp, point, size=(1600, 1200)):
+    assert len(point) == 2 and all(0 <= value < bound for value, bound in zip(point, size))
+    mice = qmp("query-mice")
+    assert len([mouse for mouse in mice if mouse["current"] and mouse["absolute"]]) == 1
+    events = [{"type": "abs", "data": {"axis": axis, "value": round(value * 32767 / (bound - 1))}}
+              for axis, value, bound in zip(["x", "y"], point, size)]
+    qmp("input-send-event", {"events": events + [{"type": "btn", "data": {"button": "left", "down": True}}]})
+    qmp("input-send-event", {"events": [{"type": "btn", "data": {"button": "left", "down": False}}]})
+
+
 def main():
     if (os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
             or sys.platform != "linux" or platform.machine() != "x86_64" or os.getuid() < 1001):
         raise SystemExit("Fresh GNOME Print input requires the owned disposable hosted Ubuntu VM")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--control", required=True)
+    parser.add_argument("--action", choices=["cancel", "print"], default="cancel")
     args = parser.parse_args()
     control = Path(args.control)
     assert control.is_absolute() and control.resolve(strict=True) == control
@@ -45,7 +56,7 @@ def main():
     qmp = lambda execute, arguments=None: vm.Guest.qmp(owner, execute, arguments)
     assert qmp("query-name") == {"name": "atom-fresh-gnome-owned"}
     from PIL import Image
-    output = Path(__file__).resolve().parents[1] / "test-results/fresh-gnome-print-dialog.png"
+    output = Path(__file__).resolve().parents[1] / f"test-results/fresh-gnome-print-{args.action}-dialog.png"
     deadline = time.monotonic() + 35
     labels = None
     while time.monotonic() < deadline:
@@ -54,6 +65,14 @@ def main():
         image = Image.open(frame)
         assert image.size == (1600, 1200), "Unexpected owned guest display geometry"
         image.save(output)
+        if args.action == "print":
+            try:
+                selected = widgets.inspect_pixels(output, transport, expected_size=(1600, 1200))
+                labels = {"selected_local_queue": "AtomQualification", "widgets": selected}
+                break
+            except RuntimeError:
+                time.sleep(0.2)
+                continue
         observed = subprocess.run(["tesseract", str(output), "stdout", "--psm", "11", "tsv"],
                                   capture_output=True, text=True, timeout=10, check=True)
         words = widgets.parse_words(observed.stdout)
@@ -74,10 +93,15 @@ def main():
         time.sleep(0.2)
     assert labels is not None, "The actual native Print title, Cancel, General tab and Printer table were not identified"
     # No blind input/replay: the actual virtual display was observed first.
-    qmp("send-key", {"keys": [{"type": "qcode", "data": "esc"}], "hold-time": 100})
-    print(json.dumps({"scope": "Owned fresh VM actual Print-dialog cancellation only; no submitted job, paper or full D11 acceptance",
+    if args.action == "cancel":
+        qmp("send-key", {"keys": [{"type": "qcode", "data": "esc"}], "hold-time": 100})
+    else:
+        tablet_click(qmp, widgets.center(selected["print"]))
+    print(json.dumps({"scope": "Owned fresh VM actual native Print action only; completed output and full D11 acceptance require separate caller checks",
+                      "action": args.action,
                       "display_pixels": {"width": 1600, "height": 1200}, "native_control_labels": labels,
-                      "native_widgets_only": True, "input": "one QEMU USB keyboard Escape", "input_requests": 1}))
+                      "native_widgets_only": True, "input": "one QEMU USB keyboard Escape" if args.action == "cancel" else "one QEMU USB tablet click on observed native Print",
+                      "input_requests": 1}))
 
 
 if __name__ == "__main__":

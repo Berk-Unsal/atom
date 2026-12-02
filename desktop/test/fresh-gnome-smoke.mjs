@@ -16,7 +16,7 @@ const [control, scratch] = process.argv.slice(2), root = path.resolve(import.met
 const transport = await guestTransport(control);
 assert.equal(await fs.realpath(scratch), path.join(path.dirname(path.dirname(control)), "share"));
 const identity = sourceIdentity(root);
-const result = { source_commit: identity.source_commit, source_dirty: identity.source_dirty, automation_host: identity.reference, scope: "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel and full-layer dataset cases use actual OS controls. Submitted Print output, other faults/parity/performance and full D11 acceptance remain separate.", result: "FAIL", rf_posts: [] };
+const result = { source_commit: identity.source_commit, source_dirty: identity.source_dirty, automation_host: identity.reference, scope: "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel/completed-local-print and full-layer dataset cases use actual OS controls. Other faults/parity/performance and full D11 acceptance remain separate.", result: "FAIL", rf_posts: [] };
 assert.equal(result.source_dirty, false);
 const version = (await fs.readFile(path.join(root, "VERSION"), "utf8")).trim();
 const home = path.join(scratch, "Guest native home — çığ spaces"), file = path.join(scratch, "Türkçe guest.atom-project.json"), pdf = path.join(scratch, "Guest report — çığ.pdf");

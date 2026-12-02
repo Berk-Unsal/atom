@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { waitForRuntime } from "./runtime-wait.mjs";
 import { sleep, sha256 } from "./qualification-support.mjs";
 import { exportProjectFile } from "../../frontend-react/src/utils/projectStore.js";
@@ -12,10 +13,10 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
   const file = path.join(documents, "Çankaya Ağ Planı — çığ.atom-project.json"), copy = path.join(documents, "Imported copy — çığ.atom-project.json"), pdf = path.join(documents, "Türkçe report — çığ.pdf");
   const env = { ...process.env, HOME: home, PATH: "/usr/bin:/bin", XDG_DATA_HOME: path.join(home, "data"), XDG_CONFIG_HOME: path.join(home, "config"), XDG_CACHE_HOME: path.join(home, "cache"), XDG_STATE_HOME: path.join(home, "state") };
   delete env.ELECTRON_RUN_AS_NODE;
-  Object.assign(evidence, { result: "FAIL", scope: "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation, report Save PDF and actual Print-dialog cancellation. No supplied chooser response. Submitted Print jobs and dataset/fault/performance coverage remain separately required.", dialogs: [], rf_posts: [] });
+  Object.assign(evidence, { result: "FAIL", scope: "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation, Unicode Save PDF, actual Print cancellation and completed local virtual-printer report output. No supplied chooser or Print response. Physical paper and full D11 acceptance remain separate.", dialogs: [], rf_posts: [] });
   let app, page, owned = [];
-  async function until(predicate, message) {
-    const deadline = Date.now() + 30_000;
+  async function until(predicate, message, timeout = 30_000) {
+    const deadline = Date.now() + timeout;
     while (Date.now() < deadline) { if (await predicate()) return; await sleep(50); }
     throw new Error(message);
   }
@@ -36,6 +37,15 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     }));
   }
   const states = () => page.evaluate(async () => (await window.atomDesktop.getProjectFileState()).value);
+  const artifacts = () => page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open("atom-artifacts", 1);
+    request.onupgradeneeded = () => request.transaction.abort(); request.onerror = () => reject(new Error("Guest artifact store unavailable"));
+    request.onsuccess = () => {
+      const database = request.result, read = database.transaction("metadata").objectStore("metadata").getAll();
+      read.onsuccess = () => { database.close(); resolve(read.result.map((row) => ({ id: row.metadata.artifact_id, hash: row.metadata.content_hash }))); };
+      read.onerror = () => { database.close(); reject(new Error("Guest artifact metadata unavailable")); };
+    };
+  }));
   async function clean(target) {
     const project = await activeProject();
     return (await states()).some((state) => state.id === project.id && state.path === target && !state.dirty);
@@ -89,14 +99,43 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     await page.getByRole("button", { name: "Save PDF", exact: true }).click(); await drive("save", "Save A.T.O.M report", pdf);
     await until(() => page.getByRole("button", { name: "Save PDF", exact: true }).isEnabled(), "Real PDF export did not finish");
     const report = await fs.readFile(pdf); assert.equal(report.subarray(0, 5).toString(), "%PDF-"); evidence.pdf = { bytes: report.length, sha256: sha256(report) };
+    const savedText = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8", timeout: 10_000 });
+    assert.ok(savedText.includes("Çankaya Ağ Planı") && savedText.includes("Simulation Run"));
+    evidence.saved_pdf_unicode_text_preserved = true;
     evidence.phase = "actual native Print cancellation";
     const appPID = await app.evaluate(() => process.pid);
     evidence.printers = await app.evaluate(async ({ BrowserWindow }) => (await BrowserWindow.getAllWindows()[0].webContents.getPrintersAsync()).map((printer) => ({ name: printer.name, status: printer.status })));
+    assert.ok(evidence.printers.some((printer) => printer.name === "AtomQualification"));
+    const beforePrint = await transport.printerState();
+    const retainedArtifacts = await artifacts(); assert.ok(retainedArtifacts.length > 0);
+    assert.equal(beforePrint.default, "system default destination: AtomQualification");
+    assert.deepEqual(beforePrint.all_jobs, []); assert.equal(beforePrint.pdf_count, 0);
     await page.getByRole("button", { name: "Print", exact: true }).click();
-    evidence.print_cancel = await transport.cancelPrint(appPID);
+    evidence.print_cancel = await transport.printAction(appPID, "cancel");
     await until(() => page.getByRole("button", { name: "Print", exact: true }).isEnabled(), "Actual Print cancellation did not return");
     assert.equal(sha256(await fs.readFile(pdf)), evidence.pdf.sha256);
-    evidence.print_cancel_preserved_saved_pdf = true;
+    assert.deepEqual(await transport.printerState(), beforePrint); evidence.print_cancel_preserved_saved_pdf_and_queue = true;
+    let retainedAfterPrint = await artifacts();
+    for (const artifact of retainedArtifacts) assert.ok(retainedAfterPrint.some((row) => row.id === artifact.id && row.hash === artifact.hash));
+    evidence.phase = "actual native Print submission and local output";
+    await page.getByRole("button", { name: "Print", exact: true }).click();
+    evidence.print_submit = await transport.printAction(appPID, "print");
+    await until(() => page.getByRole("button", { name: "Print", exact: true }).isEnabled(), "Actual Print submission did not return");
+    await until(async () => { const state = await transport.printerState(); return state.completed_jobs.length === 1 && state.pdf_count === 1; }, "Actual local CUPS printer did not complete one report", 60_000);
+    const printed = path.join(root, "printed-report.pdf"), state = await transport.printerState(printed);
+    assert.equal(state.all_jobs.length, 1); assert.equal(state.completed_jobs.length, 1);
+    const bytes = await fs.readFile(printed); assert.equal(sha256(bytes), state.pdf.sha256);
+    evidence.completed_print_job = { ...state.pdf, queue: "AtomQualification", completed_jobs: state.completed_jobs.length };
+    const raster = path.join(root, "printed-report");
+    execFileSync("pdftoppm", ["-f", "1", "-singlefile", "-scale-to-x", "1400", "-scale-to-y", "-1", "-png", printed, raster], { timeout: 20_000 });
+    const visualText = execFileSync("tesseract", [raster + ".png", "stdout", "--psm", "3"], { encoding: "utf8", timeout: 20_000 });
+    const folded = visualText.normalize("NFKD").replace(/\p{M}/gu, "").replaceAll("ı", "i").toLowerCase().replace(/\s+/g, " ");
+    evidence.printed_visual = { characters: visualText.length, sha256: sha256(visualText), project_label_recovered: folded.includes("cankaya ag plani"), run_label_recovered: folded.includes("simulation run"), report_title_recovered: folded.includes("planning report") };
+    assert.ok(evidence.printed_visual.project_label_recovered && evidence.printed_visual.run_label_recovered && evidence.printed_visual.report_title_recovered);
+    assert.equal(sha256(await fs.readFile(pdf)), evidence.pdf.sha256);
+    retainedAfterPrint = await artifacts();
+    for (const artifact of retainedArtifacts) assert.ok(retainedAfterPrint.some((row) => row.id === artifact.id && row.hash === artifact.hash));
+    evidence.native_print_actions_preserved_retained_artifacts = true;
     await command("atom-project-save"); await settledDialog(); await until(() => clean(copy), "Final native Save did not finish clean");
     await until(async () => (await states()).filter((state) => state.path).every((state) => !state.dirty), "Associated files did not all finish hashing clean");
     assert.equal(sha256(await fs.readFile(file)), sha256(saved)); assert.deepEqual(evidence.rf_posts, ["/api/analyze-sector"]);

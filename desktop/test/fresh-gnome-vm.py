@@ -127,11 +127,15 @@ class Guest:
                        "ssh_authorized_keys": [self.key.with_suffix(".pub").read_text().strip()]}],
             "ssh_pwauth": False, "package_update": True, "package_upgrade": True,
             "apt": {"conf": 'Acquire::Retries "3"; APT::Update::Error-Mode "any";'},
-            "packages": ["ubuntu-desktop-minimal", "gnome-software", "packagekit", "python3-pyatspi", "python3-gi", "dbus-x11"],
+            "packages": ["ubuntu-desktop-minimal", "gnome-software", "packagekit", "python3-pyatspi", "python3-gi", "dbus-x11",
+                         "cups", "cups-client", "printer-driver-cups-pdf"],
             "mounts": [["atomshare", str(self.share), "9p", "trans=virtio,version=9p2000.L,msize=1048576,_netdev,nofail", "0", "0"]],
             # Git ships in this cloud base. Remove it before any app acceptance;
             # runtime libraries and the ordinary GNOME manager remain installed.
             "runcmd": [["apt-get", "purge", "-y", "git", "git-man"], ["python3", "-c", configure],
+                       ["systemctl", "enable", "--now", "cups"],
+                       ["lpadmin", "-p", "AtomQualification", "-E", "-v", "cups-pdf:/", "-P", "/usr/share/ppd/cups-pdf/CUPS-PDF_opt.ppd", "-o", "printer-is-shared=false", "-D", "AtomQualification"],
+                       ["lpadmin", "-d", "AtomQualification"],
                        ["systemctl", "set-default", "graphical.target"], ["systemctl", "enable", "--now", "gdm3"]],
         }
         (self.transport / "user-data").write_text("#cloud-config\n" + json.dumps(config))

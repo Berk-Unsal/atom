@@ -148,15 +148,43 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
         { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });
       return JSON.parse(receipt);
     },
-    async cancelPrint(appPID) {
+    async printAction(appPID, action = "cancel") {
       assert.ok(Number.isSafeInteger(appPID) && appPID > 0);
+      assert.ok(["cancel", "print"].includes(action));
       remotePython(config, `import json,os,pathlib,sys
 pid=json.loads(sys.stdin.readline()); process=pathlib.Path('/proc/%s'%pid)
 assert process.stat().st_uid==os.getuid()
 executable=(process/'exe').resolve(strict=True)
 assert str(executable)=='${guestExecutable}' and executable.stat().st_uid==0`, appPID);
       const driver = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-print-cancel.py");
-      return JSON.parse(execFileSync("python3", [driver, "--control", file], { encoding: "utf8", timeout: 90_000, maxBuffer: 128 * 1024 }));
+      return JSON.parse(execFileSync("python3", [driver, "--control", file, "--action", action], { encoding: "utf8", timeout: 90_000, maxBuffer: 128 * 1024 }));
+    },
+    async printerState(destination = null) {
+      const root = path.join(config.share, "native-surfaces");
+      if (destination) assert.ok(path.resolve(destination).startsWith(root + path.sep));
+      return JSON.parse(remotePython(config, `import hashlib,json,os,pathlib,subprocess,sys
+p=json.loads(sys.stdin.readline()); os.umask(0o077)
+assert json.loads(pathlib.Path('/etc/atom-fresh-gnome-ci.json').read_text()) == p['identity']
+assert os.getuid() == p['identity']['uid']
+def cups(*args):
+ return subprocess.run(['lpstat',*args],capture_output=True,text=True,check=True,timeout=10,env={**os.environ,'LC_ALL':'C'}).stdout.strip()
+directory=pathlib.Path('/home/atom-ci/PDF')
+files=[]
+if directory.exists():
+ assert not directory.is_symlink() and directory.stat().st_uid==os.getuid()
+ for file in directory.iterdir():
+  assert not file.is_symlink() and file.is_file() and file.stat().st_uid==os.getuid()
+  if file.suffix.lower()=='.pdf': files.append(file)
+result={'default':cups('-d'),'all_jobs':cups('-W','all','-o','AtomQualification').splitlines(),'completed_jobs':cups('-W','completed','-o','AtomQualification').splitlines(),'pdf_count':len(files)}
+if p['destination']:
+ assert len(files)==1 and len(result['completed_jobs'])==1
+ root=pathlib.Path(p['root']); destination=pathlib.Path(p['destination'])
+ assert root.resolve(strict=True)==root and root.stat().st_uid==os.getuid() and root.stat().st_mode&0o777==0o700
+ assert destination.parent.resolve(strict=True)==root and destination.suffix=='.pdf'
+ content=files[0].read_bytes(); assert content.startswith(b'%PDF-') and len(content)>0
+ with destination.open('xb') as copied: copied.write(content)
+ result['pdf']={'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()}
+print(json.dumps(result))`, { identity: { uid: config.uid, user: config.user, nonce: config.nonce }, root, destination }));
     },
     async assertExited(pids) {
       assert.ok(pids.every((pid) => Number.isSafeInteger(pid) && pid > 0));

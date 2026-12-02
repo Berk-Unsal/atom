@@ -1,0 +1,29 @@
+{
+  "recorded": "2026-12-02",
+  "run": 46858727282,
+  "scope": "First exact 5a0f280 full-guest attempt failed at host KVM open before boot. No guest/app acceptance is inferred; private image/key cleanup succeeded.",
+  "receipt": {
+    "source_commit": "5a0f2800ca23c53a5909e3daba7840493c0f06e3",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME baseline preparation only. No graphical A.T.O.M installation, D11, physical input/presentation, performance or distribution acceptance.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "boot",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "result": "FAIL",
+    "failure": "Owned QEMU exited: Could not access KVM kernel module: Permission denied\nqemu-system-x86_64: failed to initialize kvm: Permission denied\n",
+    "boot_observation": {
+      "serial_output_present": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  }
+}

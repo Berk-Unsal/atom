@@ -137,6 +137,12 @@ class Guest:
             str(self.transport / "seed.img"), str(self.transport / "user-data"), str(self.transport / "meta-data"))
 
     def start(self):
+        device = Path("/dev/kvm").stat()
+        self.kvm_at_launch = {"uid": os.getuid(), "effective_uid": os.geteuid(), "gid": os.getgid(),
+                              "supplementary_gids": os.getgroups(), "device_owner": device.st_uid,
+                              "device_group": device.st_gid, "device_mode": oct(device.st_mode & 0o777),
+                              "accessible": os.access("/dev/kvm", os.R_OK | os.W_OK)}
+        assert self.kvm_at_launch["accessible"], "KVM device access unavailable at guest launch"
         self.log = (self.transport / "qemu.stderr").open("w")
         self.process = subprocess.Popen([
             "qemu-system-x86_64", "-name", "atom-fresh-gnome-owned", "-machine", "q35,accel=kvm", "-cpu", "host",
@@ -268,6 +274,7 @@ def main():
         result["result"] = "FAIL"
         result["failure"] = str(error)
     finally:
+        result["kvm_at_launch"] = getattr(guest, "kvm_at_launch", None)
         result["boot_observation"] = guest.boot_observation()
         result["owned_guest_and_private_image_key_cleanup"] = guest.close()
         (OUTPUT / "fresh-gnome-baseline.json").write_text(json.dumps(result, indent=2) + "\n")

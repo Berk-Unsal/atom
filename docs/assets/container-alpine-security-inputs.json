@@ -2007,5 +2007,191 @@
         ]
       }
     }
+  },
+  "ubuntu_ci": {
+    "head_commit": "e53d9c58218a72d53c477452d583f9e4d4398032",
+    "execution_commit": "a708ceaeee24e3326002dba64913bcc453943f33",
+    "run": 46846571371,
+    "job": {
+      "id": 143340295626,
+      "run_id": 46846571371,
+      "workflow_name": "Quality",
+      "head_branch": "codex/atom-alpine-security",
+      "run_url": "https://api.github.com/repos/Berk-Unsal/atom/actions/runs/46846571371",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOS_JrHc8AAAAhX79Vyg",
+      "head_sha": "e53d9c58218a72d53c477452d583f9e4d4398032",
+      "url": "https://api.github.com/repos/Berk-Unsal/atom/actions/jobs/143340295626",
+      "html_url": "https://github.com/Berk-Unsal/atom/actions/runs/46846571371/job/143340295626",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T08:59:55Z",
+      "started_at": "2026-12-02T08:59:57Z",
+      "completed_at": "2026-12-02T09:02:57Z",
+      "name": "container-security",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T08:59:58Z",
+          "completed_at": "2026-12-02T09:00:00Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:00:00Z",
+          "completed_at": "2026-12-02T09:00:13Z"
+        },
+        {
+          "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:00:13Z",
+          "completed_at": "2026-12-02T09:00:22Z"
+        },
+        {
+          "name": "Build production image for inspection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T09:00:22Z",
+          "completed_at": "2026-12-02T09:01:33Z"
+        },
+        {
+          "name": "Check production zlib security floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T09:01:33Z",
+          "completed_at": "2026-12-02T09:01:33Z"
+        },
+        {
+          "name": "Generate SPDX SBOM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T09:01:33Z",
+          "completed_at": "2026-12-02T09:01:38Z"
+        },
+        {
+          "name": "Scan production image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T09:01:38Z",
+          "completed_at": "2026-12-02T09:01:53Z"
+        },
+        {
+          "name": "Build Core Lab adapter image for inspection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T09:01:53Z",
+          "completed_at": "2026-12-02T09:02:15Z"
+        },
+        {
+          "name": "Check Core Lab adapter zlib security floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T09:02:15Z",
+          "completed_at": "2026-12-02T09:02:16Z"
+        },
+        {
+          "name": "Generate Core Lab adapter SPDX SBOM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T09:02:16Z",
+          "completed_at": "2026-12-02T09:02:18Z"
+        },
+        {
+          "name": "Scan Core Lab adapter image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T09:02:18Z",
+          "completed_at": "2026-12-02T09:02:30Z"
+        },
+        {
+          "name": "Post Scan Core Lab adapter image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T09:02:30Z",
+          "completed_at": "2026-12-02T09:02:38Z"
+        },
+        {
+          "name": "Post Build Core Lab adapter image for inspection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T09:02:38Z",
+          "completed_at": "2026-12-02T09:02:39Z"
+        },
+        {
+          "name": "Post Scan production image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T09:02:39Z",
+          "completed_at": "2026-12-02T09:02:40Z"
+        },
+        {
+          "name": "Post Build production image for inspection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T09:02:40Z",
+          "completed_at": "2026-12-02T09:02:42Z"
+        },
+        {
+          "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T09:02:42Z",
+          "completed_at": "2026-12-02T09:02:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-02T09:02:55Z",
+          "completed_at": "2026-12-02T09:02:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T09:02:55Z",
+          "completed_at": "2026-12-02T09:02:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Berk-Unsal/atom/check-runs/143340295626",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005836,
+      "runner_name": "GitHub Actions 1000005836",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "main_image_digest": "sha256:11acfd8d454580f6a4ad8c63a1d7c705beee81f33ad9f3307255b37a17d703b1",
+    "adapter_image_digest": "sha256:96117e6a2fa878041c1605963f55f9d94326a4d0665fcb9f4629f3baa49cfe29",
+    "scan_summary_lines": [
+      "2026-12-02T09:01:53.2865720Z │ atom:ci (alpine 3.24.4) │  alpine  │        0        │    -    │",
+      "2026-12-02T09:01:53.2866244Z │ app/server              │ gobinary │        0        │    -    │",
+      "2026-12-02T09:02:30.0390152Z │ atom-core-lab-adapter:ci (alpine 3.24.4) │  alpine  │        0        │    -    │",
+      "2026-12-02T09:02:30.0391544Z │ app/core-lab-adapter                     │ gobinary │        0        │    -    │"
+    ],
+    "scope": "Both native amd64 final images built and scanned in the unchanged container-security job; zlib floors, SPDX steps and fixed HIGH/CRITICAL OS/library scans pass. Overall Quality retains separate npm/dev timing/generated-page failures."
   }
 }

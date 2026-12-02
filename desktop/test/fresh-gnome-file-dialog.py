@@ -52,6 +52,7 @@ def main():
     selected = args.action == "cancel"
     visited = set()
     last_tree = []
+    toolkits = {}
     while time.monotonic() < deadline:
         while context.pending():
             context.iteration(False)
@@ -64,7 +65,17 @@ def main():
                 executable = owned_portal(pid)
                 if executable is None:
                     continue
-                dialog = widgets.find_dialog([application], pid, args.title, pyatspi)
+                if executable not in toolkits:
+                    libraries = subprocess.check_output(["ldd", str(executable)], text=True, timeout=10)
+                    if "libgtk-4.so" in libraries:
+                        toolkits[executable] = "gtk4"
+                    elif "libgtk-3.so" in libraries:
+                        toolkits[executable] = "gtk3"
+                    else:
+                        raise RuntimeError("Owned portal does not expose a qualified GTK library")
+                toolkit = toolkits[executable]
+                is_ready = widgets.gtk4_ready if toolkit == "gtk4" else widgets.ready
+                dialog = widgets.find_dialog([application], pid, args.title, pyatspi, is_ready=is_ready)
                 if dialog is not None:
                     break
             except (FileNotFoundError, ProcessLookupError, *widgets.READ_ERRORS):
@@ -72,13 +83,13 @@ def main():
         if dialog is not None:
             last_tree = widgets.snapshot(dialog)
             if not selected:
-                selected = (widgets.set_save_path(dialog, target, pyatspi) if args.action == "save"
-                            else widgets.select_open_path(dialog, target, pyatspi, visited))
+                selected = (widgets.set_save_path(dialog, target, pyatspi, is_ready=is_ready) if args.action == "save"
+                            else widgets.select_open_path(dialog, target, pyatspi, visited, is_ready=is_ready))
                 time.sleep(0.2)
                 continue
-            button = widgets.accept(dialog, args.action, pyatspi)
+            button = widgets.accept(dialog, args.action, pyatspi, is_ready=is_ready)
             if button:
-                print(json.dumps({"pid": pid, "portal": executable.name, "title": args.title,
+                print(json.dumps({"pid": pid, "portal": executable.name, "toolkit": toolkit, "title": args.title,
                                   "operation": args.action, "button": button, "target": str(target),
                                   "native_widgets_only": True, "tree": last_tree[-80:]}, ensure_ascii=False))
                 return

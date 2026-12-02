@@ -8,7 +8,7 @@ spec.loader.exec_module(driver)
 
 
 class API:
-    STATE_SHOWING, STATE_ENABLED, STATE_SENSITIVE, STATE_EDITABLE = range(4)
+    STATE_SHOWING, STATE_ENABLED, STATE_SENSITIVE, STATE_EDITABLE, STATE_VISIBLE, STATE_DEFUNCT = range(6)
     ROLE_TEXT, ROLE_PUSH_BUTTON = "text", "button"
     ROLE_TABLE, ROLE_TREE_TABLE = "table", "tree table"
 
@@ -41,6 +41,30 @@ class Node:
 
 
 class NativeDriverTest(unittest.TestCase):
+    def test_gtk4_sensitive_visible_controls_work_without_the_unpublished_enabled_flag(self):
+        class GTK4Node(Node):
+            def __init__(self, *args, flags=None, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.flags = ({API.STATE_SHOWING, API.STATE_VISIBLE, API.STATE_SENSITIVE, API.STATE_EDITABLE}
+                              if flags is None else flags)
+            def contains(self, flag): return flag in self.flags
+        entry = GTK4Node("Name:", role="text")
+        cancel = GTK4Node("Cancel", role="button")
+        dialog = GTK4Node("Save A.T.O.M project", [entry, cancel])
+        application = GTK4Node("portal", [dialog], pid=42)
+        self.assertFalse(driver.ready(entry, API))
+        self.assertTrue(driver.gtk4_ready(entry, API))
+        self.assertIsNone(driver.find_dialog([application], 42, dialog.name, API))
+        self.assertIs(driver.find_dialog([application], 42, dialog.name, API, is_ready=driver.gtk4_ready), dialog)
+        self.assertTrue(driver.set_save_path(dialog, Path("/tmp/Türkçe.pdf"), API, is_ready=driver.gtk4_ready))
+        self.assertEqual(entry.text, "/tmp/Türkçe.pdf")
+        self.assertEqual(driver.accept(dialog, "cancel", API, is_ready=driver.gtk4_ready), "Cancel")
+        self.assertTrue(cancel.clicked)
+        for absent in [API.STATE_SHOWING, API.STATE_VISIBLE, API.STATE_SENSITIVE]:
+            flags = entry.flags - {absent}
+            self.assertFalse(driver.gtk4_ready(GTK4Node("disabled", flags=flags), API))
+        self.assertFalse(driver.gtk4_ready(GTK4Node("expired", flags=entry.flags | {API.STATE_DEFUNCT}), API))
+
     def test_open_navigates_the_visible_parent_folder_before_selecting_the_file(self):
         class FolderRow(Node):
             def doAction(self, _index):

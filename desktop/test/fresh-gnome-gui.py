@@ -106,6 +106,7 @@ def main():
     assert command("findmnt", "-n", "-o", "FSTYPE", "--target", str(share)).stdout.strip() == "9p"
     assert command("dpkg-query", "-W", "-f=${Status}", "atom-planner").stdout.strip() != "install ok installed"
     assert "--local-filename" in command("gnome-software", "--help").stdout
+    assert "libgtk-4.so" in command("ldd", "/usr/bin/gnome-software").stdout, "Expected the qualified GTK4 Software manager"
     assert password and len(password) == 32
 
     import pyatspi
@@ -116,7 +117,8 @@ def main():
     widgets.READ_ERRORS = (*widgets.READ_ERRORS, GLib.Error)
     result = {"result": "FAIL", "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
               "install_button_activations": 0, "authentication_submissions": 0,
-              "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": [], "ready_install_counts": []}
+              "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": [], "ready_install_counts": [],
+              "software_gtk4_verified": True, "release_offer_postponements": 0}
     log = (Path.home() / ".cache/atom-qualification-software.log").open("w")
     launcher = None
     last_tree = []
@@ -152,6 +154,25 @@ def main():
                     if process.stat().st_uid != os.getuid():
                         continue
                     executable = str((process / "exe").resolve(strict=True))
+                    release_checker = Path("/usr/lib/ubuntu-release-upgrader/check-new-release-gtk")
+                    arguments = (process / "cmdline").read_bytes().split(b"\0")
+                    if (str(release_checker).encode() in arguments and release_checker.is_file()
+                            and release_checker.stat().st_uid == 0 and (process / "exe").stat().st_uid == 0):
+                        # Keep this explicitly targeted 24.04 guest on its
+                        # supported OS through the real visible postponement.
+                        application.clear_cache()
+                        offers = list(widgets.matching(application, lambda node:
+                            node.getRole() in (pyatspi.ROLE_FRAME, pyatspi.ROLE_DIALOG) and
+                            node.name.startswith("Ubuntu ") and node.name.endswith(" LTS Upgrade Available")
+                            and widgets.ready(node, pyatspi)))
+                        for offer in offers:
+                            later = list(widgets.matching(offer, lambda node:
+                                node.getRole() == pyatspi.ROLE_PUSH_BUTTON and
+                                node.name.replace("_", "").strip() == "Ask Me Later" and widgets.ready(node, pyatspi)))
+                            if len(later) == 1 and not result["release_offer_postponements"]:
+                                result["release_offer_postponements"] = 1
+                                assert widgets.activate(later[0]), "OS release offer refused postponement"
+                        continue
                     if executable not in ["/usr/bin/gnome-software", "/usr/bin/gnome-shell",
                                           "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1"]:
                         continue
@@ -169,7 +190,7 @@ def main():
                                 result["button_state_observations"].append(flags)
                         buttons = list(widgets.matching(application, lambda node:
                             node.getRole() == pyatspi.ROLE_PUSH_BUTTON and
-                            node.name.replace("_", "").strip().casefold() == "install" and widgets.ready(node, pyatspi)))
+                            node.name.replace("_", "").strip().casefold() == "install" and widgets.gtk4_ready(node, pyatspi)))
                         if len(buttons) not in result["ready_install_counts"]:
                             result["ready_install_counts"].append(len(buttons))
                         if len(buttons) == 1 and any(row["name"].startswith("A.T.O.M") for row in widgets.snapshot(application)):

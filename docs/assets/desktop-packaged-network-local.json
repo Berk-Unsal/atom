@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-02",
-  "scope": "Clean local macOS ARM64 production-package functional qualification at 91156fc. No minimum-OS, performance, physical-display, data/signing or public-release approval. The supplied chooser response is not an actual native-panel test.",
+  "scope": "Clean local macOS ARM64 production-package functional qualification at 91156fc. No minimum-OS, performance, physical-display, data/signing or public-release approval. The supplied chooser response is not an actual native-panel test. The separate clean f3fbc40 visible-window sizing fixture pass is retained without relabeling the earlier source.",
   "prototype_notes": [
     "Initial dirty prototype expected the pre-import Project ID; shared-format Open deliberately creates independent local IDs. Assertions now require remapping with unchanged Cell inputs and persistence of the imported identity.",
     "DevTools could not retrieve a large optimizer response body, even immediately after headers. This functional fixture checks UI completion, exact requests, statuses, Canvas and retained results. Separate RF parity retains native/standalone JSON equality.",
@@ -240,6 +240,262 @@
       "saved_project": {
         "bytes": 4447978,
         "sha256": "ce24b2fb7fbdee430f3ecb0d1edcb53ebfc033eaefa6ed002e3a8186dd784887"
+      },
+      "relaunch_preserved_project_and_file_without_rf": true,
+      "ordinary_quit_and_owned_cleanup": true,
+      "result": "PASS"
+    },
+    "relaunch_preserved_version_file_association_and_profile": true,
+    "bundle_bytes_and_links_unchanged": true,
+    "owned_processes_exited": true,
+    "result": "PASS"
+  },
+  "visible_window_geometry_local": {
+    "source_commit": "f3fbc40f72ae72a1571212fa9de9cff9f2fd18da",
+    "source_dirty": false,
+    "reference": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "kernel": "27.2.0",
+      "cpu": "Apple M4",
+      "logical_cpus": 10,
+      "memory_bytes": 25769803776,
+      "node": "v24.22.3",
+      "electron": "44.11.6"
+    },
+    "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+    "rf_posts": [
+      "/api/analyze-sector"
+    ],
+    "qualification": true,
+    "package": {
+      "schema": 1,
+      "version": "0.13.1",
+      "commit": "f3fbc40f72ae72a1571212fa9de9cff9f2fd18da",
+      "source_dirty": false,
+      "platform": "darwin",
+      "arch": "arm64",
+      "shell": "electron",
+      "shell_version": "44.11.6",
+      "bundle_id": "io.github.berk-unsal.atom",
+      "trust": "internal-unsigned",
+      "public_distribution": false,
+      "data_redistribution_approved": false,
+      "binary_upload_permitted": false,
+      "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+      "data_layer_sha256": {
+        "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+        "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+      },
+      "notices_complete": true,
+      "sbom_sha256": "2d596608faebfb1001dda4bd0a8162d18f16e04d74b36a0696612abe20ddeeba",
+      "license_index_sha256": "741df224fff902bcd2dd60b040f1afaf84d36b84c9a2720e89a0535c80e06dd0",
+      "file_manifest_sha256": "7d9934d5f61100ca6dee1646364d5071bc147f2cb9d27c2937f3a04757b59361",
+      "unpacked_bytes": 464335641,
+      "native_architectures": {
+        "Contents/Frameworks/A.T.O.M Helper (GPU).app/Contents/MacOS/A.T.O.M Helper (GPU)": "arm64",
+        "Contents/Frameworks/A.T.O.M Helper (Plugin).app/Contents/MacOS/A.T.O.M Helper (Plugin)": "arm64",
+        "Contents/Frameworks/A.T.O.M Helper (Renderer).app/Contents/MacOS/A.T.O.M Helper (Renderer)": "arm64",
+        "Contents/Frameworks/A.T.O.M Helper.app/Contents/MacOS/A.T.O.M Helper": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib": "arm64",
+        "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib": "arm64",
+        "Contents/Frameworks/Mantle.framework/Versions/A/Mantle": "arm64",
+        "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC": "arm64",
+        "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt": "arm64",
+        "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel": "arm64",
+        "Contents/MacOS/atom-desktop": "arm64",
+        "Contents/Resources/atom-api": "arm64"
+      },
+      "artifacts": [
+        {
+          "file": "atom-0.13.1-darwin-arm64-internal-unsigned.zip",
+          "bytes": 154063024,
+          "sha256": "eadbedae160b025b2c9a5bd8fbf4666744bc6f738373dc2f0f0a15e0c2db236a"
+        }
+      ],
+      "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+    },
+    "api_responses": [
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/datasets",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      }
+    ],
+    "renderer_errors": [],
+    "readonly_relocated_production_bundle_launched": true,
+    "installed_root_owned_bundle_launched": false,
+    "display_session": null,
+    "pdf": {
+      "bytes": 639474,
+      "sha256": "0e0ea92a01a9b789aa0d64e39ca218e2bae9d54fdb61fb56166a3ffd1036dc82"
+    },
+    "restored_project_differences": [],
+    "network": {
+      "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+      "phase": "relaunch",
+      "rf_posts": [
+        "/api/evaluate-network",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/optimize-network",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate"
+      ],
+      "endpoints": {
+        "/api/evaluate-network": {
+          "status": 200,
+          "map_simulations": 8,
+          "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+        },
+        "/api/optimize-network": {
+          "status": 200,
+          "map_simulations": 8,
+          "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+        }
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "cell_ids": [
+        "LTE-35877",
+        "LTE-1221413",
+        "LTE-1221389",
+        "LTE-1221409",
+        "LTE-322850",
+        "LTE-322848",
+        "LTE-748049",
+        "LTE-322828"
+      ],
+      "import_created_independent_project_with_same_cell_inputs": true,
+      "rays_on_canvas": [
+        {
+          "width": 3244,
+          "height": 2016,
+          "painted_pixels": 159199,
+          "sha256": "6d8335f03cc88598d6a52d87ad8b7c4f2c7eee907a7b98a2158cedf83839361a"
+        }
+      ],
+      "rays_off_canvas": [
+        {
+          "width": 3244,
+          "height": 2016,
+          "painted_pixels": 13434,
+          "sha256": "4d81bb2d5a258281c8dbacecb97f6122624d678c770608e628978c4c82644f6e"
+        }
+      ],
+      "same_runtime_generation": true,
+      "saved_version_retains_network_result": true,
+      "saved_project": {
+        "bytes": 4447978,
+        "sha256": "b7c61ab306e70c8e432e15c0e8fa701500b4508a3ad4b124381bbf1705bb242a"
       },
       "relaunch_preserved_project_and_file_without_rf": true,
       "ordinary_quit_and_owned_cleanup": true,

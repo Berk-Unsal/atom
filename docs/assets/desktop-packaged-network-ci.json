@@ -1,0 +1,5031 @@
+{
+  "recorded": "2026-12-02",
+  "head_commit": "943f0129b51dbeba65104e5411014b0108070af3",
+  "execution_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+  "scope": "Original added package fixture before the visible-window sizing correction. ARM/Intel/X11 passes and first pre-RF Wayland failure are kept distinct. No generated Project/report, binary or raw data is copied. Production performance run remains separate.",
+  "runs": {
+    "macos_package": 46843415072,
+    "installed_linux": 46843415106,
+    "quality": 46843415254
+  },
+  "artifacts": {
+    "macos_arm": 15586201047,
+    "macos_intel": 15587325455,
+    "installed_x11": 15586615195,
+    "installed_wayland": 15585223385,
+    "quality_macos": 15585539887,
+    "quality_ubuntu": 15584424154
+  },
+  "macos": {
+    "arm": {
+      "packaged": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3",
+          "electron": "44.11.6"
+        },
+        "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "qualification": true,
+        "package": {
+          "schema": 1,
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "source_dirty": false,
+          "platform": "darwin",
+          "arch": "arm64",
+          "shell": "electron",
+          "shell_version": "44.11.6",
+          "bundle_id": "io.github.berk-unsal.atom",
+          "trust": "internal-unsigned",
+          "public_distribution": false,
+          "data_redistribution_approved": false,
+          "binary_upload_permitted": false,
+          "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "data_layer_sha256": {
+            "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+            "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+          },
+          "notices_complete": true,
+          "sbom_sha256": "a46eef19679ff062e2f6263a60b9e4205fc7a2c63b1f6755fe3c901900a98227",
+          "license_index_sha256": "77a6704ccff68b0d346c3e2666a61eb87ea890436d6c7c78f456195d0aa74d4c",
+          "file_manifest_sha256": "43dbc072cd8b2ead900104c0d5aadc0bb8134211c8c97a914aad880419dd70d5",
+          "unpacked_bytes": 464335641,
+          "native_architectures": {
+            "Contents/Frameworks/A.T.O.M Helper (GPU).app/Contents/MacOS/A.T.O.M Helper (GPU)": "arm64",
+            "Contents/Frameworks/A.T.O.M Helper (Plugin).app/Contents/MacOS/A.T.O.M Helper (Plugin)": "arm64",
+            "Contents/Frameworks/A.T.O.M Helper (Renderer).app/Contents/MacOS/A.T.O.M Helper (Renderer)": "arm64",
+            "Contents/Frameworks/A.T.O.M Helper.app/Contents/MacOS/A.T.O.M Helper": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib": "arm64",
+            "Contents/Frameworks/Mantle.framework/Versions/A/Mantle": "arm64",
+            "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC": "arm64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt": "arm64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel": "arm64",
+            "Contents/MacOS/atom-desktop": "arm64",
+            "Contents/Resources/atom-api": "arm64"
+          },
+          "artifacts": [
+            {
+              "file": "atom-0.13.1-darwin-arm64-internal-unsigned.zip",
+              "bytes": 154063263,
+              "sha256": "32f3c4d74c17d24be6c59a9c2bbdaad7b2dec7aea7266130e90cb44ca89dd459"
+            },
+            {
+              "file": "atom-0.13.1-darwin-arm64-internal-unsigned.dmg",
+              "bytes": 171866114,
+              "sha256": "9c34a96e4ebfef19b0db8cf5e7b1d252f08d315631da7ee243d04a7317fe8df0"
+            }
+          ],
+          "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+        },
+        "api_responses": [
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          }
+        ],
+        "renderer_errors": [],
+        "readonly_relocated_production_bundle_launched": true,
+        "installed_root_owned_bundle_launched": false,
+        "display_session": null,
+        "pdf": {
+          "bytes": 639667,
+          "sha256": "302fd9f421dd2fcce3e3a29570cf60b2f5a7b83e1bb4d0fa41b21158ae2fa68e"
+        },
+        "restored_project_differences": [],
+        "network": {
+          "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+          "phase": "relaunch",
+          "rf_posts": [
+            "/api/evaluate-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/optimize-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate"
+          ],
+          "endpoints": {
+            "/api/evaluate-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            },
+            "/api/optimize-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            }
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cell_ids": [
+            "LTE-35877",
+            "LTE-1221413",
+            "LTE-1221389",
+            "LTE-1221409",
+            "LTE-322850",
+            "LTE-322848",
+            "LTE-748049",
+            "LTE-322828"
+          ],
+          "import_created_independent_project_with_same_cell_inputs": true,
+          "rays_on_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 41735,
+              "sha256": "8718e25741d91b61b147581b691002ed9429c38cf60b32663cec6fca4f6165a2"
+            }
+          ],
+          "rays_off_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 3531,
+              "sha256": "15325d5d3907836bc4168fed03312e712eae7cda8ea46da835bc51eca0e087e7"
+            }
+          ],
+          "same_runtime_generation": true,
+          "saved_version_retains_network_result": true,
+          "saved_project": {
+            "bytes": 4447978,
+            "sha256": "08026ed0c54c245515693393c38af518c2dfe7ea525a276dd514a0d182be20ba"
+          },
+          "relaunch_preserved_project_and_file_without_rf": true,
+          "ordinary_quit_and_owned_cleanup": true,
+          "result": "PASS"
+        },
+        "relaunch_preserved_version_file_association_and_profile": true,
+        "bundle_bytes_and_links_unchanged": true,
+        "owned_processes_exited": true,
+        "result": "PASS"
+      },
+      "files": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3"
+        },
+        "scope": "Read-only relocated production app on disposable hosted macOS, actual System Events Open/Save/Cancel widgets, private native HOME and exact retained file/PDF checks. Not clean minimum-OS or signed/quarantined qualification.",
+        "dialogs": [
+          {
+            "pid": 19829,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Export project copy",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 486,
+                "width": 460,
+                "height": 180
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 472,
+                "width": 460,
+                "height": 208
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 458,
+                "width": 460,
+                "height": 236
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "cancel-open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 444,
+                "width": 460,
+                "height": 264
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 430,
+                "width": 460,
+                "height": 292
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 416,
+                "width": 460,
+                "height": 320
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 19829,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "last_association_observation": {
+          "associated": true,
+          "clean": true,
+          "lexical_path_matches": false,
+          "normalized_filename_matches": true,
+          "file_identity_matches": true,
+          "parent_identity_matches": true,
+          "valid": true
+        },
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "06c9d3420599bcda521d6d3e2d0a30af2be5d145903ebb7f2a2c59ff18fafd28",
+          "path_characters": 162
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "cb0f68756bd87593fd7e6c538d03dccf320ee680c7726b668df7ad711c7f1905"
+        },
+        "pdf": {
+          "bytes": 644001,
+          "sha256": "82bf60e4f5e1d262f68f853ea9eeab637148bab5961d60fbaf5cf6f3091ea093"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "file_status_before_quit": [
+          {
+            "id": "project-a7286045-9128-49ed-9339-72de16a5e003",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-d8c7585f-1297-4067-9467-e33701f28ef0",
+            "path": "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/atom-macos-files-2c1vVW/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-8f455a9a-3b3f-4d16-8cd7-8d06a8e5c34e",
+            "path": "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/atom-macos-files-2c1vVW/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "print": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3"
+        },
+        "scope": "Actual production packaged macOS app, System Events native Print widgets and owned loopback IPP print-to-file queue on disposable CI. Not physical printer, signed/quarantined or clean minimum-OS acceptance.",
+        "dialogs": [
+          {
+            "pid": 18840,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "cancel",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 534,
+                "y": 430,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 892,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 974,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 869,
+                  "y": 490,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          },
+          {
+            "pid": 18840,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "print",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 534,
+                "y": 430,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 892,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 974,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 869,
+                  "y": 490,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "printer_server": {
+          "executable": "/usr/bin/ippeveprinter",
+          "loopback_only": true,
+          "pid": 18676
+        },
+        "printer": {
+          "name": "AtomQualification",
+          "enumerated_by_production_app": true,
+          "system_default": true
+        },
+        "real_print_cancel_preserved_retained_bytes_and_empty_queue": true,
+        "printed_text": {
+          "characters": 23735,
+          "sha256": "ae315fa5c6e8c62e2ce22bdcf56fee0770163e1d3a09f1c351c929803adc26a3",
+          "project_label_recovered": true,
+          "run_label_recovered": true
+        },
+        "printed_visual": {
+          "characters": 904,
+          "sha256": "599353ef05e08929b856d64e043bbe81e2667003d0c853f37addba8049409893",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        },
+        "completed_job": {
+          "bytes": 554637,
+          "sha256": "4973bcdfb04056cebe7cdf86b8aacb81e4e1b40f56d83bbbf2fe565336394f3e",
+          "completed_jobs": 1,
+          "rendered_project_and_run_labels": true
+        },
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      }
+    },
+    "intel": {
+      "packaged": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0",
+          "electron": "44.11.6"
+        },
+        "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "qualification": true,
+        "package": {
+          "schema": 1,
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "source_dirty": false,
+          "platform": "darwin",
+          "arch": "x64",
+          "shell": "electron",
+          "shell_version": "44.11.6",
+          "bundle_id": "io.github.berk-unsal.atom",
+          "trust": "internal-unsigned",
+          "public_distribution": false,
+          "data_redistribution_approved": false,
+          "binary_upload_permitted": false,
+          "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "data_layer_sha256": {
+            "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+            "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+          },
+          "notices_complete": true,
+          "sbom_sha256": "d2a4c7618d59e0952f4f95a70ff42ace96b92ba33548030202aeacd79d308be2",
+          "license_index_sha256": "36950344919c3b11e12cc2a3eaae1c184faeeaa2a138609ab83f88819acd1c49",
+          "file_manifest_sha256": "fe1ee190c30eb9f812186b253c0479b1def8b4dd3e725190b164dd16c50ada9b",
+          "unpacked_bytes": 469950997,
+          "native_architectures": {
+            "Contents/Frameworks/A.T.O.M Helper (GPU).app/Contents/MacOS/A.T.O.M Helper (GPU)": "x86_64",
+            "Contents/Frameworks/A.T.O.M Helper (Plugin).app/Contents/MacOS/A.T.O.M Helper (Plugin)": "x86_64",
+            "Contents/Frameworks/A.T.O.M Helper (Renderer).app/Contents/MacOS/A.T.O.M Helper (Renderer)": "x86_64",
+            "Contents/Frameworks/A.T.O.M Helper.app/Contents/MacOS/A.T.O.M Helper": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib": "x86_64",
+            "Contents/Frameworks/Mantle.framework/Versions/A/Mantle": "x86_64",
+            "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC": "x86_64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt": "x86_64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel": "x86_64",
+            "Contents/MacOS/atom-desktop": "x86_64",
+            "Contents/Resources/atom-api": "x86_64"
+          },
+          "artifacts": [
+            {
+              "file": "atom-0.13.1-darwin-x64-internal-unsigned.zip",
+              "bytes": 159128008,
+              "sha256": "ac030bb79ec78fef23c59e61279f927aac545b67f10fde49d2938de83474744e"
+            },
+            {
+              "file": "atom-0.13.1-darwin-x64-internal-unsigned.dmg",
+              "bytes": 178157888,
+              "sha256": "bf16b56122b8f32b298809e7ce3be82a31f8d20016c78046fbb2cc5dd53a2b09"
+            }
+          ],
+          "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+        },
+        "api_responses": [
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          }
+        ],
+        "renderer_errors": [],
+        "readonly_relocated_production_bundle_launched": true,
+        "installed_root_owned_bundle_launched": false,
+        "display_session": null,
+        "pdf": {
+          "bytes": 639678,
+          "sha256": "3afe47794923846330d6484fd8527f2e266a36efb539b46d7d3c0416963fe5e5"
+        },
+        "restored_project_differences": [],
+        "network": {
+          "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+          "phase": "relaunch",
+          "rf_posts": [
+            "/api/evaluate-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/optimize-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate"
+          ],
+          "endpoints": {
+            "/api/evaluate-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            },
+            "/api/optimize-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            }
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cell_ids": [
+            "LTE-35877",
+            "LTE-1221413",
+            "LTE-1221389",
+            "LTE-1221409",
+            "LTE-322850",
+            "LTE-322848",
+            "LTE-748049",
+            "LTE-322828"
+          ],
+          "import_created_independent_project_with_same_cell_inputs": true,
+          "rays_on_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 41811,
+              "sha256": "b0c41daea70f40e77e6cd4c26fc1873350349e288b16faf5f71ea0ba6a9cabfd"
+            }
+          ],
+          "rays_off_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 3621,
+              "sha256": "77b87d5cc13f6b8d3911d7b11545b9cd2e6aea2e1897985dac4002783f2502ea"
+            }
+          ],
+          "same_runtime_generation": true,
+          "saved_version_retains_network_result": true,
+          "saved_project": {
+            "bytes": 4446126,
+            "sha256": "7b45b63604c87568bc8a629077582a720f9bbeafc59417889e0855889b03cd27"
+          },
+          "relaunch_preserved_project_and_file_without_rf": true,
+          "ordinary_quit_and_owned_cleanup": true,
+          "result": "PASS"
+        },
+        "relaunch_preserved_version_file_association_and_profile": true,
+        "bundle_bytes_and_links_unchanged": true,
+        "owned_processes_exited": true,
+        "result": "PASS"
+      },
+      "files": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "scope": "Read-only relocated production app on disposable hosted macOS, actual System Events Open/Save/Cancel widgets, private native HOME and exact retained file/PDF checks. Not clean minimum-OS or signed/quarantined qualification.",
+        "dialogs": [
+          {
+            "pid": 29324,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Export project copy",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 420,
+                "width": 460,
+                "height": 180
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 406,
+                "width": 460,
+                "height": 208
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 392,
+                "width": 460,
+                "height": 236
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "cancel-open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 378,
+                "width": 460,
+                "height": 264
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 364,
+                "width": 460,
+                "height": 292
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 350,
+                "width": 460,
+                "height": 320
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 29324,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "last_association_observation": {
+          "associated": true,
+          "clean": true,
+          "lexical_path_matches": false,
+          "normalized_filename_matches": true,
+          "file_identity_matches": true,
+          "parent_identity_matches": true,
+          "valid": true
+        },
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "3729637d3ea86ef60dd44af72e4758d5ee64693b2eeebae0226ae01542ef2b52",
+          "path_characters": 162
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "ef89e193b01b65a75c1e01d8b7f976611a7b75002c17539bcfea071f251a5b37"
+        },
+        "pdf": {
+          "bytes": 643768,
+          "sha256": "e22a93e351737c892fe6bcd325c7f904eb04039ecf64e4aa13c6cab9643e5a5a"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "file_status_before_quit": [
+          {
+            "id": "project-6a9eea41-a5cb-4c86-82c1-0877201d6046",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-94e5d4cd-3f10-4282-bc94-e96bc10f5e3a",
+            "path": "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/atom-macos-files-jAS4qL/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-83e4e564-64a8-4a8a-a19f-d1ccb8070715",
+            "path": "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/atom-macos-files-jAS4qL/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "print": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "scope": "Actual production packaged macOS app, System Events native Print widgets and owned loopback IPP print-to-file queue on disposable CI. Not physical printer, signed/quarantined or clean minimum-OS acceptance.",
+        "dialogs": [
+          {
+            "pid": 27636,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "cancel",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 694,
+                "y": 397,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1052,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1134,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 1029,
+                  "y": 457,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          },
+          {
+            "pid": 27636,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "print",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 694,
+                "y": 397,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1052,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1134,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 1029,
+                  "y": 457,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "printer_server": {
+          "executable": "/usr/bin/ippeveprinter",
+          "loopback_only": true,
+          "pid": 27571
+        },
+        "printer": {
+          "name": "AtomQualification",
+          "enumerated_by_production_app": true,
+          "system_default": true
+        },
+        "real_print_cancel_preserved_retained_bytes_and_empty_queue": true,
+        "printed_text": {
+          "characters": 23735,
+          "sha256": "7a7fd8a61e51376610c246376eb453d30a998fbe92dba5433a69189b633c9610",
+          "project_label_recovered": true,
+          "run_label_recovered": true
+        },
+        "printed_visual": {
+          "characters": 904,
+          "sha256": "67fd96cec02df33df7247255a862e6077a75828b149a1b53565c28880702d390",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        },
+        "completed_job": {
+          "bytes": 554658,
+          "sha256": "b8ca087bb3f437b8c3ca13e40adeb35b01f32cc0e37a32f890f6e9dac56d3dce",
+          "completed_jobs": 1,
+          "rendered_project_and_run_labels": true
+        },
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "system_launch": {
+        "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "resource_build_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "result": "PASS",
+        "secondLaunch": {
+          "method": "macos-nsworkspace",
+          "pid": 33071,
+          "executable_verified": true,
+          "second_instance_exited": true
+        },
+        "cleanViteWithoutDist": true,
+        "repeatedLaunchFocusedExistingHost": true,
+        "crashRequiredExplicitRecovery": true,
+        "generationRotated": true,
+        "canceledStoredHtmlPreservedBytesWithoutRendering": true,
+        "sameProfileRelaunchAfterHostDeath": true,
+        "missingSidecarKeptUsableWindow": true,
+        "abruptHostDeath": {
+          "childExited": true,
+          "listenerClosed": true,
+          "milliseconds": 130
+        }
+      }
+    }
+  },
+  "installed_x11": {
+    "packaged": {
+      "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+      "source_dirty": false,
+      "reference": {
+        "platform": "linux",
+        "architecture": "x64",
+        "kernel": "7.0.0-1020-azure",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "logical_cpus": 4,
+        "memory_bytes": 16760320000,
+        "node": "v24.22.3",
+        "electron": "44.11.6"
+      },
+      "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+      "rf_posts": [
+        "/api/analyze-sector"
+      ],
+      "qualification": true,
+      "package": {
+        "schema": 1,
+        "version": "0.13.1",
+        "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+        "source_dirty": false,
+        "platform": "linux",
+        "arch": "x64",
+        "shell": "electron",
+        "shell_version": "44.11.6",
+        "bundle_id": "io.github.berk-unsal.atom",
+        "trust": "internal-unsigned",
+        "public_distribution": false,
+        "data_redistribution_approved": false,
+        "binary_upload_permitted": false,
+        "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+        "data_layer_sha256": {
+          "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+          "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+        },
+        "notices_complete": true,
+        "sbom_sha256": "a1a3c0e6df0ccaea7b60334a7d4b6aafc47cc235e47922482ec95f47e61221ff",
+        "license_index_sha256": "c976eaf66bd8e76011e1ba87088c5fdd2a182bc0b26f246042c9c79252005526",
+        "file_manifest_sha256": "35911566612d284dc59cda8f22b0c94769fbc8744012338300661202a180c75c",
+        "unpacked_bytes": 460661137,
+        "native_architectures": {
+          "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+          "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=4RDZ7YdPBc-feRZy0FHj/wHmnO3dCEes9D_01BlAq/CyTjRqHuGVioU7uNGR6W/xduKgwyuHUZnS7HvaCiI, BuildID[sha1]=d6488e2ab8cb66c3a0f90d92867a8c2ec766ea82, with debug_info, not stripped"
+        },
+        "artifacts": [
+          {
+            "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+            "bytes": 149688282,
+            "sha256": "db32872fce9fcba067095836cfe05b9f353bfc700e9fd6073694311eac5c06c3"
+          }
+        ],
+        "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+      },
+      "api_responses": [
+        {
+          "launch": 1,
+          "method": "GET",
+          "path": "/api/meta",
+          "status": 200
+        },
+        {
+          "launch": 1,
+          "method": "GET",
+          "path": "/api/datasets",
+          "status": 200
+        },
+        {
+          "launch": 1,
+          "method": "GET",
+          "path": "/api/towers",
+          "status": 200
+        },
+        {
+          "launch": 1,
+          "method": "GET",
+          "path": "/api/towers",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "launch": 1,
+          "method": "GET",
+          "path": "/api/buildings/summary",
+          "status": 200
+        },
+        {
+          "launch": 1,
+          "method": "POST",
+          "path": "/api/analyze-sector",
+          "status": 200
+        },
+        {
+          "launch": 1,
+          "method": "POST",
+          "path": "/api/analyze-sector",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "launch": 2,
+          "method": "GET",
+          "path": "/api/meta",
+          "status": 200
+        },
+        {
+          "launch": 2,
+          "method": "GET",
+          "path": "/api/datasets",
+          "status": 200
+        },
+        {
+          "launch": 2,
+          "method": "GET",
+          "path": "/api/datasets",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "launch": 2,
+          "method": "GET",
+          "path": "/api/towers",
+          "status": 200
+        },
+        {
+          "launch": 2,
+          "method": "GET",
+          "path": "/api/towers",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "launch": 2,
+          "method": "GET",
+          "path": "/api/buildings/summary",
+          "status": 200
+        }
+      ],
+      "renderer_errors": [],
+      "readonly_relocated_production_bundle_launched": false,
+      "installed_root_owned_bundle_launched": true,
+      "display_session": "x11",
+      "preserved_existing_version_for_its_new_run": "8bc3f6f7-4fe6-4259-b5f9-cea69c011e39",
+      "pdf": {
+        "bytes": 361545,
+        "sha256": "008c6d8b1645e20f21e946f4d82128613f98a4116609522780902995fd8d112e"
+      },
+      "restored_project_differences": [],
+      "network": {
+        "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+        "phase": "relaunch",
+        "rf_posts": [
+          "/api/evaluate-network",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/optimize-network",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate",
+          "/api/simulate"
+        ],
+        "endpoints": {
+          "/api/evaluate-network": {
+            "status": 200,
+            "map_simulations": 8,
+            "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+          },
+          "/api/optimize-network": {
+            "status": 200,
+            "map_simulations": 8,
+            "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+          }
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "cell_ids": [
+          "LTE-35877",
+          "LTE-1221413",
+          "LTE-1221389",
+          "LTE-1221409",
+          "LTE-322850",
+          "LTE-322848",
+          "LTE-748049",
+          "LTE-322828"
+        ],
+        "import_created_independent_project_with_same_cell_inputs": true,
+        "rays_on_canvas": [
+          {
+            "width": 1622,
+            "height": 1008,
+            "painted_pixels": 41811,
+            "sha256": "b0c41daea70f40e77e6cd4c26fc1873350349e288b16faf5f71ea0ba6a9cabfd"
+          }
+        ],
+        "rays_off_canvas": [
+          {
+            "width": 1622,
+            "height": 1008,
+            "painted_pixels": 3621,
+            "sha256": "77b87d5cc13f6b8d3911d7b11545b9cd2e6aea2e1897985dac4002783f2502ea"
+          }
+        ],
+        "same_runtime_generation": true,
+        "saved_version_retains_network_result": true,
+        "saved_project": {
+          "bytes": 4446126,
+          "sha256": "75f99b4d0b96f73c8103ddf5803e2be8782051f73bd940da8f47136af5fb4117"
+        },
+        "relaunch_preserved_project_and_file_without_rf": true,
+        "ordinary_quit_and_owned_cleanup": true,
+        "result": "PASS"
+      },
+      "relaunch_preserved_version_file_association_and_profile": true,
+      "bundle_bytes_and_links_unchanged": true,
+      "owned_processes_exited": true,
+      "result": "PASS"
+    },
+    "installer": {
+      "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+      "platform": "linux",
+      "arch": "x64",
+      "display_session": "x11",
+      "fixture": "Previous Debian package version only; app source/VERSION remain current. Tests apt upgrade dispatch, not a real historical product migration.",
+      "phases": [
+        {
+          "phase": "installed previous-package-version fixture",
+          "native": {
+            "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+            "source_dirty": false,
+            "reference": {
+              "platform": "linux",
+              "architecture": "x64",
+              "kernel": "7.0.0-1020-azure",
+              "cpu": "AMD EPYC 7763 64-Core Processor",
+              "logical_cpus": 4,
+              "memory_bytes": 16760320000,
+              "node": "v24.22.3",
+              "electron": "44.11.6"
+            },
+            "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+            "rf_posts": [
+              "/api/analyze-sector"
+            ],
+            "qualification": true,
+            "package": {
+              "schema": 1,
+              "version": "0.13.1",
+              "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+              "source_dirty": false,
+              "platform": "linux",
+              "arch": "x64",
+              "shell": "electron",
+              "shell_version": "44.11.6",
+              "bundle_id": "io.github.berk-unsal.atom",
+              "trust": "internal-unsigned",
+              "public_distribution": false,
+              "data_redistribution_approved": false,
+              "binary_upload_permitted": false,
+              "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+              "data_layer_sha256": {
+                "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+                "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+              },
+              "notices_complete": true,
+              "sbom_sha256": "a1a3c0e6df0ccaea7b60334a7d4b6aafc47cc235e47922482ec95f47e61221ff",
+              "license_index_sha256": "c976eaf66bd8e76011e1ba87088c5fdd2a182bc0b26f246042c9c79252005526",
+              "file_manifest_sha256": "35911566612d284dc59cda8f22b0c94769fbc8744012338300661202a180c75c",
+              "unpacked_bytes": 460661137,
+              "native_architectures": {
+                "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+                "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=4RDZ7YdPBc-feRZy0FHj/wHmnO3dCEes9D_01BlAq/CyTjRqHuGVioU7uNGR6W/xduKgwyuHUZnS7HvaCiI, BuildID[sha1]=d6488e2ab8cb66c3a0f90d92867a8c2ec766ea82, with debug_info, not stripped"
+              },
+              "artifacts": [
+                {
+                  "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+                  "bytes": 149688282,
+                  "sha256": "db32872fce9fcba067095836cfe05b9f353bfc700e9fd6073694311eac5c06c3"
+                }
+              ],
+              "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+            },
+            "api_responses": [
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/meta",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/datasets",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/towers",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/meta",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/towers",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/buildings/summary",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "POST",
+                "path": "/api/analyze-sector",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "POST",
+                "path": "/api/analyze-sector",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/meta",
+                "status": 200
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/datasets",
+                "status": 200
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/meta",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/datasets",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/towers",
+                "status": 200
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/towers",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/buildings/summary",
+                "status": 200
+              }
+            ],
+            "renderer_errors": [],
+            "readonly_relocated_production_bundle_launched": false,
+            "installed_root_owned_bundle_launched": true,
+            "display_session": "x11",
+            "pdf": {
+              "bytes": 361534,
+              "sha256": "5f114e60d9ebb99b5cdf1dbf7ffbd1eaa888283270d9f36b6a827d5141c93fee"
+            },
+            "restored_project_differences": [],
+            "network": {
+              "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+              "phase": "relaunch",
+              "rf_posts": [
+                "/api/evaluate-network",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/optimize-network",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate"
+              ],
+              "endpoints": {
+                "/api/evaluate-network": {
+                  "status": 200,
+                  "map_simulations": 8,
+                  "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                },
+                "/api/optimize-network": {
+                  "status": 200,
+                  "map_simulations": 8,
+                  "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                }
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "cell_ids": [
+                "LTE-35877",
+                "LTE-1221413",
+                "LTE-1221389",
+                "LTE-1221409",
+                "LTE-322850",
+                "LTE-322848",
+                "LTE-748049",
+                "LTE-322828"
+              ],
+              "import_created_independent_project_with_same_cell_inputs": true,
+              "rays_on_canvas": [
+                {
+                  "width": 1622,
+                  "height": 1008,
+                  "painted_pixels": 41811,
+                  "sha256": "b0c41daea70f40e77e6cd4c26fc1873350349e288b16faf5f71ea0ba6a9cabfd"
+                }
+              ],
+              "rays_off_canvas": [
+                {
+                  "width": 1622,
+                  "height": 1008,
+                  "painted_pixels": 3621,
+                  "sha256": "77b87d5cc13f6b8d3911d7b11545b9cd2e6aea2e1897985dac4002783f2502ea"
+                }
+              ],
+              "same_runtime_generation": true,
+              "saved_version_retains_network_result": true,
+              "saved_project": {
+                "bytes": 4446126,
+                "sha256": "72cc232aec7ceede921d9b7152f427d107b395aef784b9d83d4526ebd2f9d05e"
+              },
+              "relaunch_preserved_project_and_file_without_rf": true,
+              "ordinary_quit_and_owned_cleanup": true,
+              "result": "PASS"
+            },
+            "relaunch_preserved_version_file_association_and_profile": true,
+            "bundle_bytes_and_links_unchanged": true,
+            "owned_processes_exited": true,
+            "result": "PASS"
+          }
+        },
+        {
+          "phase": "upgraded current candidate",
+          "native": {
+            "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+            "source_dirty": false,
+            "reference": {
+              "platform": "linux",
+              "architecture": "x64",
+              "kernel": "7.0.0-1020-azure",
+              "cpu": "AMD EPYC 7763 64-Core Processor",
+              "logical_cpus": 4,
+              "memory_bytes": 16760320000,
+              "node": "v24.22.3",
+              "electron": "44.11.6"
+            },
+            "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+            "rf_posts": [
+              "/api/analyze-sector"
+            ],
+            "qualification": true,
+            "package": {
+              "schema": 1,
+              "version": "0.13.1",
+              "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+              "source_dirty": false,
+              "platform": "linux",
+              "arch": "x64",
+              "shell": "electron",
+              "shell_version": "44.11.6",
+              "bundle_id": "io.github.berk-unsal.atom",
+              "trust": "internal-unsigned",
+              "public_distribution": false,
+              "data_redistribution_approved": false,
+              "binary_upload_permitted": false,
+              "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+              "data_layer_sha256": {
+                "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+                "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+              },
+              "notices_complete": true,
+              "sbom_sha256": "a1a3c0e6df0ccaea7b60334a7d4b6aafc47cc235e47922482ec95f47e61221ff",
+              "license_index_sha256": "c976eaf66bd8e76011e1ba87088c5fdd2a182bc0b26f246042c9c79252005526",
+              "file_manifest_sha256": "35911566612d284dc59cda8f22b0c94769fbc8744012338300661202a180c75c",
+              "unpacked_bytes": 460661137,
+              "native_architectures": {
+                "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+                "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=4RDZ7YdPBc-feRZy0FHj/wHmnO3dCEes9D_01BlAq/CyTjRqHuGVioU7uNGR6W/xduKgwyuHUZnS7HvaCiI, BuildID[sha1]=d6488e2ab8cb66c3a0f90d92867a8c2ec766ea82, with debug_info, not stripped"
+              },
+              "artifacts": [
+                {
+                  "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+                  "bytes": 149688282,
+                  "sha256": "db32872fce9fcba067095836cfe05b9f353bfc700e9fd6073694311eac5c06c3"
+                }
+              ],
+              "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+            },
+            "api_responses": [
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/meta",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/datasets",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/towers",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/towers",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 1,
+                "method": "GET",
+                "path": "/api/buildings/summary",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "POST",
+                "path": "/api/analyze-sector",
+                "status": 200
+              },
+              {
+                "launch": 1,
+                "method": "POST",
+                "path": "/api/analyze-sector",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/meta",
+                "status": 200
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/datasets",
+                "status": 200
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/datasets",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/towers",
+                "status": 200
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/towers",
+                "failure": "net::ERR_ABORTED"
+              },
+              {
+                "launch": 2,
+                "method": "GET",
+                "path": "/api/buildings/summary",
+                "status": 200
+              }
+            ],
+            "renderer_errors": [],
+            "readonly_relocated_production_bundle_launched": false,
+            "installed_root_owned_bundle_launched": true,
+            "display_session": "x11",
+            "preserved_existing_version_for_its_new_run": "8bc3f6f7-4fe6-4259-b5f9-cea69c011e39",
+            "pdf": {
+              "bytes": 361545,
+              "sha256": "008c6d8b1645e20f21e946f4d82128613f98a4116609522780902995fd8d112e"
+            },
+            "restored_project_differences": [],
+            "network": {
+              "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+              "phase": "relaunch",
+              "rf_posts": [
+                "/api/evaluate-network",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/optimize-network",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate",
+                "/api/simulate"
+              ],
+              "endpoints": {
+                "/api/evaluate-network": {
+                  "status": 200,
+                  "map_simulations": 8,
+                  "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                },
+                "/api/optimize-network": {
+                  "status": 200,
+                  "map_simulations": 8,
+                  "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                }
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "cell_ids": [
+                "LTE-35877",
+                "LTE-1221413",
+                "LTE-1221389",
+                "LTE-1221409",
+                "LTE-322850",
+                "LTE-322848",
+                "LTE-748049",
+                "LTE-322828"
+              ],
+              "import_created_independent_project_with_same_cell_inputs": true,
+              "rays_on_canvas": [
+                {
+                  "width": 1622,
+                  "height": 1008,
+                  "painted_pixels": 41811,
+                  "sha256": "b0c41daea70f40e77e6cd4c26fc1873350349e288b16faf5f71ea0ba6a9cabfd"
+                }
+              ],
+              "rays_off_canvas": [
+                {
+                  "width": 1622,
+                  "height": 1008,
+                  "painted_pixels": 3621,
+                  "sha256": "77b87d5cc13f6b8d3911d7b11545b9cd2e6aea2e1897985dac4002783f2502ea"
+                }
+              ],
+              "same_runtime_generation": true,
+              "saved_version_retains_network_result": true,
+              "saved_project": {
+                "bytes": 4446126,
+                "sha256": "75f99b4d0b96f73c8103ddf5803e2be8782051f73bd940da8f47136af5fb4117"
+              },
+              "relaunch_preserved_project_and_file_without_rf": true,
+              "ordinary_quit_and_owned_cleanup": true,
+              "result": "PASS"
+            },
+            "relaunch_preserved_version_file_association_and_profile": true,
+            "bundle_bytes_and_links_unchanged": true,
+            "owned_processes_exited": true,
+            "result": "PASS"
+          }
+        }
+      ],
+      "apt_upgrade_remove_purge_preserved_user_bytes": true,
+      "result": "PASS"
+    }
+  },
+  "installed_wayland_failure": {
+    "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+    "source_dirty": false,
+    "reference": {
+      "platform": "linux",
+      "architecture": "x64",
+      "kernel": "7.0.0-1018-aws",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpus": 4,
+      "memory_bytes": 16464269312,
+      "node": "v24.22.3",
+      "electron": "44.11.6"
+    },
+    "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+    "rf_posts": [
+      "/api/analyze-sector"
+    ],
+    "qualification": true,
+    "package": {
+      "schema": 1,
+      "version": "0.13.1",
+      "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+      "source_dirty": false,
+      "platform": "linux",
+      "arch": "x64",
+      "shell": "electron",
+      "shell_version": "44.11.6",
+      "bundle_id": "io.github.berk-unsal.atom",
+      "trust": "internal-unsigned",
+      "public_distribution": false,
+      "data_redistribution_approved": false,
+      "binary_upload_permitted": false,
+      "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+      "data_layer_sha256": {
+        "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+        "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+      },
+      "notices_complete": true,
+      "sbom_sha256": "a1a3c0e6df0ccaea7b60334a7d4b6aafc47cc235e47922482ec95f47e61221ff",
+      "license_index_sha256": "c976eaf66bd8e76011e1ba87088c5fdd2a182bc0b26f246042c9c79252005526",
+      "file_manifest_sha256": "35911566612d284dc59cda8f22b0c94769fbc8744012338300661202a180c75c",
+      "unpacked_bytes": 460661137,
+      "native_architectures": {
+        "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+        "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=4RDZ7YdPBc-feRZy0FHj/wHmnO3dCEes9D_01BlAq/CyTjRqHuGVioU7uNGR6W/xduKgwyuHUZnS7HvaCiI, BuildID[sha1]=d6488e2ab8cb66c3a0f90d92867a8c2ec766ea82, with debug_info, not stripped"
+      },
+      "artifacts": [
+        {
+          "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+          "bytes": 149684886,
+          "sha256": "6cd2bfbb710ab5104f8d96a0cf723dd13a0995cab923ac5b78483d6df20402fc"
+        }
+      ],
+      "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+    },
+    "api_responses": [
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 1,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "status": 200
+      },
+      {
+        "launch": 1,
+        "method": "POST",
+        "path": "/api/analyze-sector",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "status": 200
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/meta",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/datasets",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/towers",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "launch": 2,
+        "method": "GET",
+        "path": "/api/buildings/summary",
+        "status": 200
+      }
+    ],
+    "renderer_errors": [],
+    "readonly_relocated_production_bundle_launched": false,
+    "installed_root_owned_bundle_launched": true,
+    "display_session": "wayland",
+    "pdf": {
+      "bytes": 361565,
+      "sha256": "23d984671eb253ae3ac5a78572c6c299ec3eb974207d20a110df1444b1ff1963"
+    },
+    "restored_project_differences": null,
+    "network": {
+      "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+      "phase": "startup",
+      "rf_posts": [],
+      "endpoints": {},
+      "viewport": {
+        "width": 1440,
+        "height": 860
+      },
+      "result": "FAIL",
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   height: 860,\n-   height: 900,\n    width: 1440\n  }\n",
+      "window_state": [
+        {
+          "visible": true,
+          "minimized": false,
+          "bounds": {
+            "x": 22,
+            "y": 19,
+            "width": 1440,
+            "height": 925
+          }
+        }
+      ],
+      "run_state": [
+        "Run needed"
+      ]
+    },
+    "result": "FAIL",
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   height: 860,\n-   height: 900,\n    width: 1440\n  }\n",
+    "failure_diagnostics": {
+      "unavailable": "renderer closed or unavailable"
+    },
+    "failure_logs": {
+      "host": [
+        {
+          "time": "2026-12-02T08:44:59.856Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-start",
+          "version": "unknown",
+          "commit": "unknown",
+          "platform": "linux",
+          "arch": "x64",
+          "fallback": false
+        },
+        {
+          "time": "2026-12-02T08:45:00.454Z",
+          "level": "info",
+          "component": "host",
+          "event": "build",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        {
+          "time": "2026-12-02T08:45:05.562Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-stop",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        {
+          "time": "2026-12-02T08:45:05.669Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-start",
+          "version": "unknown",
+          "commit": "unknown",
+          "platform": "linux",
+          "arch": "x64",
+          "fallback": false
+        },
+        {
+          "time": "2026-12-02T08:45:05.714Z",
+          "level": "info",
+          "component": "host",
+          "event": "build",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        {
+          "time": "2026-12-02T08:45:10.495Z",
+          "level": "info",
+          "component": "host",
+          "event": "host-stop",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64"
+        }
+      ],
+      "backend": [
+        {
+          "time": "2026-12-02T08:45:00.601Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "starting",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 1
+        },
+        {
+          "time": "2026-12-02T08:45:00.612Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": false,
+          "sequence": 2
+        },
+        {
+          "time": "2026-12-02T08:45:00.709Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 3
+        },
+        {
+          "time": "2026-12-02T08:45:00.709Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 4
+        },
+        {
+          "time": "2026-12-02T08:45:03.829Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 5
+        },
+        {
+          "time": "2026-12-02T08:45:03.902Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "ready",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 6
+        },
+        {
+          "time": "2026-12-02T08:45:05.544Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopping",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 7
+        },
+        {
+          "time": "2026-12-02T08:45:05.560Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopping",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 8
+        },
+        {
+          "time": "2026-12-02T08:45:05.560Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 9
+        },
+        {
+          "time": "2026-12-02T08:45:05.562Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "dc0761e62ed08989d97c2b06ca45a3bd",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 10
+        },
+        {
+          "time": "2026-12-02T08:45:05.773Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "starting",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 1
+        },
+        {
+          "time": "2026-12-02T08:45:05.786Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": false,
+          "sequence": 2
+        },
+        {
+          "time": "2026-12-02T08:45:05.912Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 3
+        },
+        {
+          "time": "2026-12-02T08:45:05.912Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": false,
+          "ui": true,
+          "sequence": 4
+        },
+        {
+          "time": "2026-12-02T08:45:09.073Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "loading-dataset",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 5
+        },
+        {
+          "time": "2026-12-02T08:45:09.149Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "ready",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 6
+        },
+        {
+          "time": "2026-12-02T08:45:10.477Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopping",
+          "listener": true,
+          "dataset": true,
+          "ui": true,
+          "sequence": 7
+        },
+        {
+          "time": "2026-12-02T08:45:10.493Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopping",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 8
+        },
+        {
+          "time": "2026-12-02T08:45:10.493Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": true,
+          "sequence": 9
+        },
+        {
+          "time": "2026-12-02T08:45:10.495Z",
+          "level": "info",
+          "component": "backend",
+          "event": "runtime",
+          "version": "0.13.1",
+          "commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "platform": "linux",
+          "arch": "x64",
+          "generation": "a2f34262c419de340068628c0823af65",
+          "state": "stopped",
+          "listener": false,
+          "dataset": false,
+          "ui": false,
+          "sequence": 10
+        }
+      ]
+    },
+    "screenshot_failure": "page.screenshot: Target page, context or browser has been closed"
+  },
+  "quality": {
+    "jobs": {
+      "conclusion": "failure",
+      "headSha": "943f0129b51dbeba65104e5411014b0108070af3",
+      "jobs": [
+        {
+          "completedAt": "2026-12-02T08:40:22Z",
+          "conclusion": "success",
+          "databaseId": 143329522217,
+          "name": "dependency-review",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:12Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:18Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:20Z",
+              "conclusion": "success",
+              "name": "Run actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:20Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:20Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 7,
+              "startedAt": "2026-12-02T08:40:20Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522217"
+        },
+        {
+          "completedAt": "2026-12-02T08:41:19Z",
+          "conclusion": "success",
+          "databaseId": 143329522435,
+          "name": "documentation",
+          "startedAt": "2026-12-02T08:40:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:15Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:24Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:30Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:34Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install --require-hashes --only-binary=:all: -r docs/requirements.txt",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:00Z",
+              "conclusion": "success",
+              "name": "Run pandoc/actions/setup@86321b6dd4675f5014c611e05088e10d4939e09e",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:10Z",
+              "conclusion": "success",
+              "name": "Run sh docs/build-reference-pages.sh",
+              "number": 6,
+              "startedAt": "2026-12-02T08:41:00Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:10Z",
+              "conclusion": "success",
+              "name": "Run git diff --exit-code -- docs/*.html docs/search-index.json docs/assets/app-theme.css",
+              "number": 7,
+              "startedAt": "2026-12-02T08:41:10Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:12Z",
+              "conclusion": "success",
+              "name": "Run node --check docs/assets/docs.js",
+              "number": 8,
+              "startedAt": "2026-12-02T08:41:10Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:12Z",
+              "conclusion": "success",
+              "name": "Run node --check docs/assets/docs-theme.js",
+              "number": 9,
+              "startedAt": "2026-12-02T08:41:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:14Z",
+              "conclusion": "success",
+              "name": "Run python -m unittest discover -s docs -p '*_test.py'",
+              "number": 10,
+              "startedAt": "2026-12-02T08:41:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:14Z",
+              "conclusion": "success",
+              "name": "Run python docs/validate_claims.py",
+              "number": 11,
+              "startedAt": "2026-12-02T08:41:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:16Z",
+              "conclusion": "success",
+              "name": "Run python docs/validate_docs.py",
+              "number": 12,
+              "startedAt": "2026-12-02T08:41:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:16Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "number": 23,
+              "startedAt": "2026-12-02T08:41:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:16Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 24,
+              "startedAt": "2026-12-02T08:41:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:16Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 25,
+              "startedAt": "2026-12-02T08:41:16Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522435"
+        },
+        {
+          "completedAt": "2026-12-02T08:45:24Z",
+          "conclusion": "failure",
+          "databaseId": 143329522582,
+          "name": "Desktop smoke (ubuntu-24.04)",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:12Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:27Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:34Z",
+              "conclusion": "success",
+              "name": "Run npm ci --prefix frontend-react",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:36Z",
+              "conclusion": "success",
+              "name": "Run npm ci --prefix desktop",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:28Z",
+              "conclusion": "success",
+              "name": "Run npm run build --prefix desktop",
+              "number": 7,
+              "startedAt": "2026-12-02T08:40:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:01Z",
+              "conclusion": "success",
+              "name": "Run npm run test:runtime --prefix desktop",
+              "number": 8,
+              "startedAt": "2026-12-02T08:41:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:15Z",
+              "conclusion": "success",
+              "name": "Prepare sandboxed Ubuntu graphical smoke",
+              "number": 9,
+              "startedAt": "2026-12-02T08:42:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:15Z",
+              "conclusion": "skipped",
+              "name": "Native macOS smoke",
+              "number": 10,
+              "startedAt": "2026-12-02T08:42:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:15Z",
+              "conclusion": "skipped",
+              "name": "Native macOS system-launch lifecycle",
+              "number": 11,
+              "startedAt": "2026-12-02T08:42:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:43:04Z",
+              "conclusion": "success",
+              "name": "Native Ubuntu X11 smoke",
+              "number": 12,
+              "startedAt": "2026-12-02T08:42:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:43:04Z",
+              "conclusion": "skipped",
+              "name": "Native macOS development loop",
+              "number": 13,
+              "startedAt": "2026-12-02T08:43:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:01Z",
+              "conclusion": "failure",
+              "name": "Native Ubuntu X11 development loop",
+              "number": 14,
+              "startedAt": "2026-12-02T08:43:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:01Z",
+              "conclusion": "skipped",
+              "name": "Native macOS durable storage",
+              "number": 15,
+              "startedAt": "2026-12-02T08:44:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:26Z",
+              "conclusion": "success",
+              "name": "Native Ubuntu X11 durable storage",
+              "number": 16,
+              "startedAt": "2026-12-02T08:44:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:26Z",
+              "conclusion": "skipped",
+              "name": "Native macOS project files",
+              "number": 17,
+              "startedAt": "2026-12-02T08:44:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:39Z",
+              "conclusion": "success",
+              "name": "Native Ubuntu X11 project files",
+              "number": 18,
+              "startedAt": "2026-12-02T08:44:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:39Z",
+              "conclusion": "skipped",
+              "name": "Native macOS reports",
+              "number": 19,
+              "startedAt": "2026-12-02T08:44:39Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:53Z",
+              "conclusion": "success",
+              "name": "Native Ubuntu X11 reports",
+              "number": 20,
+              "startedAt": "2026-12-02T08:44:39Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:53Z",
+              "conclusion": "skipped",
+              "name": "Native macOS dataset packs",
+              "number": 21,
+              "startedAt": "2026-12-02T08:44:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:04Z",
+              "conclusion": "success",
+              "name": "Native Ubuntu X11 dataset packs",
+              "number": 22,
+              "startedAt": "2026-12-02T08:44:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:04Z",
+              "conclusion": "skipped",
+              "name": "Native macOS diagnostics",
+              "number": 23,
+              "startedAt": "2026-12-02T08:45:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:22Z",
+              "conclusion": "success",
+              "name": "Native Ubuntu X11 diagnostics",
+              "number": 24,
+              "startedAt": "2026-12-02T08:45:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:23Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "number": 25,
+              "startedAt": "2026-12-02T08:45:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:23Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 48,
+              "startedAt": "2026-12-02T08:45:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:23Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 49,
+              "startedAt": "2026-12-02T08:45:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:23Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 50,
+              "startedAt": "2026-12-02T08:45:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:45:23Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 51,
+              "startedAt": "2026-12-02T08:45:23Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522582"
+        },
+        {
+          "completedAt": "2026-12-02T08:40:24Z",
+          "conclusion": "failure",
+          "databaseId": 143329522615,
+          "name": "desktop-host",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:12Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:19Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:19Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:21Z",
+              "conclusion": "success",
+              "name": "Run npm ci --ignore-scripts",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:21Z",
+              "conclusion": "failure",
+              "name": "Run npm audit --audit-level=high",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:21Z",
+              "conclusion": "skipped",
+              "name": "Run npm test",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:21Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 11,
+              "startedAt": "2026-12-02T08:40:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:21Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 12,
+              "startedAt": "2026-12-02T08:40:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:22Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 13,
+              "startedAt": "2026-12-02T08:40:22Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522615"
+        },
+        {
+          "completedAt": "2026-12-02T08:40:27Z",
+          "conclusion": "failure",
+          "databaseId": 143329522636,
+          "name": "frontend",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:12Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:18Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:20Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:25Z",
+              "conclusion": "success",
+              "name": "Run npm ci",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "failure",
+              "name": "Run npm run audit:security",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:25Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "skipped",
+              "name": "Run npm run lint",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "skipped",
+              "name": "Run npm test",
+              "number": 7,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "skipped",
+              "name": "Run npm run build",
+              "number": 8,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 15,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 16,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522636"
+        },
+        {
+          "completedAt": "2026-12-02T08:40:33Z",
+          "conclusion": "success",
+          "databaseId": 143329522708,
+          "name": "version",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:14Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:25Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:27Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:25Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:27Z",
+              "conclusion": "success",
+              "name": "Run python3 scripts/versioning.py check",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 scripts/check_runtime_versions.py",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 scripts/check_supply_chain.py",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 scripts/check_workflow_action_pins.py",
+              "number": 7,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 -m unittest scripts/check_supply_chain_test.py scripts/check_workflow_action_pins_test.py",
+              "number": 8,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 scripts/generate_policy.py --check",
+              "number": 9,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 -m unittest scripts/generate_policy_test.py",
+              "number": 10,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Run python3 -m unittest discover -s desktop/test -p '*_test.py'",
+              "number": 11,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 21,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 22,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522708"
+        },
+        {
+          "completedAt": "2026-12-02T08:40:30Z",
+          "conclusion": "success",
+          "databaseId": 143329522768,
+          "name": "data-pipeline",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:12Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:17Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:18Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:27Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install --require-hashes --only-binary=:all: -r data-pipeline/Requirements.txt",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:27Z",
+              "conclusion": "success",
+              "name": "Run python -c \"import geopandas, numpy, osmnx, pandas, shapely\"",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:27Z",
+              "conclusion": "success",
+              "name": "Run python -m compileall -q -x '/\\.venv/' data-pipeline",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "number": 11,
+              "startedAt": "2026-12-02T08:40:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 12,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:28Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 13,
+              "startedAt": "2026-12-02T08:40:28Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522768"
+        },
+        {
+          "completedAt": "2026-12-02T08:44:03Z",
+          "conclusion": "success",
+          "databaseId": 143329522785,
+          "name": "backend",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:12Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:22Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:23Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:58Z",
+              "conclusion": "success",
+              "name": "Run go vet ./...",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:03Z",
+              "conclusion": "success",
+              "name": "Run go install golang.org/x/vuln/cmd/govulncheck@v1.6.0",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:06Z",
+              "conclusion": "success",
+              "name": "Run govulncheck ./...",
+              "number": 6,
+              "startedAt": "2026-12-02T08:41:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:43:55Z",
+              "conclusion": "success",
+              "name": "Run go test -race ./...",
+              "number": 7,
+              "startedAt": "2026-12-02T08:41:06Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:43:58Z",
+              "conclusion": "success",
+              "name": "Run go run ./cmd/validate-dataset ../data-pipeline",
+              "number": 8,
+              "startedAt": "2026-12-02T08:43:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:01Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 15,
+              "startedAt": "2026-12-02T08:43:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:01Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 16,
+              "startedAt": "2026-12-02T08:44:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:01Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-12-02T08:44:01Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522785"
+        },
+        {
+          "completedAt": "2026-12-02T08:49:27Z",
+          "conclusion": "success",
+          "databaseId": 143329522806,
+          "name": "browser",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:13Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:18Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:22Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:26Z",
+              "conclusion": "success",
+              "name": "Run npm ci",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:01Z",
+              "conclusion": "success",
+              "name": "Run npx playwright install --with-deps chromium webkit",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:24Z",
+              "conclusion": "success",
+              "name": "Run npm run test:e2e",
+              "number": 6,
+              "startedAt": "2026-12-02T08:41:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:24Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 11,
+              "startedAt": "2026-12-02T08:49:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:24Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 12,
+              "startedAt": "2026-12-02T08:49:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:24Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 13,
+              "startedAt": "2026-12-02T08:49:24Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522806"
+        },
+        {
+          "completedAt": "2026-12-02T08:49:27Z",
+          "conclusion": "failure",
+          "databaseId": 143329522813,
+          "name": "Desktop smoke (macos-15)",
+          "startedAt": "2026-12-02T08:40:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:15Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:36Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:37Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:39Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:48Z",
+              "conclusion": "success",
+              "name": "Run npm ci --prefix frontend-react",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:39Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:50Z",
+              "conclusion": "success",
+              "name": "Run npm ci --prefix desktop",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:48Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:50Z",
+              "conclusion": "success",
+              "name": "Run npm run build --prefix desktop",
+              "number": 7,
+              "startedAt": "2026-12-02T08:40:50Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:27Z",
+              "conclusion": "success",
+              "name": "Run npm run test:runtime --prefix desktop",
+              "number": 8,
+              "startedAt": "2026-12-02T08:41:50Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:27Z",
+              "conclusion": "skipped",
+              "name": "Prepare sandboxed Ubuntu graphical smoke",
+              "number": 9,
+              "startedAt": "2026-12-02T08:42:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:03Z",
+              "conclusion": "success",
+              "name": "Native macOS smoke",
+              "number": 10,
+              "startedAt": "2026-12-02T08:42:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:46Z",
+              "conclusion": "success",
+              "name": "Native macOS system-launch lifecycle",
+              "number": 11,
+              "startedAt": "2026-12-02T08:44:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:44:46Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 smoke",
+              "number": 12,
+              "startedAt": "2026-12-02T08:44:46Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:46:46Z",
+              "conclusion": "failure",
+              "name": "Native macOS development loop",
+              "number": 13,
+              "startedAt": "2026-12-02T08:44:46Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:46:46Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 development loop",
+              "number": 14,
+              "startedAt": "2026-12-02T08:46:46Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:47:35Z",
+              "conclusion": "success",
+              "name": "Native macOS durable storage",
+              "number": 15,
+              "startedAt": "2026-12-02T08:46:46Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:47:35Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 durable storage",
+              "number": 16,
+              "startedAt": "2026-12-02T08:47:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:47:59Z",
+              "conclusion": "success",
+              "name": "Native macOS project files",
+              "number": 17,
+              "startedAt": "2026-12-02T08:47:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:47:59Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 project files",
+              "number": 18,
+              "startedAt": "2026-12-02T08:47:59Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:48:20Z",
+              "conclusion": "success",
+              "name": "Native macOS reports",
+              "number": 19,
+              "startedAt": "2026-12-02T08:47:59Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:48:20Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 reports",
+              "number": 20,
+              "startedAt": "2026-12-02T08:48:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:48:44Z",
+              "conclusion": "success",
+              "name": "Native macOS dataset packs",
+              "number": 21,
+              "startedAt": "2026-12-02T08:48:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:48:44Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 dataset packs",
+              "number": 22,
+              "startedAt": "2026-12-02T08:48:44Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:18Z",
+              "conclusion": "success",
+              "name": "Native macOS diagnostics",
+              "number": 23,
+              "startedAt": "2026-12-02T08:48:44Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:18Z",
+              "conclusion": "skipped",
+              "name": "Native Ubuntu X11 diagnostics",
+              "number": 24,
+              "startedAt": "2026-12-02T08:49:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:20Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "number": 25,
+              "startedAt": "2026-12-02T08:49:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:20Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 48,
+              "startedAt": "2026-12-02T08:49:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:20Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "number": 49,
+              "startedAt": "2026-12-02T08:49:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:21Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 50,
+              "startedAt": "2026-12-02T08:49:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:49:26Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 51,
+              "startedAt": "2026-12-02T08:49:21Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522813"
+        },
+        {
+          "completedAt": "2026-12-02T08:41:19Z",
+          "conclusion": "success",
+          "databaseId": 143329522914,
+          "name": "core-lab-adapter",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:13Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:23Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:24Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:42Z",
+              "conclusion": "success",
+              "name": "Run go vet ./...",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:49Z",
+              "conclusion": "success",
+              "name": "Run go install golang.org/x/vuln/cmd/govulncheck@v1.6.0",
+              "number": 5,
+              "startedAt": "2026-12-02T08:40:42Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:52Z",
+              "conclusion": "success",
+              "name": "Run govulncheck ./...",
+              "number": 6,
+              "startedAt": "2026-12-02T08:40:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:13Z",
+              "conclusion": "success",
+              "name": "Run go test -race ./...",
+              "number": 7,
+              "startedAt": "2026-12-02T08:40:52Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:16Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "number": 13,
+              "startedAt": "2026-12-02T08:41:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:17Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 14,
+              "startedAt": "2026-12-02T08:41:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:17Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 15,
+              "startedAt": "2026-12-02T08:41:17Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522914"
+        },
+        {
+          "completedAt": "2026-12-02T08:42:19Z",
+          "conclusion": "failure",
+          "databaseId": 143329522933,
+          "name": "container-security",
+          "startedAt": "2026-12-02T08:40:11Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-02T08:40:14Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-02T08:40:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:25Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 2,
+              "startedAt": "2026-12-02T08:40:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:40:36Z",
+              "conclusion": "success",
+              "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+              "number": 3,
+              "startedAt": "2026-12-02T08:40:25Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:43Z",
+              "conclusion": "success",
+              "name": "Build production image for inspection",
+              "number": 4,
+              "startedAt": "2026-12-02T08:40:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:44Z",
+              "conclusion": "success",
+              "name": "Check production zlib security floor",
+              "number": 5,
+              "startedAt": "2026-12-02T08:41:43Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:41:49Z",
+              "conclusion": "success",
+              "name": "Generate SPDX SBOM",
+              "number": 6,
+              "startedAt": "2026-12-02T08:41:44Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:04Z",
+              "conclusion": "failure",
+              "name": "Scan production image",
+              "number": 7,
+              "startedAt": "2026-12-02T08:41:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:04Z",
+              "conclusion": "skipped",
+              "name": "Build Core Lab adapter image for inspection",
+              "number": 8,
+              "startedAt": "2026-12-02T08:42:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:04Z",
+              "conclusion": "skipped",
+              "name": "Check Core Lab adapter zlib security floor",
+              "number": 9,
+              "startedAt": "2026-12-02T08:42:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:04Z",
+              "conclusion": "skipped",
+              "name": "Generate Core Lab adapter SPDX SBOM",
+              "number": 10,
+              "startedAt": "2026-12-02T08:42:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:04Z",
+              "conclusion": "skipped",
+              "name": "Scan Core Lab adapter image",
+              "number": 11,
+              "startedAt": "2026-12-02T08:42:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:04Z",
+              "conclusion": "success",
+              "name": "Post Scan production image",
+              "number": 19,
+              "startedAt": "2026-12-02T08:42:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:05Z",
+              "conclusion": "success",
+              "name": "Post Build production image for inspection",
+              "number": 20,
+              "startedAt": "2026-12-02T08:42:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:18Z",
+              "conclusion": "success",
+              "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+              "number": 21,
+              "startedAt": "2026-12-02T08:42:05Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:18Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 22,
+              "startedAt": "2026-12-02T08:42:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-02T08:42:18Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-12-02T08:42:18Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/Berk-Unsal/atom/actions/runs/46843415254/job/143329522933"
+        }
+      ]
+    },
+    "macos_dev_loop": {
+      "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+      "source_dirty": false,
+      "reference": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "kernel": "24.6.0",
+        "cpu": "Apple M1 (Virtual)",
+        "logical_cpus": 3,
+        "memory_bytes": 7516192768,
+        "node": "v24.22.3",
+        "electron": "44.11.6"
+      },
+      "fixture_build_commit": "55b0b8a333604c0e19bd050dd4beebc7f72d3421",
+      "hmr": {
+        "jsx": {
+          "samples_ms": [
+            254.58875000000262,
+            381.19724999999744,
+            364.70562499999505,
+            377.3744999999981,
+            318.8674170000013,
+            433.1319580000054,
+            360.01987499999814,
+            397.94137500000215,
+            282.1490830000039,
+            373.40200000000186,
+            360.82295899999735,
+            319.68537500000093,
+            312.3161670000045,
+            516.6633750000037,
+            424.73441699999967,
+            388.6618329999983,
+            370.6582500000004,
+            438.8050410000069,
+            275.40916599999764,
+            302.54345900000044
+          ],
+          "p95_ms": 438.8050410000069,
+          "max_ms": 516.6633750000037
+        },
+        "css": {
+          "samples_ms": [
+            263.7669999999998,
+            189.82875000000058,
+            197.65658299999632,
+            204.3171250000014,
+            106.21100000000297,
+            353.75362499999756,
+            297.2303749999992,
+            151.4093750000029,
+            181.2719169999982,
+            168.97641699999804,
+            164.99687500000437,
+            154.03537499999948,
+            120.81300000000192,
+            174.41575000000012,
+            167.2732079999987,
+            134.81233399999473,
+            262.83350000000064,
+            235.0582499999946,
+            209.74783300000126,
+            314.96100000000297
+          ],
+          "p95_ms": 314.96100000000297,
+          "max_ms": 353.75362499999756
+        }
+      },
+      "current_edit": {
+        "kind": "css",
+        "index": 22
+      },
+      "hmr_no_go_rebuild_or_host_reload": true,
+      "failed_compile_preserved_last_good": true,
+      "warm_go_edit_to_ready_ms": 13172.338625000004,
+      "warm_go_compile_ms": 5635.737792,
+      "warm_go_phases_ms": {
+        "compile": 5635.737792,
+        "drain": 42.08716699999786,
+        "start_to_listener": 72.5225000000064,
+        "dataset_load": 6959.613915999995,
+        "dataset_to_ready": 253.98708400000032
+      },
+      "successful_swap_rejected_stale_generation": true,
+      "failed_shell_syntax_preserved_host": true,
+      "warm_shell_edit_to_ready_ms": 11664.687209000003,
+      "ctrl_c_reaped_owned_processes_and_removed_scratch": true,
+      "same_profile_relaunch_retained_workspace": true,
+      "edit_during_initial_build_was_applied": true,
+      "partial_initial_editor_write_did_not_exit_or_install_stale_output": true,
+      "startup_cancellation_reaped_compiler": true,
+      "version_change_during_bootstrap_stopped_cleanly": true,
+      "occupied_vite_port_failed_without_takeover": true,
+      "console_hmr_messages": [
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx"
+      ],
+      "functional_result": "PASS",
+      "timing_budgets": {
+        "jsx_p95": {
+          "observed_ms": 438.8050410000069,
+          "budget_ms": 1000,
+          "passed": true
+        },
+        "css_p95": {
+          "observed_ms": 314.96100000000297,
+          "budget_ms": 1000,
+          "passed": true
+        },
+        "warm_go": {
+          "observed_ms": 13172.338625000004,
+          "budget_ms": 5000,
+          "passed": false
+        },
+        "warm_host": {
+          "observed_ms": 11664.687209000003,
+          "budget_ms": 10000,
+          "passed": false
+        }
+      },
+      "result": "TIMING_BUDGET_MISSED",
+      "visible_style": null,
+      "error": "AssertionError [ERR_ASSERTION]: Native timing guidance exceeded: warm_go, warm_host\n\n2 !== 0\n\n    at file:///Users/runner/work/atom/atom/desktop/test/dev-loop.mjs:243:10",
+      "output": "[desktop dev] Vite could not start on 127.0.0.1:5173: Port 5173 is already in use\n\n[desktop dev] stopped\n",
+      "events": [
+        {
+          "event": "stopped",
+          "received_at_ms": 116478.930875
+        }
+      ]
+    },
+    "ubuntu_dev_loop": {
+      "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+      "source_dirty": false,
+      "reference": {
+        "platform": "linux",
+        "architecture": "x64",
+        "kernel": "7.0.0-1020-azure",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "logical_cpus": 4,
+        "memory_bytes": 16760320000,
+        "node": "v24.22.3",
+        "electron": "44.11.6"
+      },
+      "fixture_build_commit": "092eb459280e71a0ee2f74a71458378cd14591d6",
+      "hmr": {
+        "jsx": {
+          "samples_ms": [
+            151.3735319999996,
+            135.09048599999915,
+            148.70204199999898,
+            134.61186199999975,
+            149.74000400000114,
+            131.88225600000078,
+            149.1464329999999,
+            131.3077090000006,
+            149.68957299999965,
+            133.1811940000007,
+            147.49728900000264,
+            147.2166709999983,
+            147.8826409999965,
+            131.71231799999805,
+            147.8440240000018,
+            131.33221100000083,
+            160.83713999999964,
+            163.44434099999853,
+            147.57126600000265,
+            138.49532899999758
+          ],
+          "p95_ms": 160.83713999999964,
+          "max_ms": 163.44434099999853
+        },
+        "css": {
+          "samples_ms": [
+            104.70583999999872,
+            113.42571999999927,
+            107.28023200000098,
+            112.1470819999995,
+            103.9132729999983,
+            114.9491139999991,
+            104.30785699999979,
+            116.44996800000081,
+            105.02329300000201,
+            110.53821900000185,
+            114.32044899999892,
+            112.61863500000254,
+            101.00590300000113,
+            109.15470900000219,
+            104.71260299999994,
+            111.34036000000197,
+            105.03629300000102,
+            125.21861300000091,
+            109.75186899999972,
+            103.60673399999723
+          ],
+          "p95_ms": 116.44996800000081,
+          "max_ms": 125.21861300000091
+        }
+      },
+      "current_edit": {
+        "kind": "css",
+        "index": 22
+      },
+      "hmr_no_go_rebuild_or_host_reload": true,
+      "failed_compile_preserved_last_good": true,
+      "warm_go_edit_to_ready_ms": 5958.731136999999,
+      "warm_go_compile_ms": 1011.681908999999,
+      "warm_go_phases_ms": {
+        "compile": 1011.681908999999,
+        "drain": 39.91362300000037,
+        "start_to_listener": 8.94858799999929,
+        "dataset_load": 4598.321722000001,
+        "dataset_to_ready": 143.4956319999983
+      },
+      "successful_swap_rejected_stale_generation": true,
+      "failed_shell_syntax_preserved_host": true,
+      "warm_shell_edit_to_ready_ms": 6386.281220000001,
+      "ctrl_c_reaped_owned_processes_and_removed_scratch": true,
+      "same_profile_relaunch_retained_workspace": true,
+      "edit_during_initial_build_was_applied": true,
+      "partial_initial_editor_write_did_not_exit_or_install_stale_output": true,
+      "startup_cancellation_reaped_compiler": true,
+      "version_change_during_bootstrap_stopped_cleanly": true,
+      "occupied_vite_port_failed_without_takeover": true,
+      "console_hmr_messages": [
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/styles.css",
+        "[vite] hot updated: /src/components/WorkspaceChrome.jsx",
+        "[vite] hot updated: /src/styles.css"
+      ],
+      "functional_result": "PASS",
+      "timing_budgets": {
+        "jsx_p95": {
+          "observed_ms": 160.83713999999964,
+          "budget_ms": 1000,
+          "passed": true
+        },
+        "css_p95": {
+          "observed_ms": 116.44996800000081,
+          "budget_ms": 1000,
+          "passed": true
+        },
+        "warm_go": {
+          "observed_ms": 5958.731136999999,
+          "budget_ms": 5000,
+          "passed": false
+        },
+        "warm_host": {
+          "observed_ms": 6386.281220000001,
+          "budget_ms": 10000,
+          "passed": true
+        }
+      },
+      "result": "TIMING_BUDGET_MISSED",
+      "visible_style": null,
+      "error": "AssertionError [ERR_ASSERTION]: Native timing guidance exceeded: warm_go\n\n1 !== 0\n\n    at file:///home/runner/work/atom/atom/desktop/test/dev-loop.mjs:243:10",
+      "output": "[desktop dev] Vite could not start on 127.0.0.1:5173: Port 5173 is already in use\n\n[desktop dev] stopped\n",
+      "events": [
+        {
+          "event": "stopped",
+          "received_at_ms": 56535.708286
+        }
+      ]
+    }
+  }
+}

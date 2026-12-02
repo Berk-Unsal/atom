@@ -51,7 +51,7 @@ jobs:
       - run: npm run package:deb --prefix desktop
       - name: Exercise installed package, upgrade and removal in X11
         if: matrix.session == 'x11'
-        run: xvfb-run -a -s '-screen 0 1440x900x24 -nolisten tcp' dbus-run-session -- sh desktop/test/deb-session.sh x11
+        run: xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- sh desktop/test/deb-session.sh x11
       - name: Exercise installed package, upgrade and removal in Wayland
         if: matrix.session == 'wayland'
         run: dbus-run-session -- sh desktop/test/deb-session.sh wayland

@@ -55,6 +55,7 @@ class Guest:
         self.log = None
         self.monitor = self.transport / "qmp.sock"
         self.key = self.transport / "id_ed25519"
+        self.marker = secrets.token_hex(24)
         self.identity = json.loads((ROOT / "desktop/test/fresh-gnome-image.json").read_text())
         self.ssh_args = ["ssh", "-F", "/dev/null", "-p", str(self.port), "-i", str(self.key),
                          "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4",
@@ -106,8 +107,9 @@ class Guest:
         gdm_config = f"[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin={self.user}\nWaylandEnable=true\n"
         blocked_hosts = "\n0.0.0.0 tile.openstreetmap.org a.tile.openstreetmap.org b.tile.openstreetmap.org c.tile.openstreetmap.org\n"
         configure = (
-            "from pathlib import Path\nimport os\n"
+            "from pathlib import Path\nimport os, json\n"
             f"home=Path({home!r})\n"
+            f"Path('/etc/atom-fresh-gnome-ci.json').write_text({json.dumps({'uid': self.uid, 'user': self.user, 'nonce': self.marker})!r})\n"
             "(home/'.config').mkdir(exist_ok=True)\n"
             "(home/'.config/gnome-initial-setup-done').write_text('yes')\n"
             f"os.chown(home/'.config', {self.uid}, {self.uid})\n"
@@ -215,6 +217,41 @@ class Guest:
                 "display_pixels": {"width": frame.width, "height": frame.height}, "fixture_share_fs": fixture_fs,
                 "app_preinstalled": False, "reboot_after_vendor_updates": True}
 
+    def graphical_install(self):
+        version = (ROOT / "VERSION").read_text().strip()
+        package_root = ROOT / "desktop/build/packages" / f"atom-{version}-linux-x64-internal-unsigned"
+        metadata = json.loads((package_root / "deb.json").read_text())
+        assert metadata["commit"] == run("git", "rev-parse", "HEAD").stdout.strip()
+        candidate = package_root / metadata["artifact"]["file"]
+        with candidate.open("rb") as stream:
+            assert hashlib.file_digest(stream, "sha256").hexdigest() == metadata["artifact"]["sha256"]
+        installer = self.share / "installer"
+        installer.mkdir(mode=0o700)
+        shutil.copyfile(candidate, installer / candidate.name)
+        for name in ["fresh-gnome-gui.py", "native-dialog-driver.py"]:
+            shutil.copyfile(ROOT / "desktop/test" / name, installer / name)
+        environment = ["env", f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus",
+                       f"XDG_RUNTIME_DIR=/run/user/{self.uid}", "XDG_CURRENT_DESKTOP=ubuntu:GNOME",
+                       "DISPLAY=:0", "WAYLAND_DISPLAY=wayland-0", "LANG=C.UTF-8"]
+        self.ssh(*environment, "gsettings", "set", "org.gnome.desktop.interface", "toolkit-accessibility", "true")
+        # The fixture password travels only over private stdin, never argv/logs.
+        response = self.ssh(*environment, "python3", str(installer / "fresh-gnome-gui.py"),
+                            "--candidate", str(installer / candidate.name), "--nonce", self.marker,
+                            "--version", version, timeout=660, check=False,
+                            input=(self.transport / "password").read_text() + "\n")
+        try:
+            receipt = json.loads(response.stdout)
+        except json.JSONDecodeError:
+            diagnostic = response.stderr[-1200:].replace((self.transport / "password").read_text(), "[redacted]")
+            receipt = {"result": "FAIL", "failure": "Guest helper did not return JSON", "helper_stderr": diagnostic}
+        receipt["package"] = {"commit": metadata["commit"], "version": version, "artifact": metadata["artifact"]}
+        (OUTPUT / "fresh-gnome-install.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        self.qmp("screendump", {"filename": str(self.transport / "installer.ppm")})
+        from PIL import Image
+        Image.open(self.transport / "installer.ppm").save(OUTPUT / "fresh-gnome-install.png")
+        assert response.returncode == 0 and receipt.get("result") == "GRAPHICAL_INSTALL_PASS", "Actual GNOME Software installation did not pass; see scoped receipt"
+        return receipt
+
     def close(self):
         if self.process and self.process.poll() is None:
             try:
@@ -259,7 +296,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     result = {"source_commit": run("git", "rev-parse", "HEAD").stdout.strip(),
               "source_dirty": bool(run("git", "status", "--porcelain").stdout.strip()),
-              "scope": "Fresh full Ubuntu GNOME baseline preparation only. No graphical A.T.O.M installation, D11, physical input/presentation, performance or distribution acceptance.",
+              "scope": "Fresh full Ubuntu GNOME preparation and actual graphical package-manager installation only. D11, physical input/presentation, performance and distribution acceptance remain separate.",
               "guest_resources": {"vcpus": 4, "memory_MiB": 9216}, "application_qualified": False, "phase": "prepare"}
     guest = Guest()
     try:
@@ -271,7 +308,9 @@ def main():
         guest.start()
         progress(result, "GNOME and current vendor updates")
         result["baseline"] = guest.baseline()
-        result["result"] = "GNOME_BASELINE_READY"
+        progress(result, "actual GNOME Software local package installation")
+        result["graphical_install"] = guest.graphical_install()
+        result["result"] = "GNOME_INSTALL_READY"
     except Exception as error:
         result["result"] = "FAIL"
         result["failure"] = str(error)
@@ -281,7 +320,7 @@ def main():
         result["owned_guest_and_private_image_key_cleanup"] = guest.close()
         (OUTPUT / "fresh-gnome-baseline.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
-    return 0 if result["result"] == "GNOME_BASELINE_READY" and result["owned_guest_and_private_image_key_cleanup"] else 1
+    return 0 if result["result"] == "GNOME_INSTALL_READY" and result["owned_guest_and_private_image_key_cleanup"] else 1
 
 
 if __name__ == "__main__":

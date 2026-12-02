@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Owned fresh Ubuntu/GNOME baseline. No application acceptance is inferred."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import secrets
+import signal
+import shlex
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "desktop/test-results"
+
+
+def progress(result, phase):
+    result["phase"] = phase
+    (OUTPUT / "fresh-gnome-baseline.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps({"phase": phase}), flush=True)
+
+
+def run(*args, timeout=60, input=None, check=True):
+    process = subprocess.run(args, cwd=ROOT, text=True, input=input, capture_output=True, timeout=timeout)
+    if check and process.returncode:
+        # Do not include private bootstrap configuration, passwords or SSH keys.
+        raise RuntimeError(f"{Path(args[0]).name} exited {process.returncode}: {process.stderr[-1200:]}")
+    return process
+
+
+def free_port():
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        return listener.getsockname()[1]
+
+
+class Guest:
+    def __init__(self):
+        parent = Path(os.environ["RUNNER_TEMP"]).resolve()
+        self.workspace = Path(tempfile.mkdtemp(prefix="atom-fresh-gnome-", dir=parent))
+        self.transport = self.workspace / "transport"
+        self.share = self.workspace / "share"
+        self.transport.mkdir(mode=0o700)
+        self.share.mkdir(mode=0o700)
+        self.uid = os.getuid()
+        self.user = "atom-ci"
+        self.port = free_port()
+        self.process = None
+        self.log = None
+        self.monitor = self.transport / "qmp.sock"
+        self.key = self.transport / "id_ed25519"
+        self.identity = json.loads((ROOT / "desktop/test/fresh-gnome-image.json").read_text())
+        self.ssh_args = ["ssh", "-F", "/dev/null", "-p", str(self.port), "-i", str(self.key),
+                         "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4",
+                         "-o", "StrictHostKeyChecking=accept-new", "-o", "LogLevel=ERROR",
+                         "-o", f"UserKnownHostsFile={self.transport / 'known_hosts'}", f"{self.user}@127.0.0.1"]
+
+    def ssh(self, *args, timeout=30, check=True, input=None):
+        if not self.process or self.process.poll() is not None:
+            raise RuntimeError("Owned guest process is not running")
+        return run(*self.ssh_args, shlex.join(args), timeout=timeout, check=check, input=input)
+
+    def qmp(self, execute, arguments=None):
+        with socket.socket(socket.AF_UNIX) as channel:
+            channel.settimeout(10)
+            channel.connect(str(self.monitor))
+            stream = channel.makefile("rwb")
+            assert "QMP" in json.loads(stream.readline())
+            for request in [{"execute": "qmp_capabilities", "id": "capabilities"},
+                            {"execute": execute, "arguments": arguments or {}, "id": "command"}]:
+                stream.write((json.dumps(request) + "\n").encode())
+                stream.flush()
+                deadline = time.monotonic() + 10
+                while time.monotonic() < deadline:
+                    reply = json.loads(stream.readline())
+                    if reply.get("id") == request["id"]:
+                        if "error" in reply:
+                            raise RuntimeError("QMP command rejected")
+                        break
+                else:
+                    raise RuntimeError("QMP acknowledgement timed out")
+            return reply.get("return")
+
+    def prepare(self):
+        url = self.identity["url"]
+        assert url == "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img"
+        base = self.transport / "base.img"
+        run("curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3", url, "--output", str(base), timeout=600)
+        with base.open("rb") as image:
+            digest = hashlib.file_digest(image, "sha256").hexdigest()
+        assert digest == self.identity["sha256"], "Official image checksum mismatch"
+        run("qemu-img", "create", "-f", "qcow2", "-F", "qcow2", "-b", str(base), str(self.transport / "guest.qcow2"), "24G")
+        run("ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", str(self.key))
+        password = secrets.token_hex(16)
+        hashed = run("openssl", "passwd", "-6", "-stdin", input=password + "\n").stdout.strip()
+        password_file = self.transport / "password"
+        password_file.write_text(password)
+        password_file.chmod(0o600)
+        home = f"/home/{self.user}"
+        gdm_config = f"[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin={self.user}\nWaylandEnable=true\n"
+        blocked_hosts = "\n0.0.0.0 tile.openstreetmap.org a.tile.openstreetmap.org b.tile.openstreetmap.org c.tile.openstreetmap.org\n"
+        configure = (
+            "from pathlib import Path\nimport os\n"
+            f"home=Path({home!r})\n"
+            "(home/'.config').mkdir(exist_ok=True)\n"
+            "(home/'.config/gnome-initial-setup-done').write_text('yes')\n"
+            f"os.chown(home/'.config', {self.uid}, {self.uid})\n"
+            f"os.chown(home/'.config/gnome-initial-setup-done', {self.uid}, {self.uid})\n"
+            f"Path('/etc/gdm3/custom.conf').write_text({gdm_config!r})\n"
+            "with open('/etc/hosts','a') as hosts:\n"
+            f" hosts.write({blocked_hosts!r})\n"
+        )
+        config = {
+            "users": [{"name": self.user, "uid": self.uid, "groups": ["adm", "sudo"], "shell": "/bin/bash",
+                       "sudo": ["ALL=(ALL) NOPASSWD:ALL"], "lock_passwd": False, "hashed_passwd": hashed,
+                       "ssh_authorized_keys": [self.key.with_suffix(".pub").read_text().strip()]}],
+            "ssh_pwauth": False, "package_update": True, "package_upgrade": True,
+            "apt": {"conf": 'Acquire::Retries "3"; APT::Update::Error-Mode "any";'},
+            "packages": ["ubuntu-desktop-minimal", "gnome-software", "packagekit", "python3-pyatspi", "python3-gi", "dbus-x11"],
+            "mounts": [["atomshare", str(self.share), "9p", "trans=virtio,version=9p2000.L,msize=1048576,_netdev,nofail", "0", "0"]],
+            # Git ships in this cloud base. Remove it before any app acceptance;
+            # runtime libraries and the ordinary GNOME manager remain installed.
+            "runcmd": [["apt-get", "purge", "-y", "git", "git-man"], ["python3", "-c", configure],
+                       ["systemctl", "set-default", "graphical.target"], ["systemctl", "enable", "--now", "gdm3"]],
+        }
+        (self.transport / "user-data").write_text("#cloud-config\n" + json.dumps(config))
+        (self.transport / "meta-data").write_text(json.dumps({"instance-id": "atom-" + secrets.token_hex(12), "local-hostname": "atom-gnome-ci"}))
+        network = {"version": 2, "ethernets": {"qualified": {"match": {"name": "en*"}, "dhcp4": True}}}
+        (self.transport / "network-config").write_text(json.dumps(network))
+        run("cloud-localds", "--network-config=" + str(self.transport / "network-config"),
+            str(self.transport / "seed.img"), str(self.transport / "user-data"), str(self.transport / "meta-data"))
+
+    def start(self):
+        self.log = (self.transport / "qemu.stderr").open("w")
+        self.process = subprocess.Popen([
+            "qemu-system-x86_64", "-name", "atom-fresh-gnome-owned", "-machine", "q35,accel=kvm", "-cpu", "host",
+            "-smp", "4", "-m", "9216M", "-nodefaults", "-display", "none", "-boot", "order=c",
+            "-device", "virtio-vga,xres=1600,yres=1200", "-device", "qemu-xhci", "-device", "usb-kbd", "-device", "usb-tablet",
+            "-drive", f"file={self.transport / 'guest.qcow2'},format=qcow2,if=virtio,cache=none,discard=unmap",
+            "-drive", f"file={self.transport / 'seed.img'},format=raw,if=virtio,readonly=on",
+            "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{self.port}-:22", "-device", "virtio-net-pci,netdev=net0",
+            "-virtfs", f"local,path={self.share},mount_tag=atomshare,security_model=none",
+            "-serial", f"file:{self.transport / 'serial.log'}", "-monitor", "none",
+            "-qmp", f"unix:{self.monitor},server=on,wait=off"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.log)
+        self.wait_ssh()
+
+    def wait_ssh(self, different_boot=None):
+        deadline = time.monotonic() + 240
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+                raise RuntimeError("Owned QEMU exited: " + (self.transport / "qemu.stderr").read_text()[-1200:])
+            answer = self.ssh("cat", "/proc/sys/kernel/random/boot_id", check=False)
+            if answer.returncode == 0 and answer.stdout.strip() and answer.stdout.strip() != different_boot:
+                return answer.stdout.strip()
+            time.sleep(1)
+        raise RuntimeError("Fresh guest SSH/boot acknowledgement timed out")
+
+    def baseline(self):
+        self.ssh("sudo", "-n", "cloud-init", "status", "--wait", timeout=1800)
+        initial_boot = self.wait_ssh()
+        reboot = self.ssh("sudo", "-n", "systemctl", "reboot", check=False)
+        assert reboot.returncode in [0, 255], "Guest reboot request failed"
+        self.wait_ssh(different_boot=initial_boot)
+        # Require an actual logged-in GNOME user session, not a display server
+        # or greeter alone. Never force a hidden app to become visible.
+        deadline = time.monotonic() + 180
+        session = None
+        while time.monotonic() < deadline:
+            rows = self.ssh("loginctl", "list-sessions", "--no-legend", check=False).stdout.splitlines()
+            for row in rows:
+                parts = row.split()
+                if len(parts) < 3 or parts[2] != self.user:
+                    continue
+                details = self.ssh("loginctl", "show-session", parts[0], "-p", "Active", "-p", "Type", "-p", "Class").stdout
+                values = dict(line.split("=", 1) for line in details.splitlines() if "=" in line)
+                if values.get("Active") == "yes" and values.get("Class") == "user" and values.get("Type") in ["wayland", "x11"]:
+                    session = {"type": values["Type"], "active": True, "class": "user"}
+            shell = self.ssh("pgrep", "-u", str(self.uid), "-x", "gnome-shell", check=False)
+            if session and shell.returncode == 0:
+                break
+            time.sleep(1)
+        if not session or shell.returncode:
+            raise RuntimeError("A logged-in full GNOME session did not become ready")
+        installed = self.ssh("dpkg-query", "-W", "-f=${Package}\t${Version}\n", "gnome-shell", "gnome-software", "gdm3", "ubuntu-session").stdout
+        tools = self.ssh("sh", "-c", "for tool in node npm go git docker cc gcc; do command -v \"$tool\" && true; done; true").stdout.splitlines()
+        assert not tools, "Developer tool unexpectedly present in fresh guest"
+        assert self.ssh("id", "-u").stdout.strip() == str(self.uid)
+        fixture_fs = self.ssh("findmnt", "--noheadings", "--output", "FSTYPE", "--target", str(self.share)).stdout.strip()
+        assert fixture_fs == "9p", "Private fixture share was not mounted"
+        app = self.ssh("dpkg-query", "-W", "-f=${Status}", "atom-planner", check=False)
+        assert app.returncode != 0 or "install ok installed" not in app.stdout, "Guest already contains the app"
+        self.qmp("screendump", {"filename": str(self.transport / "desktop.ppm")})
+        from PIL import Image
+        frame = Image.open(self.transport / "desktop.ppm")
+        assert frame.width >= 1440 and frame.height >= 950, "Guest display cannot fit the unchanged network viewport"
+        frame.save(OUTPUT / "fresh-gnome-baseline.png")
+        return {"gnome_session": session, "kernel": self.ssh("uname", "-r").stdout.strip(),
+                "os_release": self.ssh("cat", "/etc/os-release").stdout,
+                "packages": installed.splitlines(), "developer_tools_found": tools,
+                "display_pixels": {"width": frame.width, "height": frame.height}, "fixture_share_fs": fixture_fs,
+                "app_preinstalled": False, "reboot_after_vendor_updates": True}
+
+    def close(self):
+        if self.process and self.process.poll() is None:
+            try:
+                self.qmp("quit")
+                self.process.wait(timeout=10)
+            except Exception:
+                self.process.terminate()
+                try:
+                    self.process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    self.process.wait(timeout=5)
+        exited = self.process is None or self.process.poll() is not None
+        if self.log:
+            self.log.close()
+        stat = self.workspace.lstat()
+        assert self.workspace.name.startswith("atom-fresh-gnome-") and not self.workspace.is_symlink() and stat.st_uid == os.getuid()
+        shutil.rmtree(self.workspace)
+        return exited and not self.workspace.exists()
+
+    def boot_observation(self):
+        serial = self.transport / "serial.log"
+        if not serial.exists():
+            return {"serial_output_present": False}
+        # Only fixed diagnostic booleans leave the private transport directory.
+        # Never copy cloud-init user data, credentials or arbitrary console text.
+        with serial.open("rb") as stream:
+            start = stream.read(65536)
+            stream.seek(max(0, serial.stat().st_size - 65536))
+            text = (start + stream.read()).decode(errors="replace")
+        return {"serial_output_present": True, "kernel_banner_observed": "Linux version" in text,
+                "cloud_init_observed": "Cloud-init" in text, "kernel_panic_observed": "Kernel panic" in text,
+                "no_bootable_device_observed": "No bootable device" in text}
+
+
+def main():
+    if (os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
+            or sys.platform != "linux" or platform.machine() != "x86_64" or os.getuid() < 1001):
+        raise SystemExit("Fresh GNOME baseline requires an ordinary hosted Ubuntu x86_64 runner")
+    assert Path("/etc/os-release").read_text().find('VERSION_ID="24.04"') >= 0
+    assert os.cpu_count() >= 4 and os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") >= 12 * 1024**3, "VM preparation host resources unavailable"
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    result = {"source_commit": run("git", "rev-parse", "HEAD").stdout.strip(),
+              "source_dirty": bool(run("git", "status", "--porcelain").stdout.strip()),
+              "scope": "Fresh full Ubuntu GNOME baseline preparation only. No graphical A.T.O.M installation, D11, physical input/presentation, performance or distribution acceptance.",
+              "guest_resources": {"vcpus": 4, "memory_MiB": 9216}, "application_qualified": False, "phase": "prepare"}
+    guest = Guest()
+    try:
+        assert not result["source_dirty"]
+        result["official_image"] = guest.identity
+        progress(result, "download and verify official base; private seed preparation")
+        guest.prepare()
+        progress(result, "boot")
+        guest.start()
+        progress(result, "GNOME and current vendor updates")
+        result["baseline"] = guest.baseline()
+        result["result"] = "GNOME_BASELINE_READY"
+    except Exception as error:
+        result["result"] = "FAIL"
+        result["failure"] = str(error)
+    finally:
+        result["boot_observation"] = guest.boot_observation()
+        result["owned_guest_and_private_image_key_cleanup"] = guest.close()
+        (OUTPUT / "fresh-gnome-baseline.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result))
+    return 0 if result["result"] == "GNOME_BASELINE_READY" and result["owned_guest_and_private_image_key_cleanup"] else 1
+
+
+if __name__ == "__main__":
+    def interrupted(_signal, _frame):
+        raise SystemExit("Owned guest preparation interrupted")
+    signal.signal(signal.SIGTERM, interrupted)
+    sys.exit(main())

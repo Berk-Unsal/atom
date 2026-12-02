@@ -2649,6 +2649,10 @@
     "docs/desktop-fresh-gnome-qualification.md": {
       "classification": "INTERNAL DESIGN",
       "reason": "Isolated fresh GNOME graphical-install investigation and guarded hosted-runner KVM feasibility step; no guest OS, graphical-manager/D11, performance or release acceptance is inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-host.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen exact d72ae73 hosted KVM probe with paused no-disk QEMU and owned exit; no guest OS, GNOME manager, app, D11, performance or release acceptance is inferred."
     }
   }
 }

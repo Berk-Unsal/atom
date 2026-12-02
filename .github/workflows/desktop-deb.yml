@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       fresh_guest:
-        description: Probe fresh GNOME VM host capability; not application acceptance
+        description: Prepare a fresh GNOME VM baseline; not application acceptance
         type: boolean
         default: false
 
@@ -83,9 +83,9 @@ jobs:
 
   fresh_guest_probe:
     if: github.event_name == 'workflow_dispatch' && inputs.fresh_guest
-    name: Fresh GNOME VM host capability
+    name: Fresh GNOME VM baseline preparation
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,14 +93,19 @@ jobs:
       - name: Prepare only disposable runner virtualization tools
         run: |
           sudo apt-get -o Acquire::Retries=3 update --error-on=any
-          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends acl qemu-system-x86 seabios
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends acl qemu-system-x86 qemu-system-gui seabios cloud-image-utils openssh-client python3-pil
           if [ -c /dev/kvm ]; then sudo setfacl -m "u:$(id -u):rw" /dev/kvm; fi
       - name: Probe actual KVM initialization without a guest image
         run: python3 desktop/test/fresh-gnome-host.py
+      - name: Boot a pinned fresh Ubuntu GNOME baseline without developer tools
+        run: python3 desktop/test/fresh-gnome-vm.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: fresh-gnome-host-capability
-          path: desktop/test-results/fresh-gnome-host.json
+          name: fresh-gnome-baseline-preparation
+          path: |
+            desktop/test-results/fresh-gnome-host.json
+            desktop/test-results/fresh-gnome-baseline.json
+            desktop/test-results/fresh-gnome-baseline.png
           if-no-files-found: warn
           retention-days: 30

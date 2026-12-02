@@ -136,6 +136,18 @@ assert all(pathlib.Path('/proc/%s'%row['pid']).stat().st_uid==os.getuid() for ro
 print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapperPID}.json`), uid: config.uid }));
       return { processes: rows, rss_bytes: rows.reduce((sum, row) => sum + row.rss_bytes, 0), pss_bytes: null };
     },
+    async fileDialog({ title, operation, target, root }) {
+      assert.ok(["Save A.T.O.M project", "Open A.T.O.M project", "Export project copy", "Save A.T.O.M report"].includes(title));
+      assert.ok(["save", "open", "cancel"].includes(operation));
+      assert.equal(await fs.realpath(root), path.join(config.share, "native-surfaces"));
+      assert.ok((await fs.realpath(path.dirname(target))).startsWith(root + path.sep));
+      const args = ["env", `HOME=/home/${config.user}`, `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${config.uid}/bus`,
+        `XDG_RUNTIME_DIR=/run/user/${config.uid}`, "LANG=C.UTF-8", "python3", path.join(config.share, "installer/fresh-gnome-file-dialog.py"),
+        "--title", title, "--action", operation, "--target", target, "--root", root, "--nonce", config.nonce];
+      const receipt = execFileSync("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
+        { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });
+      return JSON.parse(receipt);
+    },
     async assertExited(pids) {
       assert.ok(pids.every((pid) => Number.isSafeInteger(pid) && pid > 0));
       remotePython(config, `import json,pathlib,sys,time

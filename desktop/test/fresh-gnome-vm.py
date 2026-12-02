@@ -53,6 +53,8 @@ class Guest:
         self.port = free_port()
         self.process = None
         self.log = None
+        self.inhibitor = None
+        self.inhibitor_log = None
         self.monitor = self.transport / "qmp.sock"
         self.key = self.transport / "id_ed25519"
         self.marker = secrets.token_hex(24)
@@ -228,21 +230,32 @@ class Guest:
         installer = self.share / "installer"
         installer.mkdir(mode=0o700)
         shutil.copyfile(candidate, installer / candidate.name)
-        for name in ["fresh-gnome-gui.py", "native-dialog-driver.py"]:
+        for name in ["fresh-gnome-gui.py", "native-dialog-driver.py", "fresh-gnome-file-dialog.py"]:
             shutil.copyfile(ROOT / "desktop/test" / name, installer / name)
         environment = ["env", f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus",
                        f"XDG_RUNTIME_DIR=/run/user/{self.uid}", "XDG_CURRENT_DESKTOP=ubuntu:GNOME",
                        "DISPLAY=:0", "WAYLAND_DISPLAY=wayland-0", "LANG=C.UTF-8"]
         self.ssh(*environment, "gsettings", "set", "org.gnome.desktop.interface", "toolkit-accessibility", "true")
-        # AT-SPI automation does not generate physical user activity. Keep
-        # only this disposable session awake through the normal GNOME API.
-        # This user unit dies with the owned guest and changes no OS policy.
-        unit = "atom-qualification-idle-" + self.marker[:8]
-        self.ssh(*environment, "systemd-run", "--user", "--collect", "--unit=" + unit,
-                 f"--setenv=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus",
-                 "gnome-session-inhibit", "--inhibit", "idle", "--reason", "Owned unattended A.T.O.M qualification",
-                 "--", "sleep", "1800")
-        assert self.ssh(*environment, "systemctl", "--user", "is-active", unit).stdout.strip() == "active"
+        # AT-SPI actions do not generate physical input activity. Hold the
+        # standard session inhibitor in one owned foreground SSH process,
+        # retaining the actual GNOME environment across all qualification cases.
+        # No system/user unit or screen-lock/security policy is changed.
+        app_id = "atom-qualification-" + self.marker[:8]
+        self.inhibitor_log = (self.transport / "idle-inhibitor.log").open("w")
+        self.inhibitor = subprocess.Popen([*self.ssh_args, shlex.join([
+            *environment, "gnome-session-inhibit", "--app-id=" + app_id, "--inhibit", "idle",
+            "--reason", "Owned unattended A.T.O.M qualification", "--", "sleep", "1800"])],
+            stdin=subprocess.DEVNULL, stdout=self.inhibitor_log, stderr=self.inhibitor_log)
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            if self.inhibitor.poll() is not None:
+                raise RuntimeError("Owned GNOME inhibitor exited: " + (self.transport / "idle-inhibitor.log").read_text()[-800:])
+            registered = self.ssh(*environment, "gnome-session-inhibit", "--list", timeout=10, check=False)
+            if registered.returncode == 0 and app_id in registered.stdout:
+                break
+            time.sleep(0.2)
+        else:
+            raise RuntimeError("Owned GNOME session idle inhibitor did not register")
         # The fixture password travels only over private stdin, never argv/logs.
         response = self.ssh(*environment, "python3", str(installer / "fresh-gnome-gui.py"),
                             "--candidate", str(installer / candidate.name), "--nonce", self.marker,
@@ -272,6 +285,16 @@ class Guest:
         return {"result": receipt["result"], "scope": receipt["scope"], "source_commit": receipt["source_commit"]}
 
     def close(self):
+        if self.inhibitor and self.inhibitor.poll() is None:
+            self.inhibitor.terminate()
+            try:
+                self.inhibitor.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.inhibitor.kill()
+                self.inhibitor.wait(timeout=5)
+        inhibitor_exited = self.inhibitor is None or self.inhibitor.poll() is not None
+        if self.inhibitor_log:
+            self.inhibitor_log.close()
         if self.process and self.process.poll() is None:
             try:
                 self.qmp("quit")
@@ -289,7 +312,7 @@ class Guest:
         stat = self.workspace.lstat()
         assert self.workspace.name.startswith("atom-fresh-gnome-") and not self.workspace.is_symlink() and stat.st_uid == os.getuid()
         shutil.rmtree(self.workspace)
-        return exited and not self.workspace.exists()
+        return exited and inhibitor_exited and not self.workspace.exists()
 
     def boot_observation(self):
         serial = self.transport / "serial.log"

@@ -6,7 +6,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { launchNative } from "./native-launch.mjs";
 import { waitForRuntime } from "./runtime-wait.mjs";
-import { firstWindowAtSize, processTree, assertExited, sleep, sha256 } from "./qualification-support.mjs";
+import { processTree, assertExited, sleep, sha256 } from "./qualification-support.mjs";
 import { DEFAULT_SIMULATION } from "../../frontend-react/src/generated/policy.js";
 import { createDefaultOptimizationConfig } from "../../frontend-react/src/utils/optimizationConfig.js";
 import { buildNetworkOptimizationPayload } from "../../frontend-react/src/utils/requestPayloads.js";
@@ -43,7 +43,7 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
   Object.assign(evidence, { scope: "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.", phase: "startup", rf_posts: [], endpoints: {} });
   async function launch() {
     app = await launchNative({ executablePath: executable, cwd: home, args: installedSession === "wayland" ? ["--ozone-platform=wayland"] : [], env, chromiumSandbox: true, timeout: 60_000 });
-    page = await firstWindowAtSize(app, [1440, 900]);
+    page = await app.firstWindow();
     page.setDefaultTimeout(30_000);
     page.on("request", (request) => {
       if (request.method() !== "POST" || !request.url().startsWith("app://atom/api/")) return;
@@ -57,6 +57,14 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
     await page.getByRole("button", { name: "Simulate workspace", exact: true }).waitFor();
     const runtime = await waitForRuntime(page, (state) => state.state === "ready");
     owned = (await processTree(app.process().pid)).processes.map((row) => row.pid);
+    // Wayland configures native decorations asynchronously when the initially
+    // hidden window is shown. Request client geometry after actual visibility,
+    // then observe its renderer acknowledgement before accepting the viewport.
+    await until(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible()), "Packaged network window was not shown");
+    const owner = await app.browserWindow(page);
+    try { await owner.evaluate((window) => window.setContentSize(1440, 900)); }
+    finally { await owner.dispose(); }
+    await page.waitForFunction(() => innerWidth === 1440 && innerHeight === 900);
     const info = await page.evaluate(() => window.atomDesktop.getInfo());
     assert.equal(info.commit, sourceCommit); assert.equal(info.rendererSandboxed, true);
     assert.deepEqual(await app.evaluate(({ app }) => ({ packaged: app.isPackaged, version: app.getVersion(), profile: app.getPath("userData") })),

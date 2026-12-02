@@ -1,0 +1,205 @@
+{
+  "scope": "Local diagnostic only; unchanged source and full original pack. Go 1.26.11 encoding/json v1 API built with/without experimental jsonv2 implementation. Five alternating sequential pairs, no concurrent native/profile/fuzz workload. Not installed-build/RSS/RF/native guidance acceptance.",
+  "source_commit": "3efc6b85ed864da985fef731c30c9856acf7e984",
+  "source_dirty": false,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "samples": [
+    {
+      "pair": 1,
+      "variant": "jsonv1",
+      "allocated_bytes": 619718312,
+      "allocations": 19180264,
+      "buildings": 161784,
+      "gc_cycles": 15,
+      "go": "go1.26.11",
+      "live_heap_bytes": 290247720,
+      "load_ms": 1807.35675,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 1,
+      "variant": "jsonv2",
+      "allocated_bytes": 518513376,
+      "allocations": 13577419,
+      "buildings": 161784,
+      "gc_cycles": 13,
+      "go": "go1.26.11-X:jsonv2",
+      "live_heap_bytes": 290100512,
+      "load_ms": 1565.551458,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 2,
+      "variant": "jsonv2",
+      "allocated_bytes": 518512392,
+      "allocations": 13577458,
+      "buildings": 161784,
+      "gc_cycles": 14,
+      "go": "go1.26.11-X:jsonv2",
+      "live_heap_bytes": 290099976,
+      "load_ms": 1537.877917,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 2,
+      "variant": "jsonv1",
+      "allocated_bytes": 619720600,
+      "allocations": 19180270,
+      "buildings": 161784,
+      "gc_cycles": 15,
+      "go": "go1.26.11",
+      "live_heap_bytes": 290247816,
+      "load_ms": 1820.249208,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 3,
+      "variant": "jsonv1",
+      "allocated_bytes": 619715072,
+      "allocations": 19180243,
+      "buildings": 161784,
+      "gc_cycles": 16,
+      "go": "go1.26.11",
+      "live_heap_bytes": 290247560,
+      "load_ms": 1788.142291,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 3,
+      "variant": "jsonv2",
+      "allocated_bytes": 518520472,
+      "allocations": 13577394,
+      "buildings": 161784,
+      "gc_cycles": 14,
+      "go": "go1.26.11-X:jsonv2",
+      "live_heap_bytes": 290110008,
+      "load_ms": 1534.928875,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 4,
+      "variant": "jsonv2",
+      "allocated_bytes": 518539976,
+      "allocations": 13577552,
+      "buildings": 161784,
+      "gc_cycles": 14,
+      "go": "go1.26.11-X:jsonv2",
+      "live_heap_bytes": 290108616,
+      "load_ms": 1589.541,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 4,
+      "variant": "jsonv1",
+      "allocated_bytes": 619719336,
+      "allocations": 19180264,
+      "buildings": 161784,
+      "gc_cycles": 15,
+      "go": "go1.26.11",
+      "live_heap_bytes": 290247480,
+      "load_ms": 1831.770875,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 5,
+      "variant": "jsonv1",
+      "allocated_bytes": 619725392,
+      "allocations": 19180266,
+      "buildings": 161784,
+      "gc_cycles": 16,
+      "go": "go1.26.11",
+      "live_heap_bytes": 290251176,
+      "load_ms": 1804.914208,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    {
+      "pair": 5,
+      "variant": "jsonv2",
+      "allocated_bytes": 518509568,
+      "allocations": 13577397,
+      "buildings": 161784,
+      "gc_cycles": 13,
+      "go": "go1.26.11-X:jsonv2",
+      "live_heap_bytes": 290100816,
+      "load_ms": 1544.113833,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    }
+  ],
+  "binary_sha256": {
+    "jsonv1": "432b65305417ccfeeca6e045736229dcb01923c507abb7f5b85e57cb40df2342",
+    "jsonv2": "75625bd72377c7bcddf52deb892653050ad642f00e7dc2ff5da565fbab028554"
+  },
+  "medians": {
+    "jsonv1": {
+      "load_ms": 1807.35675,
+      "allocated_bytes": 619719336,
+      "allocations": 19180264,
+      "live_heap_bytes": 290247720
+    },
+    "jsonv2": {
+      "load_ms": 1544.113833,
+      "allocated_bytes": 518513376,
+      "allocations": 13577419,
+      "live_heap_bytes": 290100816
+    }
+  },
+  "all_full_snapshots_exact": true,
+  "decision": "Diagnostic only; do not enable a global experimental decoder for the proposal. Full-pack snapshot identity is narrower than all API/RF/parser compatibility, and no installed/reference timing or RSS acceptance has been established. Existing Go version/build flags and production code remain unchanged.",
+  "official_context": [
+    "https://go.dev/blog/jsonv2-exp",
+    "https://go.dev/doc/go1.26"
+  ],
+  "compiler_option": {
+    "baseline": [
+      "-trimpath",
+      "-buildvcs=false"
+    ],
+    "diagnostic": [
+      "-trimpath",
+      "-buildvcs=false"
+    ],
+    "baseline_GOEXPERIMENT": "unset",
+    "diagnostic_GOEXPERIMENT": "jsonv2",
+    "go": "go1.26.11",
+    "api": "encoding/json (existing v1 API, DefaultOptionsV1 compatibility wrapper under the experiment)"
+  },
+  "reference": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "kernel": "27.2.0",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "memory_bytes": 25769803776,
+    "node": "v24.22.3"
+  },
+  "pack_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+  "pack_layer_sha256": {
+    "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+    "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+  },
+  "load_median_change_percent": -14.565077813220872,
+  "binary_build_metadata": {
+    "jsonv1": "/tmp/atom-loader-cpu.Aly3oD/atom-load-jsonv1: go1.26.11\n\tpath\tcommand-line-arguments\n\tdep\tankara-5g-raytracer\t(devel)\t\n\tdep\tgithub.com/tidwall/geoindex\tv1.7.0\th1:jtk41sfgwIt8MEDyC3xyKSj75iXXf6rjReJGDNPtR5o=\n\tdep\tgithub.com/tidwall/rtree\tv1.11.1\th1:Rsy9+LvduwOALW3QjW6Wsg3bNkxEZ82QsIClyl2HznY=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=1\n\tbuild\tGOARCH=arm64\n\tbuild\tGOOS=darwin\n\tbuild\tGOARM64=v8.0\n",
+    "jsonv2": "/tmp/atom-loader-cpu.Aly3oD/atom-load-jsonv2: go1.26.11-X:jsonv2\n\tpath\tcommand-line-arguments\n\tdep\tankara-5g-raytracer\t(devel)\t\n\tdep\tgithub.com/tidwall/geoindex\tv1.7.0\th1:jtk41sfgwIt8MEDyC3xyKSj75iXXf6rjReJGDNPtR5o=\n\tdep\tgithub.com/tidwall/rtree\tv1.11.1\th1:Rsy9+LvduwOALW3QjW6Wsg3bNkxEZ82QsIClyl2HznY=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=1\n\tbuild\tGOARCH=arm64\n\tbuild\tGOEXPERIMENT=jsonv2\n\tbuild\tGOOS=darwin\n\tbuild\tGOARM64=v8.0\n"
+  }
+}

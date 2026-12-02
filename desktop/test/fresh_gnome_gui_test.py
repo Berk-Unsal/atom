@@ -15,7 +15,7 @@ widgets = load("native_widgets", "native-dialog-driver.py")
 
 
 class API:
-    STATE_SHOWING, STATE_ENABLED, STATE_SENSITIVE = range(3)
+    STATE_SHOWING, STATE_ENABLED, STATE_SENSITIVE, STATE_FOCUSED = range(4)
     ROLE_PASSWORD_TEXT, ROLE_PUSH_BUTTON = "password", "button"
 
 
@@ -31,6 +31,9 @@ class Node:
     def queryEditableText(self): return self
     def setTextContents(self, value): return self.write(value)
     def clear_cache(self): pass
+    def get_process_id(self): return 42
+    def queryComponent(self): return self
+    def grabFocus(self): return True
     def queryAction(self): return self
     def getName(self, _index): return "click"
     def doAction(self, _index): return self.click()
@@ -89,12 +92,66 @@ class AuthenticationSequenceTest(unittest.TestCase):
     def test_refused_write_is_not_replayed_or_submitted(self):
         application, _button, events = self.fixture(accepted=False)
         evidence = state()
-        with self.assertRaisesRegex(RuntimeError, "refused text"):
+        with self.assertRaisesRegex(gui.AuthenticationActionError, "refused text"):
             gui.advance_authentication(application, widgets, API, "fixture", evidence)
         gui.advance_authentication(application, widgets, API, "fixture", evidence)
         self.assertEqual(events, ["password"])
         self.assertFalse(evidence["password_entry_updated"])
         self.assertEqual(evidence["authentication_submissions"], 0)
+
+    def test_actionless_native_button_uses_one_focused_keyboard_submission(self):
+        application, button, events = self.fixture()
+        button.nActions = 0
+        evidence = state()
+        submit = lambda pid: events.append("keyboard:" + str(pid))
+        gui.advance_authentication(application, widgets, API, "fixture", evidence, submit_focused=submit)
+        gui.advance_authentication(application, widgets, API, "fixture", evidence, submit_focused=submit)
+        self.assertEqual(events, ["password", "keyboard:42"])
+        self.assertEqual(evidence["authentication_action_names"], [])
+        self.assertEqual(evidence["password_focus_requests"], 1)
+
+    def test_failed_focus_never_requests_keyboard_input(self):
+        application, button, events = self.fixture()
+        button.nActions = 0
+        application.children[0].grabFocus = lambda: False
+        evidence = state()
+        with self.assertRaisesRegex(gui.AuthenticationActionError, "refused focus"):
+            gui.advance_authentication(application, widgets, API, "fixture", evidence, submit_focused=lambda _pid: self.fail("Unexpected input"))
+        self.assertEqual(events, ["password"])
+
+    def test_failed_keyboard_acknowledgement_is_not_replayed(self):
+        application, button, events = self.fixture()
+        button.nActions = 0
+        evidence = state()
+        def submit(_pid):
+            events.append("keyboard")
+            raise gui.AuthenticationActionError("Unacknowledged input")
+        with self.assertRaisesRegex(gui.AuthenticationActionError, "keyboard submission failed"):
+            gui.advance_authentication(application, widgets, API, "fixture", evidence, submit_focused=submit)
+        gui.advance_authentication(application, widgets, API, "fixture", evidence, submit_focused=submit)
+        self.assertEqual(events, ["password", "keyboard"])
+
+    def test_focus_request_without_observed_focus_never_sends_input(self):
+        application, button, events = self.fixture()
+        button.nActions = 0
+        entry = application.children[0]
+        contains = entry.contains
+        entry.contains = lambda flag: False if flag == API.STATE_FOCUSED else contains(flag)
+        with self.assertRaisesRegex(gui.AuthenticationActionError, "not actually focused"):
+            gui.advance_authentication(application, widgets, API, "fixture", state(), submit_focused=lambda _pid: self.fail("Unexpected input"))
+        self.assertEqual(events, ["password"])
+
+    def test_native_action_error_escapes_read_race_handling_without_replay(self):
+        application, button, events = self.fixture()
+        def fail(_index):
+            events.append("refused action")
+            raise RuntimeError("Native widget refused activation")
+        button.doAction = fail
+        evidence = state()
+        with self.assertRaisesRegex(gui.AuthenticationActionError, "authentication action failed"):
+            gui.advance_authentication(application, widgets, API, "fixture", evidence)
+        gui.advance_authentication(application, widgets, API, "fixture", evidence)
+        self.assertEqual(events, ["password", "refused action"])
 
     def test_ambiguous_entries_receive_no_password_or_submission(self):
         application, button, events = self.fixture()

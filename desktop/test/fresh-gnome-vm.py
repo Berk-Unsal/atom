@@ -224,6 +224,45 @@ class Guest:
                 "display_pixels": {"width": frame.width, "height": frame.height}, "fixture_share_fs": fixture_fs,
                 "app_preinstalled": False, "reboot_after_vendor_updates": True}
 
+    def authentication_keyboard(self, installer, stopped, receipt):
+        request = installer / "authentication-enter-request.json"
+        while not stopped.wait(0.1):
+            if request.exists():
+                break
+        else:
+            return
+        reply = {"nonce": self.marker, "input_requests": 0, "input_sent": False}
+        try:
+            metadata = request.lstat()
+            assert not request.is_symlink() and metadata.st_uid == self.uid and metadata.st_mode & 0o777 == 0o600
+            payload = json.loads(request.read_text())
+            assert payload == {"nonce": self.marker, "kind": "authentication-enter", "pid": payload.get("pid"), "entry_focused": True}
+            assert type(payload["pid"]) is int and payload["pid"] > 0
+            assert self.qmp("query-name") == {"name": "atom-fresh-gnome-owned"}
+            frame = self.transport / "authentication-enter.ppm"
+            self.qmp("screendump", {"filename": str(frame)})
+            from PIL import Image
+            image = Image.open(frame)
+            assert image.size == (1600, 1200)
+            png = self.transport / "authentication-enter.png"
+            image.save(png)
+            observed = run("tesseract", str(png), "stdout", "--psm", "11", timeout=10).stdout
+            labels = {"".join(char for char in word.casefold() if char.isalpha()) for word in observed.split()}
+            assert {"authentication", "required", "authenticate", "cancel", "atomci", "untrusted", "software"} <= labels
+            reply["native_authentication_prompt_observed"] = True
+            reply["input_requests"] = 1
+            self.qmp("send-key", {"keys": [{"type": "qcode", "data": "ret"}], "hold-time": 100})
+            reply["input_sent"] = True
+        except Exception as error:
+            reply["failure_type"] = type(error).__name__
+        finally:
+            receipt.update({key: value for key, value in reply.items() if key != "nonce"})
+            target = installer / "authentication-enter-reply.json"
+            pending = target.with_suffix(".pending")
+            with os.fdopen(os.open(pending, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as stream:
+                json.dump(reply, stream)
+            pending.rename(target)
+
     def graphical_install(self):
         version = (ROOT / "VERSION").read_text().strip()
         package_root = ROOT / "desktop/build/packages" / f"atom-{version}-linux-x64-internal-unsigned"
@@ -277,7 +316,10 @@ class Guest:
             except Exception as error:
                 early_observation["failure_type"] = type(error).__name__
         observer = threading.Thread(target=observe_first_minute, daemon=True)
+        keyboard_receipt = {}
+        keyboard = threading.Thread(target=self.authentication_keyboard, args=(installer, stop_observation, keyboard_receipt), daemon=True)
         observer.start()
+        keyboard.start()
         # The fixture password travels only over private stdin, never argv/logs.
         try:
             response = self.ssh(*environment, "python3", str(installer / "fresh-gnome-gui.py"),
@@ -287,13 +329,16 @@ class Guest:
         finally:
             stop_observation.set()
             observer.join(timeout=35)
+            keyboard.join(timeout=35)
             assert not observer.is_alive(), "Owned passive GUI observation did not finish"
+            assert not keyboard.is_alive(), "Owned authentication keyboard adapter did not finish"
         try:
             receipt = json.loads(response.stdout)
         except json.JSONDecodeError:
             diagnostic = response.stderr[-1200:].replace((self.transport / "password").read_text(), "[redacted]")
             receipt = {"result": "FAIL", "failure": "Guest helper did not return JSON", "helper_stderr": diagnostic}
         receipt["passive_first_minute_observation"] = early_observation
+        receipt["authentication_keyboard"] = keyboard_receipt
         receipt["unattended_session_idle_inhibitor"] = True
         receipt["package"] = {"commit": metadata["commit"], "version": version, "artifact": metadata["artifact"]}
         (OUTPUT / "fresh-gnome-install.json").write_text(json.dumps(receipt, indent=2) + "\n")

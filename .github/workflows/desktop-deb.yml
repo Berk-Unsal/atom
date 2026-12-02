@@ -95,6 +95,7 @@ jobs:
         run: |
           python3 desktop/test/native_dialog_driver_test.py
           python3 desktop/test/fresh_gnome_gui_test.py
+          python3 desktop/test/fresh_gnome_auth_keyboard_test.py
           python3 desktop/test/native_print_driver_test.py
           python3 desktop/test/fresh_gnome_print_test.py
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

@@ -14,7 +14,18 @@ def command(*args):
     return subprocess.run(args, text=True, capture_output=True, timeout=30)
 
 
-def advance_authentication(application, widgets, api, password, evidence):
+class AuthenticationActionError(Exception):
+    """A requested authentication action must fail instead of being replayed."""
+
+
+def authentication_action(operation, description):
+    try:
+        return operation()
+    except Exception as error:
+        raise AuthenticationActionError(description) from error
+
+
+def advance_authentication(application, widgets, api, password, evidence, submit_focused=None):
     # The real submit control is disabled while the native password entry is
     # empty. Fill that entry once, then observe submit becoming actionable.
     # The full shell includes its hidden overview/calendar scene before the
@@ -34,8 +45,8 @@ def advance_authentication(application, widgets, api, password, evidence):
         evidence["ready_password_entry_counts"].append(len(entries))
     if len(entries) == 1 and not evidence["password_entry_write_requests"]:
         evidence["password_entry_write_requests"] = 1
-        if not entries[0].queryEditableText().setTextContents(password):
-            raise RuntimeError("Native authentication entry refused text")
+        if not authentication_action(lambda: entries[0].queryEditableText().setTextContents(password), "Native password write failed"):
+            raise AuthenticationActionError("Native authentication entry refused text")
         evidence["password_entry_updated"] = True
         application.clear_cache()
     buttons = list(widgets.matching(application, lambda node:
@@ -48,8 +59,20 @@ def advance_authentication(application, widgets, api, password, evidence):
         evidence["authentication_action_names"] = [actions.getName(index)[:32] for index in range(min(actions.nActions, 8))]
         evidence["authentication_action_preference"] = ["click", "activate", "press"]
         evidence["authentication_submissions"] = 1
-        if not widgets.activate(buttons[0]):
-            raise RuntimeError("Authentication button refused its action")
+        if actions.nActions == 0:
+            if submit_focused is None or len(entries) != 1:
+                raise AuthenticationActionError("Native authentication requires the owned keyboard adapter")
+            evidence["password_focus_requests"] = 1
+            if not authentication_action(lambda: entries[0].queryComponent().grabFocus(), "Native password focus failed"):
+                raise AuthenticationActionError("Native password entry refused focus")
+            application.clear_cache()
+            if not authentication_action(lambda: entries[0].getState().contains(api.STATE_FOCUSED), "Native password focus observation failed"):
+                raise AuthenticationActionError("Native password entry is not actually focused")
+            evidence["authentication_submission_method"] = "one owned VM USB keyboard Enter on focused native password entry"
+            authentication_action(lambda: submit_focused(application.get_process_id()), "Owned authentication keyboard submission failed")
+            return
+        if not authentication_action(lambda: widgets.activate(buttons[0]), "Native authentication action failed"):
+            raise AuthenticationActionError("Authentication button exposes no complete action")
 
 
 def default_launch(widgets, api, context):
@@ -162,6 +185,24 @@ def main():
     log = (Path.home() / ".cache/atom-qualification-software.log").open("w")
     launcher = None
     last_tree = []
+    def submit_focused(pid):
+        request = candidate.parent / "authentication-enter-request.json"
+        pending = request.with_suffix(".pending")
+        payload = {"nonce": args.nonce, "kind": "authentication-enter", "pid": pid, "entry_focused": True}
+        with os.fdopen(os.open(pending, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as stream:
+            json.dump(payload, stream)
+        assert not request.exists()
+        pending.rename(request)
+        reply = candidate.parent / "authentication-enter-reply.json"
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            if reply.exists():
+                result = json.loads(reply.read_text())
+                if result.get("nonce") != args.nonce or not result.get("input_sent"):
+                    raise AuthenticationActionError("Owned keyboard adapter did not submit authentication")
+                return
+            time.sleep(0.1)
+        raise AuthenticationActionError("Owned keyboard adapter did not acknowledge authentication")
     try:
         launcher = subprocess.Popen(["gnome-software", "--local-filename=" + str(candidate)],
                                     stdin=subprocess.DEVNULL, stdout=log, stderr=log)
@@ -244,7 +285,7 @@ def main():
                         # Clear before any write request, including a widget
                         # failure after partially accepting native text.
                         last_tree = []
-                        advance_authentication(application, widgets, pyatspi, password, result)
+                        advance_authentication(application, widgets, pyatspi, password, result, submit_focused=submit_focused)
                 except (FileNotFoundError, ProcessLookupError, *widgets.READ_ERRORS):
                     # A read-only observation may race a destroyed widget.
                     # Action counters survive and prohibit blind replay.

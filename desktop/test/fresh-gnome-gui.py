@@ -116,7 +116,7 @@ def main():
     widgets.READ_ERRORS = (*widgets.READ_ERRORS, GLib.Error)
     result = {"result": "FAIL", "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
               "install_button_activations": 0, "authentication_submissions": 0,
-              "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": []}
+              "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": [], "ready_install_counts": []}
     log = (Path.home() / ".cache/atom-qualification-software.log").open("w")
     launcher = None
     last_tree = []
@@ -159,7 +159,8 @@ def main():
                     # Snapshot labels/roles only; never editable values or a
                     # post-authentication tree containing fixture credentials.
                     if not password_entered:
-                        observed.extend(widgets.snapshot(application)[-100:])
+                        tree = widgets.snapshot(application)
+                        observed.extend(tree[:20] + tree[-100:])
                     if executable == "/usr/bin/gnome-software" and not result["install_button_activations"]:
                         for node in widgets.matching(application, lambda node: node.name.replace("_", "").strip().casefold() == "install" and node.getRole() == pyatspi.ROLE_PUSH_BUTTON):
                             state = node.getState()
@@ -169,6 +170,8 @@ def main():
                         buttons = list(widgets.matching(application, lambda node:
                             node.getRole() == pyatspi.ROLE_PUSH_BUTTON and
                             node.name.replace("_", "").strip().casefold() == "install" and widgets.ready(node, pyatspi)))
+                        if len(buttons) not in result["ready_install_counts"]:
+                            result["ready_install_counts"].append(len(buttons))
                         if len(buttons) == 1 and any(row["name"].startswith("A.T.O.M") for row in widgets.snapshot(application)):
                             # Set before action: destruction of the widget must
                             # never cause a second installation request.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Owned fresh Ubuntu/GNOME baseline. No application acceptance is inferred."""
+"""Owned fresh Ubuntu/GNOME installation and functional qualification fixture."""
 
 import hashlib
 import json
@@ -14,6 +14,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -243,29 +244,52 @@ class Guest:
         app_id = "atom-qualification-" + self.marker[:8]
         self.inhibitor_log = (self.transport / "idle-inhibitor.log").open("w")
         self.inhibitor = subprocess.Popen([*self.ssh_args, shlex.join([
-            *environment, "gnome-session-inhibit", "--app-id=" + app_id, "--inhibit", "idle",
-            "--reason", "Owned unattended A.T.O.M qualification", "--", "sleep", "1800"])],
+            *environment, "gnome-session-inhibit", "--app-id", app_id, "--inhibit", "idle",
+            "--reason", "Owned unattended A.T.O.M qualification", "sleep", "1800"])],
             stdin=subprocess.DEVNULL, stdout=self.inhibitor_log, stderr=self.inhibitor_log)
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
             if self.inhibitor.poll() is not None:
                 raise RuntimeError("Owned GNOME inhibitor exited: " + (self.transport / "idle-inhibitor.log").read_text()[-800:])
             registered = self.ssh(*environment, "gnome-session-inhibit", "--list", timeout=10, check=False)
-            if registered.returncode == 0 and app_id in registered.stdout:
+            if registered.returncode == 0 and any(line.startswith(app_id + ": ") and "(idle)" in line for line in registered.stdout.splitlines()):
                 break
             time.sleep(0.2)
         else:
             raise RuntimeError("Owned GNOME session idle inhibitor did not register")
+        # A passive early frame preserves visible first-run/modal state if
+        # unattended widget navigation stalls. Cancel the timer on early exit
+        # and join before any monitor/disk cleanup; never act on the image.
+        stop_observation = threading.Event()
+        early_observation = {}
+        def observe_first_minute():
+            if stop_observation.wait(60):
+                return
+            try:
+                self.qmp("screendump", {"filename": str(self.transport / "installer-early.ppm")})
+                from PIL import Image
+                Image.open(self.transport / "installer-early.ppm").save(OUTPUT / "fresh-gnome-install-first-minute.png")
+                early_observation["captured"] = True
+            except Exception as error:
+                early_observation["failure_type"] = type(error).__name__
+        observer = threading.Thread(target=observe_first_minute, daemon=True)
+        observer.start()
         # The fixture password travels only over private stdin, never argv/logs.
-        response = self.ssh(*environment, "python3", str(installer / "fresh-gnome-gui.py"),
-                            "--candidate", str(installer / candidate.name), "--nonce", self.marker,
-                            "--version", version, "--default-launch", timeout=840, check=False,
-                            input=(self.transport / "password").read_text() + "\n")
+        try:
+            response = self.ssh(*environment, "python3", str(installer / "fresh-gnome-gui.py"),
+                                "--candidate", str(installer / candidate.name), "--nonce", self.marker,
+                                "--version", version, "--default-launch", timeout=840, check=False,
+                                input=(self.transport / "password").read_text() + "\n")
+        finally:
+            stop_observation.set()
+            observer.join(timeout=35)
+            assert not observer.is_alive(), "Owned passive GUI observation did not finish"
         try:
             receipt = json.loads(response.stdout)
         except json.JSONDecodeError:
             diagnostic = response.stderr[-1200:].replace((self.transport / "password").read_text(), "[redacted]")
             receipt = {"result": "FAIL", "failure": "Guest helper did not return JSON", "helper_stderr": diagnostic}
+        receipt["passive_first_minute_observation"] = early_observation
         receipt["unattended_session_idle_inhibitor"] = True
         receipt["package"] = {"commit": metadata["commit"], "version": version, "artifact": metadata["artifact"]}
         (OUTPUT / "fresh-gnome-install.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -338,7 +362,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     result = {"source_commit": run("git", "rev-parse", "HEAD").stdout.strip(),
               "source_dirty": bool(run("git", "status", "--porcelain").stdout.strip()),
-              "scope": "Fresh full Ubuntu GNOME preparation and actual graphical package-manager installation only. D11, physical input/presentation, performance and distribution acceptance remain separate.",
+              "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
               "guest_resources": {"vcpus": 4, "memory_MiB": 9216}, "application_qualified": False, "phase": "prepare"}
     guest = Guest()
     try:

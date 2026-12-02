@@ -12,7 +12,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
   const file = path.join(documents, "Çankaya Ağ Planı — çığ.atom-project.json"), copy = path.join(documents, "Imported copy — çığ.atom-project.json"), pdf = path.join(documents, "Türkçe report — çığ.pdf");
   const env = { ...process.env, HOME: home, PATH: "/usr/bin:/bin", XDG_DATA_HOME: path.join(home, "data"), XDG_CONFIG_HOME: path.join(home, "config"), XDG_CACHE_HOME: path.join(home, "cache"), XDG_STATE_HOME: path.join(home, "state") };
   delete env.ELECTRON_RUN_AS_NODE;
-  Object.assign(evidence, { result: "FAIL", scope: "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation and report Save PDF. No supplied chooser response. Separate Print/dataset/fault/performance coverage remains required.", dialogs: [], rf_posts: [] });
+  Object.assign(evidence, { result: "FAIL", scope: "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation, report Save PDF and actual Print-dialog cancellation. No supplied chooser response. Submitted Print jobs and dataset/fault/performance coverage remain separately required.", dialogs: [], rf_posts: [] });
   let app, page, owned = [];
   async function until(predicate, message) {
     const deadline = Date.now() + 30_000;
@@ -89,6 +89,14 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     await page.getByRole("button", { name: "Save PDF", exact: true }).click(); await drive("save", "Save A.T.O.M report", pdf);
     await until(() => page.getByRole("button", { name: "Save PDF", exact: true }).isEnabled(), "Real PDF export did not finish");
     const report = await fs.readFile(pdf); assert.equal(report.subarray(0, 5).toString(), "%PDF-"); evidence.pdf = { bytes: report.length, sha256: sha256(report) };
+    evidence.phase = "actual native Print cancellation";
+    const appPID = await app.evaluate(() => process.pid);
+    evidence.printers = await app.evaluate(async ({ BrowserWindow }) => (await BrowserWindow.getAllWindows()[0].webContents.getPrintersAsync()).map((printer) => ({ name: printer.name, status: printer.status })));
+    await page.getByRole("button", { name: "Print", exact: true }).click();
+    evidence.print_cancel = await transport.cancelPrint(appPID);
+    await until(() => page.getByRole("button", { name: "Print", exact: true }).isEnabled(), "Actual Print cancellation did not return");
+    assert.equal(sha256(await fs.readFile(pdf)), evidence.pdf.sha256);
+    evidence.print_cancel_preserved_saved_pdf = true;
     await command("atom-project-save"); await settledDialog(); await until(() => clean(copy), "Final native Save did not finish clean");
     await until(async () => (await states()).filter((state) => state.path).every((state) => !state.dirty), "Associated files did not all finish hashing clean");
     assert.equal(sha256(await fs.readFile(file)), sha256(saved)); assert.deepEqual(evidence.rf_posts, ["/api/analyze-sector"]);

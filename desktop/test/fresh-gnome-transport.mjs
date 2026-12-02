@@ -148,6 +148,16 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
         { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });
       return JSON.parse(receipt);
     },
+    async cancelPrint(appPID) {
+      assert.ok(Number.isSafeInteger(appPID) && appPID > 0);
+      remotePython(config, `import json,os,pathlib,sys
+pid=json.loads(sys.stdin.readline()); process=pathlib.Path('/proc/%s'%pid)
+assert process.stat().st_uid==os.getuid()
+executable=(process/'exe').resolve(strict=True)
+assert str(executable)=='${guestExecutable}' and executable.stat().st_uid==0`, appPID);
+      const driver = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-print-cancel.py");
+      return JSON.parse(execFileSync("python3", [driver, "--control", file], { encoding: "utf8", timeout: 90_000, maxBuffer: 128 * 1024 }));
+    },
     async assertExited(pids) {
       assert.ok(pids.every((pid) => Number.isSafeInteger(pid) && pid > 0));
       remotePython(config, `import json,pathlib,sys,time

@@ -234,16 +234,26 @@ class Guest:
                        f"XDG_RUNTIME_DIR=/run/user/{self.uid}", "XDG_CURRENT_DESKTOP=ubuntu:GNOME",
                        "DISPLAY=:0", "WAYLAND_DISPLAY=wayland-0", "LANG=C.UTF-8"]
         self.ssh(*environment, "gsettings", "set", "org.gnome.desktop.interface", "toolkit-accessibility", "true")
+        # AT-SPI automation does not generate physical user activity. Keep
+        # only this disposable session awake through the normal GNOME API.
+        # This user unit dies with the owned guest and changes no OS policy.
+        unit = "atom-qualification-idle-" + self.marker[:8]
+        self.ssh(*environment, "systemd-run", "--user", "--collect", "--unit=" + unit,
+                 f"--setenv=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus",
+                 "gnome-session-inhibit", "--inhibit", "idle", "--reason", "Owned unattended A.T.O.M qualification",
+                 "--", "sleep", "1800")
+        assert self.ssh(*environment, "systemctl", "--user", "is-active", unit).stdout.strip() == "active"
         # The fixture password travels only over private stdin, never argv/logs.
         response = self.ssh(*environment, "python3", str(installer / "fresh-gnome-gui.py"),
                             "--candidate", str(installer / candidate.name), "--nonce", self.marker,
-                            "--version", version, timeout=660, check=False,
+                            "--version", version, "--default-launch", timeout=840, check=False,
                             input=(self.transport / "password").read_text() + "\n")
         try:
             receipt = json.loads(response.stdout)
         except json.JSONDecodeError:
             diagnostic = response.stderr[-1200:].replace((self.transport / "password").read_text(), "[redacted]")
             receipt = {"result": "FAIL", "failure": "Guest helper did not return JSON", "helper_stderr": diagnostic}
+        receipt["unattended_session_idle_inhibitor"] = True
         receipt["package"] = {"commit": metadata["commit"], "version": version, "artifact": metadata["artifact"]}
         (OUTPUT / "fresh-gnome-install.json").write_text(json.dumps(receipt, indent=2) + "\n")
         self.qmp("screendump", {"filename": str(self.transport / "installer.ppm")})
@@ -251,6 +261,15 @@ class Guest:
         Image.open(self.transport / "installer.ppm").save(OUTPUT / "fresh-gnome-install.png")
         assert response.returncode == 0 and receipt.get("result") == "GRAPHICAL_INSTALL_PASS", "Actual GNOME Software installation did not pass; see scoped receipt"
         return receipt
+
+    def functional_smoke(self):
+        control = self.transport / "automation.json"
+        control.write_text(json.dumps({"uid": self.uid, "user": self.user, "port": self.port, "nonce": self.marker}))
+        control.chmod(0o600)
+        response = run("node", "desktop/test/fresh-gnome-smoke.mjs", str(control), str(self.share), timeout=900, check=False)
+        receipt = json.loads((OUTPUT / "fresh-gnome-smoke.json").read_text())
+        assert response.returncode == 0 and receipt.get("result") == "PASS", "Fresh installed functional smoke failed; see scoped receipt"
+        return {"result": receipt["result"], "scope": receipt["scope"], "source_commit": receipt["source_commit"]}
 
     def close(self):
         if self.process and self.process.poll() is None:
@@ -310,7 +329,9 @@ def main():
         result["baseline"] = guest.baseline()
         progress(result, "actual GNOME Software local package installation")
         result["graphical_install"] = guest.graphical_install()
-        result["result"] = "GNOME_INSTALL_READY"
+        progress(result, "actual installed Sector/report/Project/eight-Cell functional smoke")
+        result["functional_smoke"] = guest.functional_smoke()
+        result["result"] = "GNOME_FUNCTIONAL_SMOKE_READY"
     except Exception as error:
         result["result"] = "FAIL"
         result["failure"] = str(error)
@@ -320,7 +341,7 @@ def main():
         result["owned_guest_and_private_image_key_cleanup"] = guest.close()
         (OUTPUT / "fresh-gnome-baseline.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
-    return 0 if result["result"] == "GNOME_INSTALL_READY" and result["owned_guest_and_private_image_key_cleanup"] else 1
+    return 0 if result["result"] == "GNOME_FUNCTIONAL_SMOKE_READY" and result["owned_guest_and_private_image_key_cleanup"] else 1
 
 
 if __name__ == "__main__":

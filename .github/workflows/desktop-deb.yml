@@ -125,5 +125,7 @@ jobs:
             desktop/test-results/fresh-gnome-baseline.png
             desktop/test-results/fresh-gnome-install.json
             desktop/test-results/fresh-gnome-install.png
+            desktop/test-results/fresh-gnome-smoke.json
+            desktop/test-results/fresh-gnome-smoke-failure.png
           if-no-files-found: warn
           retention-days: 30

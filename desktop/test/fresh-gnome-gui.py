@@ -14,11 +14,83 @@ def command(*args):
     return subprocess.run(args, text=True, capture_output=True, timeout=30)
 
 
+def default_launch(widgets, api, context):
+    """Use the installed desktop entry with no inspection/automation flags."""
+    from gi.repository import Gio
+    entry = Gio.DesktopAppInfo.new("io.github.berk-unsal.atom.desktop")
+    assert entry is not None and entry.get_executable() == "/opt/atom-planner/atom-desktop"
+    assert entry.launch([], None), "Normal installed desktop launcher refused launch"
+    application = None
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline:
+        while context.pending():
+            context.iteration(False)
+        for candidate in list(api.Registry.getDesktop(0)):
+            try:
+                process = Path(f"/proc/{candidate.get_process_id()}")
+                if (process.stat().st_uid == os.getuid() and
+                        (process / "exe").resolve(strict=True) == Path("/opt/atom-planner/atom-desktop")):
+                    candidate.clear_cache()
+                    buttons = list(widgets.matching(candidate, lambda node:
+                        node.name == "Run Sector" and node.getRole() == api.ROLE_PUSH_BUTTON and widgets.ready(node, api)))
+                    if len(buttons) == 1:
+                        application = candidate
+                        break
+            except (FileNotFoundError, ProcessLookupError, *widgets.READ_ERRORS):
+                continue
+        if application is not None:
+            break
+        time.sleep(0.25)
+    assert application is not None, "Default launch did not expose a real visible plannable workspace"
+    pid = application.get_process_id()
+    rows = []
+    for line in command("ps", "-ax", "-o", "pid=,ppid=,comm=").stdout.splitlines():
+        values = line.split(None, 2)
+        if len(values) == 3:
+            rows.append({"pid": int(values[0]), "parent_pid": int(values[1]), "executable": Path(values[2]).name})
+    owned = {pid}
+    while True:
+        expanded = owned | {row["pid"] for row in rows if row["parent_pid"] in owned}
+        if expanded == owned:
+            break
+        owned = expanded
+    tree = [row for row in rows if row["pid"] in owned]
+    assert len([row for row in tree if row["executable"] == "atom-api"]) == 1
+    profile = Path.home() / ".local/share/atom/webview"
+    assert profile.is_dir() and profile.stat().st_uid == os.getuid()
+    assert command("findmnt", "-n", "-o", "FSTYPE", "--target", str(profile)).stdout.strip() == "ext4"
+    files = list(widgets.matching(application, lambda node: node.name == "File" and widgets.ready(node, api)))
+    assert len(files) == 1 and widgets.activate(files[0]), "Native File menu could not be opened"
+    deadline = time.monotonic() + 15
+    quit_invoked = False
+    while time.monotonic() < deadline:
+        while context.pending():
+            context.iteration(False)
+        application.clear_cache()
+        buttons = list(widgets.matching(application, lambda node:
+            node.name == "Quit" and node.getRole() == api.ROLE_MENU_ITEM and widgets.ready(node, api)))
+        if len(buttons) == 1:
+            quit_invoked = True
+            assert widgets.activate(buttons[0]), "Ordinary native Quit refused activation"
+            break
+        time.sleep(0.1)
+    assert quit_invoked, "Native Quit menu item was not available"
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        if all(not Path(f"/proc/{child}").exists() for child in owned):
+            return {"result": "PASS", "desktop_entry": entry.get_id(), "inspection_flags": False,
+                    "visible_enabled_run_sector": True, "normal_profile_fs": "ext4",
+                    "processes": tree, "native_menu_quit_and_owned_exit": True}
+        time.sleep(0.05)
+    raise RuntimeError("Default-launch owned processes survived ordinary Quit")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--nonce", required=True)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--default-launch", action="store_true")
     args = parser.parse_args()
     password = sys.stdin.readline().strip()
     marker = Path("/etc/atom-fresh-gnome-ci.json")
@@ -44,7 +116,7 @@ def main():
     widgets.READ_ERRORS = (*widgets.READ_ERRORS, GLib.Error)
     result = {"result": "FAIL", "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
               "install_button_activations": 0, "authentication_submissions": 0,
-              "native_widgets_only": True, "terminal_package_install": False}
+              "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": []}
     log = (Path.home() / ".cache/atom-qualification-software.log").open("w")
     launcher = None
     last_tree = []
@@ -69,6 +141,8 @@ def main():
                 result.update(result="GRAPHICAL_INSTALL_PASS", installed_version=args.version,
                               root_owned_executable=True, developer_tools_found=tools,
                               dependency_audit_empty=True)
+                if args.default_launch:
+                    result["default_launch"] = default_launch(widgets, pyatspi, context)
                 break
             observed = []
             for application in list(pyatspi.Registry.getDesktop(0)):
@@ -87,6 +161,11 @@ def main():
                     if not password_entered:
                         observed.extend(widgets.snapshot(application)[-100:])
                     if executable == "/usr/bin/gnome-software" and not result["install_button_activations"]:
+                        for node in widgets.matching(application, lambda node: node.name.replace("_", "").strip().casefold() == "install" and node.getRole() == pyatspi.ROLE_PUSH_BUTTON):
+                            state = node.getState()
+                            flags = {name: state.contains(getattr(pyatspi, "STATE_" + name.upper())) for name in ["showing", "visible", "enabled", "sensitive"]}
+                            if flags not in result["button_state_observations"]:
+                                result["button_state_observations"].append(flags)
                         buttons = list(widgets.matching(application, lambda node:
                             node.getRole() == pyatspi.ROLE_PUSH_BUTTON and
                             node.name.replace("_", "").strip().casefold() == "install" and widgets.ready(node, pyatspi)))
@@ -117,6 +196,7 @@ def main():
         else:
             raise RuntimeError("GNOME Software did not complete a single graphical installation within 480 seconds")
     except Exception as error:
+        result["result"] = "FAIL"
         result["failure"] = str(error).replace(password, "[redacted]")
         result["pre_auth_widget_labels"] = last_tree
     finally:

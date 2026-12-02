@@ -2605,6 +2605,14 @@
     "docs/assets/desktop-integration-provider-probe.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Frozen clean-source one-fixed-visible-tile/cache probe on the integrated runtime; no grid prefetch, dataset-rights approval, provider SLA or public-release acceptance is inferred."
+    },
+    "docs/desktop-tooling-security-review.md": {
+      "classification": "INTERNAL DESIGN",
+      "reason": "Unmerged tooling security patch review with dated exact-lock audit and validation scope; no demonstrated runtime exploit, unsupported major upgrade or release approval is inferred."
+    },
+    "docs/assets/desktop-tooling-security-audit.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen exact-lock before/after npm tooling audits; retains historical versus current scope and does not establish shipped-app exploitability or public-release acceptance."
     }
   }
 }

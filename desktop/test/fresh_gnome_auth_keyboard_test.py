@@ -47,16 +47,19 @@ class NativeAuthenticationKeyboardTest(unittest.TestCase):
         calls, result = self.exercise(valid_nonce=False)
         self.assertEqual(calls, [])
         self.assertFalse(result["input_sent"])
+        self.assertEqual(result["stage"], "request identity")
 
     def test_unrelated_surface_sends_no_input(self):
         calls, result = self.exercise(labels=False)
         self.assertFalse(any(command == "send-key" for command, _args in calls))
         self.assertEqual(result["input_requests"], 0)
+        self.assertEqual(result["stage"], "native authentication labels")
 
     def test_wrong_display_geometry_sends_no_input(self):
         calls, result = self.exercise(size=(1440, 900))
         self.assertFalse(any(command == "send-key" for command, _args in calls))
         self.assertEqual(result["input_requests"], 0)
+        self.assertEqual(result["stage"], "display geometry")
 
 
 if __name__ == "__main__":

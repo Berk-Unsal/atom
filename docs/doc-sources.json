@@ -2693,6 +2693,10 @@
     "docs/assets/desktop-fresh-gnome-auth-no-actions-attempt.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact-source real authentication control with zero accessible actions and failed installation; no pass inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-auth-frame-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source native focus followed by a host guard failure before keyboard input; no app acceptance."
     }
   }
 }

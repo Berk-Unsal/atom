@@ -231,28 +231,39 @@ class Guest:
                 break
         else:
             return
-        reply = {"nonce": self.marker, "input_requests": 0, "input_sent": False}
+        reply = {"nonce": self.marker, "input_requests": 0, "input_sent": False, "stage": "request ownership"}
         try:
             metadata = request.lstat()
             assert not request.is_symlink() and metadata.st_uid == self.uid and metadata.st_mode & 0o777 == 0o600
+            reply["stage"] = "request identity"
             payload = json.loads(request.read_text())
             assert payload == {"nonce": self.marker, "kind": "authentication-enter", "pid": payload.get("pid"), "entry_focused": True}
             assert type(payload["pid"]) is int and payload["pid"] > 0
+            reply["stage"] = "owned QEMU identity"
             assert self.qmp("query-name") == {"name": "atom-fresh-gnome-owned"}
+            reply["stage"] = "native frame capture"
             frame = self.transport / "authentication-enter.ppm"
             self.qmp("screendump", {"filename": str(frame)})
             from PIL import Image
             image = Image.open(frame)
+            reply["stage"] = "display geometry"
             assert image.size == (1600, 1200)
             png = self.transport / "authentication-enter.png"
             image.save(png)
-            observed = run("tesseract", str(png), "stdout", "--psm", "11", timeout=10).stdout
+            reply["stage"] = "native authentication labels"
+            # The focused native modal is a uniform text block. Sparse-text
+            # segmentation misses its smaller labels in the retained frame.
+            observed = run("tesseract", str(png), "stdout", "--psm", "6", timeout=10).stdout
             labels = {"".join(char for char in word.casefold() if char.isalpha()) for word in observed.split()}
-            assert {"authentication", "required", "authenticate", "cancel", "atomci", "untrusted", "software"} <= labels
+            required = {"authentication", "required", "authenticate", "cancel", "atomci", "untrusted", "software"}
+            reply["native_label_presence"] = {label: label in labels for label in sorted(required)}
+            assert required <= labels
             reply["native_authentication_prompt_observed"] = True
             reply["input_requests"] = 1
+            reply["stage"] = "single native Enter"
             self.qmp("send-key", {"keys": [{"type": "qcode", "data": "ret"}], "hold-time": 100})
             reply["input_sent"] = True
+            reply["stage"] = "native Enter acknowledged"
         except Exception as error:
             reply["failure_type"] = type(error).__name__
         finally:

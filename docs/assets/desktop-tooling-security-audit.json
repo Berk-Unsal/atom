@@ -1,0 +1,347 @@
+{
+  "recorded": "2026-12-02",
+  "baseline_commit": "c77db9d7a575b92eaf47d1a5f5b0272e38a411c6",
+  "scope": "Registry audit of complete development/tooling lock graphs. Before/after observations retain source lock hashes; severity does not establish shipped-app exploitability. No runtime/data/release approval.",
+  "graphs": {
+    "frontend": {
+      "before_lock_sha256": "e2d65e5a61c5a8dffd42e1494b1611069dec9d23b9db243654854b1a815ddf62",
+      "after_lock_sha256": "129aa2a28f0394fffe6ea66a8e24750b241ec9c98f98f56e25491d7967fa94ad",
+      "before": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "@eslint/config-array": {
+            "name": "@eslint/config-array",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              "minimatch"
+            ],
+            "effects": [],
+            "range": "0.23.0 - 0.23.5",
+            "nodes": [
+              "node_modules/@eslint/config-array"
+            ],
+            "fixAvailable": true
+          },
+          "cross-spawn": {
+            "name": "cross-spawn",
+            "severity": "critical",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1250823,
+                "name": "cross-spawn",
+                "dependency": "cross-spawn",
+                "title": "cross-spawn: Command injection on Windows when spawning batch files",
+                "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+                "severity": "critical",
+                "cwe": [
+                  "CWE-78"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=7.0.0 <7.1.0"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.0.6",
+            "nodes": [
+              "node_modules/cross-spawn"
+            ],
+            "fixAvailable": true
+          },
+          "eslint": {
+            "name": "eslint",
+            "severity": "moderate",
+            "isDirect": true,
+            "via": [
+              "minimatch"
+            ],
+            "effects": [],
+            "range": "10.0.0-alpha.0 - 10.14.0",
+            "nodes": [
+              "node_modules/eslint"
+            ],
+            "fixAvailable": true
+          },
+          "minimatch": {
+            "name": "minimatch",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1244623,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch has potential denial of service via globparts amplification",
+                "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-405"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=7.0.0 <11.0.1"
+              },
+              {
+                "source": 1251034,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+                "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-116"
+                ],
+                "cvss": {
+                  "score": 5.4,
+                  "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+                },
+                "range": ">=7.4.0 <=11.0.7"
+              }
+            ],
+            "effects": [
+              "@eslint/config-array",
+              "eslint"
+            ],
+            "range": "7.0.0 - 11.0.7",
+            "nodes": [
+              "node_modules/minimatch"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 3,
+            "high": 0,
+            "critical": 1,
+            "total": 4
+          },
+          "dependencies": {
+            "prod": 10,
+            "dev": 294,
+            "optional": 65,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 303
+          }
+        }
+      },
+      "after": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 10,
+            "dev": 295,
+            "optional": 65,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 304
+          }
+        }
+      }
+    },
+    "desktop": {
+      "before_lock_sha256": "55c5fb6a07d375633b03becf9433a2fa9e7b923938788bec2fdec4166884f6b9",
+      "after_lock_sha256": "71ef9bc650b765eae2cfb239d840bce33dab701922fd478e1d0b68aea580a7c9",
+      "before": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {
+          "@electron/asar": {
+            "name": "@electron/asar",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              "glob"
+            ],
+            "effects": [],
+            "range": "",
+            "nodes": [
+              "node_modules/@electron/asar"
+            ],
+            "fixAvailable": true
+          },
+          "cross-spawn": {
+            "name": "cross-spawn",
+            "severity": "critical",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1250823,
+                "name": "cross-spawn",
+                "dependency": "cross-spawn",
+                "title": "cross-spawn: Command injection on Windows when spawning batch files",
+                "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+                "severity": "critical",
+                "cwe": [
+                  "CWE-78"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=7.0.0 <7.1.0"
+              }
+            ],
+            "effects": [],
+            "range": "7.0.0 - 7.0.6",
+            "nodes": [
+              "node_modules/cross-spawn"
+            ],
+            "fixAvailable": true
+          },
+          "glob": {
+            "name": "glob",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1250818,
+                "name": "glob",
+                "dependency": "glob",
+                "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+                "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400",
+                  "CWE-405",
+                  "CWE-770"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=13.0.5 <=14.0.5"
+              }
+            ],
+            "effects": [
+              "@electron/asar"
+            ],
+            "range": "13.0.5 - 14.0.5",
+            "nodes": [
+              "node_modules/glob"
+            ],
+            "fixAvailable": true
+          },
+          "minimatch": {
+            "name": "minimatch",
+            "severity": "high",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1251016,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+                "url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw",
+                "severity": "high",
+                "cwe": [
+                  "CWE-407"
+                ],
+                "cvss": {
+                  "score": 0,
+                  "vectorString": null
+                },
+                "range": ">=11.0.0 <=11.0.6"
+              },
+              {
+                "source": 1251034,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+                "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-116"
+                ],
+                "cvss": {
+                  "score": 5.4,
+                  "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+                },
+                "range": ">=7.4.0 <=11.0.7"
+              },
+              {
+                "source": 1251035,
+                "name": "minimatch",
+                "dependency": "minimatch",
+                "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
+                "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+                "severity": "moderate",
+                "cwe": [
+                  "CWE-400"
+                ],
+                "cvss": {
+                  "score": 5.9,
+                  "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                },
+                "range": ">=11.0.3 <=11.0.7"
+              }
+            ],
+            "effects": [],
+            "range": "7.4.0 - 11.0.7",
+            "nodes": [
+              "node_modules/minimatch"
+            ],
+            "fixAvailable": true
+          }
+        },
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 2,
+            "high": 1,
+            "critical": 1,
+            "total": 4
+          },
+          "dependencies": {
+            "prod": 1,
+            "dev": 53,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 53
+          }
+        }
+      },
+      "after": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 1,
+            "dev": 53,
+            "optional": 1,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 53
+          }
+        }
+      }
+    }
+  }
+}

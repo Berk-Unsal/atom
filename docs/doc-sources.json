@@ -2621,6 +2621,14 @@
     "docs/assets/desktop-packaged-network-ci.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Frozen original 943f012/93058ab ARM/Intel/X11 actual package network passes, original pre-RF Wayland failure and separate Quality timing/advisory failures; later sizing/security changes require their own qualification."
+    },
+    "docs/desktop-tooling-security-review.md": {
+      "classification": "INTERNAL DESIGN",
+      "reason": "Unmerged tooling security patch review with dated exact-lock audit and validation scope; no demonstrated runtime exploit, unsupported major upgrade or release approval is inferred."
+    },
+    "docs/assets/desktop-tooling-security-audit.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen exact-lock before/after npm tooling audits; retains historical versus current scope and does not establish shipped-app exploitability or public-release acceptance."
     }
   }
 }

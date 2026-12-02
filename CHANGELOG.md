@@ -31,6 +31,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Fixed
 
+- Update frontend lint and desktop packaging dependencies for current cross-spawn, minimatch and glob security advisories while retaining supported tool major versions.
+
 - Share repeated immutable building metadata strings within each validated load, using a bounded table while preserving independent tag maps and complete footprint values. Native timing and whole-app memory qualification remain separate.
 
 - Allow the owned main frame to fetch fixed bundled JS/CSS during the host's initial app navigation while its document is still uncommitted, addressing the captured early-entry-script rejection without granting API or native authority.

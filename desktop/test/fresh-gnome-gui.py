@@ -75,12 +75,37 @@ def advance_authentication(application, widgets, api, password, evidence, submit
             raise AuthenticationActionError("Authentication button exposes no complete action")
 
 
-def default_launch(widgets, api, context):
+def launch_desktop_entry(entry, output):
+    """Keep ordinary launch flags and capture only this child's private log."""
+    descriptor = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    saved = {number: os.dup(number) for number in (1, 2)}
+    try:
+        for number in saved:
+            os.dup2(descriptor, number)
+        return entry.launch([], None)
+    finally:
+        for number, original in saved.items():
+            os.dup2(original, number)
+            os.close(original)
+        os.close(descriptor)
+
+
+def workspace_buttons(application, widgets, api):
+    return list(widgets.matching(application, lambda node:
+        node.name == "Run Sector" and node.getRole() == api.ROLE_PUSH_BUTTON, limit=8192))
+
+
+def default_launch(widgets, api, context, observations):
     """Use the installed desktop entry with no inspection/automation flags."""
     from gi.repository import Gio
     entry = Gio.DesktopAppInfo.new("io.github.berk-unsal.atom.desktop")
     assert entry is not None and entry.get_executable() == "/opt/atom-planner/atom-desktop"
-    assert entry.launch([], None), "Normal installed desktop launcher refused launch"
+    observations.update(session_type=os.environ.get("XDG_SESSION_TYPE"), display=os.environ.get("DISPLAY"),
+                        wayland_display=os.environ.get("WAYLAND_DISPLAY"), xauthority_supplied=bool(os.environ.get("XAUTHORITY")),
+                        accessible_app_pids=[], workspace_observations=[])
+    launch_log = Path.home() / ".cache/atom-qualification-default-launch.log"
+    observations["launcher_returned"] = launch_desktop_entry(entry, launch_log)
+    assert observations["launcher_returned"], "Normal installed desktop launcher refused launch"
     application = None
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
@@ -92,8 +117,17 @@ def default_launch(widgets, api, context):
                 if (process.stat().st_uid == os.getuid() and
                         (process / "exe").resolve(strict=True) == Path("/opt/atom-planner/atom-desktop")):
                     candidate.clear_cache()
-                    buttons = list(widgets.matching(candidate, lambda node:
-                        node.name == "Run Sector" and node.getRole() == api.ROLE_PUSH_BUTTON and widgets.ready(node, api)))
+                    pid = candidate.get_process_id()
+                    if pid not in observations["accessible_app_pids"] and len(observations["accessible_app_pids"]) < 8:
+                        observations["accessible_app_pids"].append(pid)
+                    controls = workspace_buttons(candidate, widgets, api)
+                    buttons = [node for node in controls if widgets.ready(node, api)]
+                    states = {"nodes_observed": sum(1 for _node in widgets.descendants(candidate, limit=8192)),
+                              "run_sector_controls": len(controls), "ready_run_sector_controls": len(buttons),
+                              "control_states": [{flag: node.getState().contains(getattr(api, "STATE_" + flag.upper()))
+                                                  for flag in ["showing", "enabled", "sensitive"]} for node in controls[:2]]}
+                    if states not in observations["workspace_observations"] and len(observations["workspace_observations"]) < 8:
+                        observations["workspace_observations"].append(states)
                     if len(buttons) == 1:
                         application = candidate
                         break
@@ -102,6 +136,26 @@ def default_launch(widgets, api, context):
         if application is not None:
             break
         time.sleep(0.25)
+    with launch_log.open("rb") as stream:
+        stream.seek(0, os.SEEK_END)
+        observations["private_child_log_bytes"] = stream.tell()
+        stream.seek(max(0, stream.tell() - 16384))
+        text = stream.read(16384).decode(errors="replace").casefold()
+    observations["private_child_log_flags"] = {
+        "display_error": any(label in text for label in ["missing x server", "cannot open display", "unable to open x display", "authorization required"]),
+        "sandbox_error": any(label in text for label in ["no usable sandbox", "failed to move to new namespace", "setuid_sandbox_host"]),
+        "missing_library": "error while loading shared libraries" in text,
+        "permission_error": any(label in text for label in ["permission denied", "eacces"])}
+    observations["owned_installed_processes"] = []
+    for process in Path("/proc").iterdir():
+        try:
+            if (process.name.isdecimal() and process.stat().st_uid == os.getuid()
+                    and (process / "exe").resolve(strict=True) == Path("/opt/atom-planner/atom-desktop")):
+                observations["owned_installed_processes"].append(int(process.name))
+                if len(observations["owned_installed_processes"]) == 8:
+                    break
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
     assert application is not None, "Default launch did not expose a real visible plannable workspace"
     pid = application.get_process_id()
     rows = []
@@ -221,10 +275,12 @@ def main():
                 assert not tools, "Developer tools appeared during GUI install"
                 assert command("dpkg", "--audit").stdout.strip() == ""
                 result.update(result="GRAPHICAL_INSTALL_PASS", installed_version=args.version,
+                              graphical_installation_verified=True,
                               root_owned_executable=True, developer_tools_found=tools,
                               dependency_audit_empty=True)
                 if args.default_launch:
-                    result["default_launch"] = default_launch(widgets, pyatspi, context)
+                    result["default_launch_observations"] = {}
+                    result["default_launch"] = default_launch(widgets, pyatspi, context, result["default_launch_observations"])
                 break
             observed = []
             for application in list(pyatspi.Registry.getDesktop(0)):

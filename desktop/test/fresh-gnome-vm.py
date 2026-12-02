@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import secrets
 import signal
 import shlex
@@ -19,6 +20,31 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "desktop/test-results"
+DESKTOP_VARIABLES = ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE", "GDMSESSION", "DESKTOP_SESSION")
+
+
+def desktop_environment(exported, uid, session_type):
+    """Use only the owned graphical session, never SSH's display guesses."""
+    assert session_type in ("wayland", "x11")
+    selected = {key: value for key, value in exported.items() if key in DESKTOP_VARIABLES}
+    assert all(isinstance(value, str) and value and "\0" not in value and len(value) <= 4096 for value in selected.values())
+    selected["XDG_SESSION_TYPE"] = session_type
+    assert "GNOME" in selected.get("XDG_CURRENT_DESKTOP", "").upper().split(":")
+    if "DISPLAY" in selected:
+        assert re.fullmatch(r":[0-9]+(?:\.[0-9]+)?", selected["DISPLAY"])
+    if session_type == "wayland":
+        assert selected.get("WAYLAND_DISPLAY")
+        display = Path(selected["WAYLAND_DISPLAY"])
+        assert (display.parent == Path(".") or display.parent == Path(f"/run/user/{uid}"))
+    else:
+        assert selected.get("DISPLAY")
+        selected.pop("WAYLAND_DISPLAY", None)
+    if "XAUTHORITY" in selected:
+        authority = Path(selected["XAUTHORITY"])
+        assert authority.is_absolute() and ".." not in authority.parts
+        assert any(authority.is_relative_to(base) for base in [Path(f"/run/user/{uid}"), Path("/home/atom-ci")])
+    return {**selected, "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{uid}/bus",
+            "XDG_RUNTIME_DIR": f"/run/user/{uid}", "LANG": "C.UTF-8"}
 
 
 def progress(result, phase):
@@ -218,6 +244,7 @@ class Guest:
         frame = Image.open(self.transport / "desktop.ppm")
         assert frame.width >= 1440 and frame.height >= 950, "Guest display cannot fit the unchanged network viewport"
         frame.save(OUTPUT / "fresh-gnome-baseline.png")
+        self.session_type = session["type"]
         return {"gnome_session": session, "kernel": self.ssh("uname", "-r").stdout.strip(),
                 "os_release": self.ssh("cat", "/etc/os-release").stdout,
                 "packages": installed.splitlines(), "developer_tools_found": tools,
@@ -287,9 +314,32 @@ class Guest:
         shutil.copyfile(candidate, installer / candidate.name)
         for name in ["fresh-gnome-gui.py", "native-dialog-driver.py", "fresh-gnome-file-dialog.py"]:
             shutil.copyfile(ROOT / "desktop/test" / name, installer / name)
-        environment = ["env", f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus",
-                       f"XDG_RUNTIME_DIR=/run/user/{self.uid}", "XDG_CURRENT_DESKTOP=ubuntu:GNOME",
-                       "DISPLAY=:0", "WAYLAND_DISPLAY=wayland-0", "LANG=C.UTF-8"]
+        # Query the already-running user manager through its typed property.
+        # Shell unit settings supply per-unit values; the manager's current
+        # display values win. Filter inside the guest before returning anything.
+        shell_ids = self.ssh("pgrep", "-u", str(self.uid), "-x", "gnome-shell").stdout.split()
+        assert len(shell_ids) == 1, "Expected one owned GNOME Shell for display context"
+        inspect = """import json
+import os
+from pathlib import Path
+from gi.repository import Gio
+proxy=Gio.DBusProxy.new_for_bus_sync(Gio.BusType.SESSION,Gio.DBusProxyFlags.DO_NOT_AUTO_START,None,
+ 'org.freedesktop.systemd1','/org/freedesktop/systemd1','org.freedesktop.systemd1.Manager',None)
+value=proxy.get_cached_property('Environment'); assert value is not None
+allowed=%r
+process=Path('/proc/%d')
+assert process.stat().st_uid==os.getuid() and (process/'exe').resolve()==Path('/usr/bin/gnome-shell')
+selected={}
+assignments=[item.decode(errors='replace') for item in (process/'environ').read_bytes().split(b'\\0')]+value.unpack()
+for assignment in assignments:
+ key,separator,text=assignment.partition('=')
+ if separator and key in allowed: selected[key]=text
+print(json.dumps(selected))""" % (DESKTOP_VARIABLES, int(shell_ids[0]))
+        exported = self.ssh("env", f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus",
+                            f"XDG_RUNTIME_DIR=/run/user/{self.uid}", "python3", "-c", inspect).stdout
+        self.desktop_environment = desktop_environment(json.loads(exported), self.uid, self.session_type)
+        environment = ["env", "-u", "DISPLAY", "-u", "WAYLAND_DISPLAY", "-u", "XAUTHORITY",
+                       *[f"{key}={value}" for key, value in self.desktop_environment.items()]]
         self.ssh(*environment, "gsettings", "set", "org.gnome.desktop.interface", "toolkit-accessibility", "true")
         # AT-SPI actions do not generate physical input activity. Hold the
         # standard session inhibitor in one owned foreground SSH process,
@@ -350,18 +400,23 @@ class Guest:
             receipt = {"result": "FAIL", "failure": "Guest helper did not return JSON", "helper_stderr": diagnostic}
         receipt["passive_first_minute_observation"] = early_observation
         receipt["authentication_keyboard"] = keyboard_receipt
+        receipt["desktop_session_environment"] = {"source": "owned Shell unit plus user manager Environment and active seat0 type",
+            "type": self.desktop_environment["XDG_SESSION_TYPE"], "display": self.desktop_environment.get("DISPLAY"),
+            "wayland_display": self.desktop_environment.get("WAYLAND_DISPLAY"), "xauthority_supplied": "XAUTHORITY" in self.desktop_environment}
         receipt["unattended_session_idle_inhibitor"] = True
         receipt["package"] = {"commit": metadata["commit"], "version": version, "artifact": metadata["artifact"]}
         (OUTPUT / "fresh-gnome-install.json").write_text(json.dumps(receipt, indent=2) + "\n")
         self.qmp("screendump", {"filename": str(self.transport / "installer.ppm")})
         from PIL import Image
         Image.open(self.transport / "installer.ppm").save(OUTPUT / "fresh-gnome-install.png")
-        assert response.returncode == 0 and receipt.get("result") == "GRAPHICAL_INSTALL_PASS", "Actual GNOME Software installation did not pass; see scoped receipt"
+        assert response.returncode == 0 and receipt.get("result") == "GRAPHICAL_INSTALL_PASS", "Fresh graphical install/default-launch stage did not pass; see scoped receipt"
         return receipt
 
     def functional_smoke(self):
         control = self.transport / "automation.json"
-        control.write_text(json.dumps({"uid": self.uid, "user": self.user, "port": self.port, "nonce": self.marker}))
+        assert self.session_type == "wayland", "This explicitly native-Wayland functional case requires the actual Wayland session"
+        control.write_text(json.dumps({"uid": self.uid, "user": self.user, "port": self.port, "nonce": self.marker,
+                                       "desktop_environment": self.desktop_environment}))
         control.chmod(0o600)
         response = run("node", "desktop/test/fresh-gnome-smoke.mjs", str(control), str(self.share), timeout=900, check=False)
         receipt = json.loads((OUTPUT / "fresh-gnome-smoke.json").read_text())

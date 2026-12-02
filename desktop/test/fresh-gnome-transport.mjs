@@ -28,6 +28,12 @@ async function configuration(file) {
   assert.equal(config.uid, process.getuid()); assert.equal(config.user, "atom-ci");
   assert.ok(Number.isInteger(config.port) && config.port > 1024 && config.port < 65536);
   assert.match(config.nonce, /^[a-f0-9]{48}$/);
+  const session = config.desktop_environment, allowed = new Set(["DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE", "GDMSESSION", "DESKTOP_SESSION", "DBUS_SESSION_BUS_ADDRESS", "XDG_RUNTIME_DIR", "LANG"]);
+  assert.ok(session && Object.keys(session).every((key) => allowed.has(key)));
+  assert.ok(Object.values(session).every((value) => typeof value === "string" && !value.includes("\0")));
+  assert.equal(session.XDG_RUNTIME_DIR, `/run/user/${config.uid}`);
+  assert.equal(session.DBUS_SESSION_BUS_ADDRESS, `unix:path=/run/user/${config.uid}/bus`);
+  assert.ok(["wayland", "x11"].includes(session.XDG_SESSION_TYPE));
   const key = path.join(transport, "id_ed25519"), stat = await fs.lstat(key);
   assert.equal(stat.isFile() && !stat.isSymbolicLink(), true); assert.equal(stat.uid, process.getuid()); assert.equal(stat.mode & 0o777, 0o600);
   return { ...config, transport, share: path.join(workspace, "share"), key };
@@ -52,9 +58,7 @@ export async function wrapperMain(file, args) {
   assert.ok(args.every((arg) => allowed.has(arg)), "Unexpected remote application argument");
   const cwd = await fs.realpath(process.cwd());
   assert.ok(cwd.startsWith(config.share + path.sep));
-  const environment = { PATH: "/usr/bin:/bin", LANG: "C.UTF-8", DISPLAY: ":0", WAYLAND_DISPLAY: "wayland-0",
-    XDG_CURRENT_DESKTOP: "ubuntu:GNOME", XDG_RUNTIME_DIR: `/run/user/${config.uid}`,
-    DBUS_SESSION_BUS_ADDRESS: `unix:path=/run/user/${config.uid}/bus` };
+  const environment = { PATH: "/usr/bin:/bin", ...config.desktop_environment };
   for (const key of ["HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME",
     "ATOM_DESKTOP_TEST_PROFILE", "ATOM_DESKTOP_TEST_RESOURCES", "ATOM_DESKTOP_DEV_SERVER"]) {
     if (process.env[key]) environment[key] = process.env[key];
@@ -141,8 +145,8 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
       assert.ok(["save", "open", "cancel"].includes(operation));
       assert.equal(await fs.realpath(root), path.join(config.share, "native-surfaces"));
       assert.ok((await fs.realpath(path.dirname(target))).startsWith(root + path.sep));
-      const args = ["env", `HOME=/home/${config.user}`, `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${config.uid}/bus`,
-        `XDG_RUNTIME_DIR=/run/user/${config.uid}`, "LANG=C.UTF-8", "python3", path.join(config.share, "installer/fresh-gnome-file-dialog.py"),
+      const args = ["env", `HOME=/home/${config.user}`, ...Object.entries(config.desktop_environment).map(([key, value]) => `${key}=${value}`),
+        "python3", path.join(config.share, "installer/fresh-gnome-file-dialog.py"),
         "--title", title, "--action", operation, "--target", target, "--root", root, "--nonce", config.nonce];
       const receipt = execFileSync("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
         { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });

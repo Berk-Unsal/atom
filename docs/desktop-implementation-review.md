@@ -42,6 +42,12 @@ Mac file/Print flows use nine actual file-panel actions and two separate Print a
 
 ## Integration and approval boundary
 
+### Terminal main-target execution (recorded 2026-12-02)
+
+[Frozen receipts](assets/desktop-integration-terminal-ci.json) bind head `c77db9d` to execution `2f374c9`. Quality is 11/12: functional checks pass, while Mac warm Go is 6.970 s against 5 s. Both platforms finish forty startups and sixty-six exact RF comparisons each. Full-pack whole-tree RSS is 767.34/1187.23 MiB (Mac/Ubuntu); Mac warm launch/child readiness is 6.560/5.385 s against 5/4 s. Short-simulation median differences are 51.34%/73.05%; network evaluation/optimization pass this execution. Earlier misses remain retained.
+
+Actual Sector package/native-file/Print flows pass on both architectures, and both Linux dialog/install sessions pass. The additional Intel SDK system-launch lifecycle fails at second launch: its owned second instance is not observed to launch and exit within ten seconds. ARM direct/system launch passes. This newer failure supersedes any inference of universally passing current Intel lifecycle coverage from #221's earlier source; it needs investigation with the original bounds and ownership checks retained. These receipts predate the additive production-package eight-Cell fixture and cannot qualify it.
+
 Review the independent Go security change #205 and the smaller implementation PRs alongside the combined diff. The combined source contains the supported runtime patches, legacy fixes and startup fix; older standalone green receipts do not replace current integrated qualification. Preserve existing browser, Docker and headless behavior, canonical VERSION and unchanged RF/project/report contracts.
 
 Merging internal implementation, accepting individual issue criteria and authorizing public desktop distribution are separate decisions. `desktop/data-redistribution.json`, `desktop/signing-authorization.json` and `desktop/release-gates.json` remain pending. The [budget proposal](desktop-performance-budget-review.md) remains a proposal requiring the declared hardware/installed-build evidence and an explicit resource-cost decision. GitHub's [retired macOS 14 runners](https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/) and the absence of registered repository runners leave minimum-OS testing dependent on a separately available machine. No paid infrastructure or identity is provisioned.

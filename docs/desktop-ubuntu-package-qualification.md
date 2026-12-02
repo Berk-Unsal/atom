@@ -24,6 +24,8 @@ Ubuntu's AppArmor rule grants user namespaces only to `/opt/atom-planner/atom-de
 
 Production-bundle automation launches the installed root-owned app as an ordinary user with a system-only PATH and a disposable native home. It checks Sector → Version → shared Report/PDF, portable Save, ordinary Quit, clean relaunch and owned-child cleanup. User/profile bytes are compared before and after apt upgrade/remove/purge. Save destinations are supplied by the test. Neither apt installation nor supplied Save responses qualify a graphical package manager or an actual chooser/Print surface.
 
+The [eight-Cell follow-up](desktop-packaging-qualification.md#eight-cell-production-package-follow-up-2026-12-02) adds real Evaluate/Optimize, Canvas and saved network Version/Project relaunch checks to each installed-package phase in a separate private profile. The original Sector profile and upgrade/removal/purge byte comparisons remain independent. Clean-source native session qualification is pending; the earlier receipts below do not cover this added case.
+
 System-package mutation tests require a disposable GitHub Actions VM and reject an existing A.T.O.M installation. They are not personal-machine cleanup commands. The reference sessions use Xvfb/Mutter or a headless native Wayland Mutter session, with ordinary Chromium sandboxing; they do not establish a clean GNOME desktop install by themselves.
 
 ## Evidence and remaining acceptance

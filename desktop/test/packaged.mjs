@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { launchNative } from "./native-launch.mjs";
 import { waitForRuntime } from "./runtime-wait.mjs";
 import { sourceIdentity, processTree, assertExited, sleep, sha256 } from "./qualification-support.mjs";
+import { packagedNetworkSmoke } from "./packaged-network.mjs";
 const require = createRequire(import.meta.url);
 const { nativePaths } = require("../lib/native-paths.cjs");
 const { inventory } = require("../lib/package-contract.cjs");
@@ -186,12 +187,18 @@ try {
   await page.getByRole("button", { name: /^Project menu,/ }).click();
   savedProject = JSON.parse(await fs.readFile(projectFile, "utf8"));
   result.restored_project_differences = await projectDifferences();
+  assert.deepEqual(result.restored_project_differences, [], "Saved Sector project changed across relaunch");
   await page.getByText(/Saved to Türkçe package.atom-project.json/).waitFor();
   assert.ok(await cleanAssociation());
   await page.keyboard.press("Escape");
   await ordinaryQuit();
-  assert.deepEqual(inventory(relocated).map(({ mode: _mode, ...row }) => row), before);
   assert.deepEqual(result.rf_posts, ["/api/analyze-sector"]);
+  const originalProjectHash = sha256(await fs.readFile(projectFile));
+  result.network = {};
+  await packagedNetworkSmoke({ executable, scratch, sourceCommit: result.source_commit, version,
+    installedSession: installed ? process.env.ATOM_DEB_DISPLAY_SESSION : null, evidence: result.network });
+  assert.equal(sha256(await fs.readFile(projectFile)), originalProjectHash, "Network smoke changed the original saved Sector file");
+  assert.deepEqual(inventory(relocated).map(({ mode: _mode, ...row }) => row), before);
   result.relaunch_preserved_version_file_association_and_profile = true;
   result.bundle_bytes_and_links_unchanged = true;
   result.owned_processes_exited = true; result.result = diagnose ? "DIAGNOSTIC_ONLY" : "PASS";

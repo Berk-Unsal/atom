@@ -57,7 +57,9 @@ fi
 if [ "$session" = wayland ]; then
   unset DISPLAY
   export GDK_BACKEND=wayland WAYLAND_DISPLAY=wayland-atom-deb XDG_SESSION_TYPE=wayland
-  mutter --wayland --headless --no-x11 --virtual-monitor 1440x900 --wayland-display "$WAYLAND_DISPLAY" >"$ATOM_DESKTOP_ROOT/test-results/deb-compositor.log" 2>&1 &
+  monitor=1440x900
+  if [ "$suite" = installed ]; then monitor=1600x1200; fi
+  mutter --wayland --headless --no-x11 --virtual-monitor "$monitor" --wayland-display "$WAYLAND_DISPLAY" >"$ATOM_DESKTOP_ROOT/test-results/deb-compositor.log" 2>&1 &
   compositor_pid=$!
   for attempt in $(seq 1 300); do
     [ ! -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] || break

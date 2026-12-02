@@ -25,5 +25,11 @@
       "serial_output_present": false
     },
     "owned_guest_and_private_image_key_cleanup": true
+  },
+  "group_launch_control_failure": {
+    "head_commit": "1c2fc1958cb3f5acb2bb20ca768ce4b1ca08e15e",
+    "run": 46862226577,
+    "phase": "host user/group launch before Python fixture",
+    "failure": "sudo run-as user/group policy required a password; the guest fixture did not start and produced no VM receipt. No guest/image/app acceptance is inferred."
   }
 }

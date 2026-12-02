@@ -5027,5 +5027,4662 @@
         }
       ]
     }
+  },
+  "completed_sdk_production": {
+    "run": 46843415145,
+    "scope": "SDK-host full startup/RF comparison with unchanged original comparators; not an installed-package performance result.",
+    "platforms": {
+      "macos": {
+        "startup": {
+          "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "source_dirty": false,
+          "reference": {
+            "platform": "darwin",
+            "architecture": "arm64",
+            "kernel": "24.6.0",
+            "cpu": "Apple M1 (Virtual)",
+            "logical_cpus": 3,
+            "memory_bytes": 7516192768,
+            "node": "v24.22.3",
+            "electron": "44.11.6"
+          },
+          "method": "20 paired fresh-profile launches and same-profile relaunches; OS file cache uncontrolled; no cache purge",
+          "samples": [
+            {
+              "index": 0,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 10509,
+              "launch_to_dataset_ready_ms": 10117,
+              "sidecar_start_to_dataset_ready_ms": 6368
+            },
+            {
+              "index": 0,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5535,
+              "launch_to_dataset_ready_ms": 5217,
+              "sidecar_start_to_dataset_ready_ms": 4557
+            },
+            {
+              "index": 1,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5454,
+              "launch_to_dataset_ready_ms": 5083,
+              "sidecar_start_to_dataset_ready_ms": 4494
+            },
+            {
+              "index": 1,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 7512,
+              "launch_to_dataset_ready_ms": 6906,
+              "sidecar_start_to_dataset_ready_ms": 6221
+            },
+            {
+              "index": 2,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 7104,
+              "launch_to_dataset_ready_ms": 6733,
+              "sidecar_start_to_dataset_ready_ms": 5760
+            },
+            {
+              "index": 2,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6044,
+              "launch_to_dataset_ready_ms": 5670,
+              "sidecar_start_to_dataset_ready_ms": 5092
+            },
+            {
+              "index": 3,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5789,
+              "launch_to_dataset_ready_ms": 5539,
+              "sidecar_start_to_dataset_ready_ms": 4837
+            },
+            {
+              "index": 3,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5992,
+              "launch_to_dataset_ready_ms": 5709,
+              "sidecar_start_to_dataset_ready_ms": 4964
+            },
+            {
+              "index": 4,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 6954,
+              "launch_to_dataset_ready_ms": 6573,
+              "sidecar_start_to_dataset_ready_ms": 5389
+            },
+            {
+              "index": 4,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6801,
+              "launch_to_dataset_ready_ms": 6437,
+              "sidecar_start_to_dataset_ready_ms": 5683
+            },
+            {
+              "index": 5,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 6849,
+              "launch_to_dataset_ready_ms": 6417,
+              "sidecar_start_to_dataset_ready_ms": 5702
+            },
+            {
+              "index": 5,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6009,
+              "launch_to_dataset_ready_ms": 5594,
+              "sidecar_start_to_dataset_ready_ms": 4971
+            },
+            {
+              "index": 6,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5479,
+              "launch_to_dataset_ready_ms": 5140,
+              "sidecar_start_to_dataset_ready_ms": 4453
+            },
+            {
+              "index": 6,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6579,
+              "launch_to_dataset_ready_ms": 6227,
+              "sidecar_start_to_dataset_ready_ms": 5514
+            },
+            {
+              "index": 7,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 7191,
+              "launch_to_dataset_ready_ms": 6787,
+              "sidecar_start_to_dataset_ready_ms": 6070
+            },
+            {
+              "index": 7,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6561,
+              "launch_to_dataset_ready_ms": 6221,
+              "sidecar_start_to_dataset_ready_ms": 5530
+            },
+            {
+              "index": 8,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 6532,
+              "launch_to_dataset_ready_ms": 6106,
+              "sidecar_start_to_dataset_ready_ms": 5353
+            },
+            {
+              "index": 8,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 8097,
+              "launch_to_dataset_ready_ms": 7590,
+              "sidecar_start_to_dataset_ready_ms": 6876
+            },
+            {
+              "index": 9,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 9203,
+              "launch_to_dataset_ready_ms": 8799,
+              "sidecar_start_to_dataset_ready_ms": 7862
+            },
+            {
+              "index": 9,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 8266,
+              "launch_to_dataset_ready_ms": 7799,
+              "sidecar_start_to_dataset_ready_ms": 6963
+            },
+            {
+              "index": 10,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 6320,
+              "launch_to_dataset_ready_ms": 5986,
+              "sidecar_start_to_dataset_ready_ms": 5167
+            },
+            {
+              "index": 10,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6026,
+              "launch_to_dataset_ready_ms": 5707,
+              "sidecar_start_to_dataset_ready_ms": 5043
+            },
+            {
+              "index": 11,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5615,
+              "launch_to_dataset_ready_ms": 5377,
+              "sidecar_start_to_dataset_ready_ms": 4629
+            },
+            {
+              "index": 11,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5114,
+              "launch_to_dataset_ready_ms": 4664,
+              "sidecar_start_to_dataset_ready_ms": 4204
+            },
+            {
+              "index": 12,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5859,
+              "launch_to_dataset_ready_ms": 5572,
+              "sidecar_start_to_dataset_ready_ms": 4868
+            },
+            {
+              "index": 12,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5783,
+              "launch_to_dataset_ready_ms": 5516,
+              "sidecar_start_to_dataset_ready_ms": 4972
+            },
+            {
+              "index": 13,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 4756,
+              "launch_to_dataset_ready_ms": 4446,
+              "sidecar_start_to_dataset_ready_ms": 3770
+            },
+            {
+              "index": 13,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6289,
+              "launch_to_dataset_ready_ms": 5966,
+              "sidecar_start_to_dataset_ready_ms": 5234
+            },
+            {
+              "index": 14,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5376,
+              "launch_to_dataset_ready_ms": 5015,
+              "sidecar_start_to_dataset_ready_ms": 4368
+            },
+            {
+              "index": 14,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6338,
+              "launch_to_dataset_ready_ms": 6041,
+              "sidecar_start_to_dataset_ready_ms": 5358
+            },
+            {
+              "index": 15,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 6251,
+              "launch_to_dataset_ready_ms": 5760,
+              "sidecar_start_to_dataset_ready_ms": 5037
+            },
+            {
+              "index": 15,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5603,
+              "launch_to_dataset_ready_ms": 5314,
+              "sidecar_start_to_dataset_ready_ms": 4567
+            },
+            {
+              "index": 16,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 7098,
+              "launch_to_dataset_ready_ms": 6720,
+              "sidecar_start_to_dataset_ready_ms": 5989
+            },
+            {
+              "index": 16,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 6611,
+              "launch_to_dataset_ready_ms": 6287,
+              "sidecar_start_to_dataset_ready_ms": 5643
+            },
+            {
+              "index": 17,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5149,
+              "launch_to_dataset_ready_ms": 4958,
+              "sidecar_start_to_dataset_ready_ms": 4099
+            },
+            {
+              "index": 17,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 4571,
+              "launch_to_dataset_ready_ms": 4325,
+              "sidecar_start_to_dataset_ready_ms": 3905
+            },
+            {
+              "index": 18,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5984,
+              "launch_to_dataset_ready_ms": 5675,
+              "sidecar_start_to_dataset_ready_ms": 5212
+            },
+            {
+              "index": 18,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5835,
+              "launch_to_dataset_ready_ms": 5525,
+              "sidecar_start_to_dataset_ready_ms": 5036
+            },
+            {
+              "index": 19,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 7055,
+              "launch_to_dataset_ready_ms": 6702,
+              "sidecar_start_to_dataset_ready_ms": 6010
+            },
+            {
+              "index": 19,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 7653,
+              "launch_to_dataset_ready_ms": 7278,
+              "sidecar_start_to_dataset_ready_ms": 6663
+            }
+          ],
+          "resource_build_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "binary_sha256": "e5ae2773d341092e651e9733174211d990a91124a0e2ef84744a1e79afa1f944",
+          "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "current_sample": {
+            "index": 19,
+            "state": "same_profile_relaunch"
+          },
+          "current_renderer_observation": {
+            "page_errors": [],
+            "failed_requests": [
+              {
+                "method": "GET",
+                "path": "/api/meta",
+                "reason": "net::ERR_ABORTED"
+              },
+              {
+                "method": "GET",
+                "path": "/api/datasets",
+                "reason": "net::ERR_ABORTED"
+              },
+              {
+                "method": "GET",
+                "path": "/api/towers",
+                "reason": "net::ERR_ABORTED"
+              },
+              {
+                "method": "GET",
+                "path": "/api/buildings/summary",
+                "reason": "net::ERR_ABORTED"
+              }
+            ],
+            "failed_responses": [],
+            "console_errors": [
+              {
+                "message_sha256": "d1dc62a9456c0d9582ea56f861af0a335d777558dfd3329501072f56a1ee1946",
+                "occurrences": 24
+              }
+            ],
+            "crashes": []
+          },
+          "current_renderer_errors": [],
+          "last_application_exit": {
+            "code": 0,
+            "signal": null,
+            "time": "2026-12-02T08:49:07.267Z"
+          },
+          "startup": {
+            "fresh_profile": {
+              "launch_to_plannable_ms": {
+                "samples": [
+                  10509,
+                  5454,
+                  7104,
+                  5789,
+                  6954,
+                  6849,
+                  5479,
+                  7191,
+                  6532,
+                  9203,
+                  6320,
+                  5615,
+                  5859,
+                  4756,
+                  5376,
+                  6251,
+                  7098,
+                  5149,
+                  5984,
+                  7055
+                ],
+                "median": 6285.5,
+                "p95": 9203,
+                "max": 10509
+              },
+              "launch_to_dataset_ready_ms": {
+                "samples": [
+                  10117,
+                  5083,
+                  6733,
+                  5539,
+                  6573,
+                  6417,
+                  5140,
+                  6787,
+                  6106,
+                  8799,
+                  5986,
+                  5377,
+                  5572,
+                  4446,
+                  5015,
+                  5760,
+                  6720,
+                  4958,
+                  5675,
+                  6702
+                ],
+                "median": 5873,
+                "p95": 8799,
+                "max": 10117
+              },
+              "sidecar_start_to_dataset_ready_ms": {
+                "samples": [
+                  6368,
+                  4494,
+                  5760,
+                  4837,
+                  5389,
+                  5702,
+                  4453,
+                  6070,
+                  5353,
+                  7862,
+                  5167,
+                  4629,
+                  4868,
+                  3770,
+                  4368,
+                  5037,
+                  5989,
+                  4099,
+                  5212,
+                  6010
+                ],
+                "median": 5189.5,
+                "p95": 6368,
+                "max": 7862
+              }
+            },
+            "same_profile_relaunch": {
+              "launch_to_plannable_ms": {
+                "samples": [
+                  5535,
+                  7512,
+                  6044,
+                  5992,
+                  6801,
+                  6009,
+                  6579,
+                  6561,
+                  8097,
+                  8266,
+                  6026,
+                  5114,
+                  5783,
+                  6289,
+                  6338,
+                  5603,
+                  6611,
+                  4571,
+                  5835,
+                  7653
+                ],
+                "median": 6166.5,
+                "p95": 8097,
+                "max": 8266
+              },
+              "launch_to_dataset_ready_ms": {
+                "samples": [
+                  5217,
+                  6906,
+                  5670,
+                  5709,
+                  6437,
+                  5594,
+                  6227,
+                  6221,
+                  7590,
+                  7799,
+                  5707,
+                  4664,
+                  5516,
+                  5966,
+                  6041,
+                  5314,
+                  6287,
+                  4325,
+                  5525,
+                  7278
+                ],
+                "median": 5837.5,
+                "p95": 7590,
+                "max": 7799
+              },
+              "sidecar_start_to_dataset_ready_ms": {
+                "samples": [
+                  4557,
+                  6221,
+                  5092,
+                  4964,
+                  5683,
+                  4971,
+                  5514,
+                  5530,
+                  6876,
+                  6963,
+                  5043,
+                  4204,
+                  4972,
+                  5234,
+                  5358,
+                  4567,
+                  5643,
+                  3905,
+                  5036,
+                  6663
+                ],
+                "median": 5163,
+                "p95": 6876,
+                "max": 6963
+              }
+            }
+          },
+          "idle": {
+            "full_pack": {
+              "processes": [
+                {
+                  "pid": 10573,
+                  "parent_pid": 3494,
+                  "rss_bytes": 174637056,
+                  "executable": "Electron",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 10575,
+                  "parent_pid": 10573,
+                  "rss_bytes": 76955648,
+                  "executable": "Electron Helper",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 10576,
+                  "parent_pid": 10573,
+                  "rss_bytes": 40091648,
+                  "executable": "Electron Helper",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 10577,
+                  "parent_pid": 10573,
+                  "rss_bytes": 162709504,
+                  "executable": "Electron Helper (Renderer)",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 10578,
+                  "parent_pid": 10573,
+                  "rss_bytes": 390496256,
+                  "executable": "atom-api",
+                  "pss_bytes": null
+                }
+              ],
+              "rss_bytes": 844890112,
+              "pss_bytes": null,
+              "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5"
+            },
+            "sample_pack": {
+              "processes": [
+                {
+                  "pid": 12208,
+                  "parent_pid": 3494,
+                  "rss_bytes": 180584448,
+                  "executable": "Electron",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 12229,
+                  "parent_pid": 12208,
+                  "rss_bytes": 80609280,
+                  "executable": "Electron Helper",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 12232,
+                  "parent_pid": 12208,
+                  "rss_bytes": 42745856,
+                  "executable": "Electron Helper",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 12241,
+                  "parent_pid": 12208,
+                  "rss_bytes": 145178624,
+                  "executable": "Electron Helper (Renderer)",
+                  "pss_bytes": null
+                },
+                {
+                  "pid": 12245,
+                  "parent_pid": 12208,
+                  "rss_bytes": 14712832,
+                  "executable": "atom-api",
+                  "pss_bytes": null
+                }
+              ],
+              "rss_bytes": 463831040,
+              "pss_bytes": null,
+              "manifest_sha256": "d476596fa2945de417d0de0dcfbe428c193a913f47d969562590bf468d4b14e7"
+            },
+            "full_minus_sample_rss_bytes": 381059072
+          },
+          "budgets": {
+            "fresh_profile_launch_p95_10s": true,
+            "same_profile_launch_p95_5s": false,
+            "fresh_profile_sidecar_dataset_p95_8s": true,
+            "same_profile_sidecar_dataset_p95_4s": false,
+            "aggregate_idle_rss_500MiB": false
+          },
+          "result": "BUDGET_REVIEW_REQUIRED"
+        },
+        "rf": {
+          "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "source_dirty": false,
+          "reference": {
+            "platform": "darwin",
+            "architecture": "arm64",
+            "kernel": "24.6.0",
+            "cpu": "Apple M1 (Virtual)",
+            "logical_cpus": 3,
+            "memory_bytes": 7516192768,
+            "node": "v24.22.3",
+            "viewport": {
+              "width": 1440,
+              "height": 900,
+              "device_pixel_ratio": 1
+            },
+            "work_area": {
+              "x": 0,
+              "y": 25,
+              "width": 1600,
+              "height": 1102
+            },
+            "electron": "44.11.6"
+          },
+          "comparisons": [
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 255.80000000004657,
+              "standalone_ms": 403.5228339999994
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 1,
+              "native_ms": 94.40000000002328,
+              "standalone_ms": 403.6735829999998
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 2,
+              "native_ms": 271.5,
+              "standalone_ms": 48.208041999998386
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 3,
+              "native_ms": 216.09999999997672,
+              "standalone_ms": 60.72724999999991
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 4,
+              "native_ms": 283.4000000000233,
+              "standalone_ms": 56.96512499999881
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 5,
+              "native_ms": 187.09999999997672,
+              "standalone_ms": 107.98112500000207
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 6,
+              "native_ms": 425,
+              "standalone_ms": 118.74749999999767
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 7,
+              "native_ms": 101.5,
+              "standalone_ms": 81.16258400000152
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 8,
+              "native_ms": 100.70000000006985,
+              "standalone_ms": 100.82520800000202
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 9,
+              "native_ms": 75,
+              "standalone_ms": 209.1429160000007
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 10,
+              "native_ms": 165.40000000002328,
+              "standalone_ms": 147.91491699999824
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 11,
+              "native_ms": 76.5,
+              "standalone_ms": 62.099458999997296
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 12,
+              "native_ms": 118.19999999995343,
+              "standalone_ms": 52.02654099999927
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 13,
+              "native_ms": 101,
+              "standalone_ms": 54.20400000000154
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 14,
+              "native_ms": 267.4000000000233,
+              "standalone_ms": 57.71166699999958
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 15,
+              "native_ms": 108.40000000002328,
+              "standalone_ms": 52.17874999999913
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 16,
+              "native_ms": 56.699999999953434,
+              "standalone_ms": 40.901458000000275
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 17,
+              "native_ms": 50.5,
+              "standalone_ms": 57.55500000000029
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 18,
+              "native_ms": 58.300000000046566,
+              "standalone_ms": 45.17374999999811
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 19,
+              "native_ms": 54.09999999997672,
+              "standalone_ms": 192.6375420000004
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 20,
+              "native_ms": 124,
+              "standalone_ms": 110.63595900000655
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 1589.0999999999767,
+              "standalone_ms": 1260.3237090000039
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 1,
+              "native_ms": 1147.5,
+              "standalone_ms": 1369.8239579999936
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 2,
+              "native_ms": 1209.5,
+              "standalone_ms": 939.6175829999993
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 3,
+              "native_ms": 921.4000000000233,
+              "standalone_ms": 1518.6127090000082
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 4,
+              "native_ms": 1279.9000000000233,
+              "standalone_ms": 1009.2665419999976
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 5,
+              "native_ms": 906.1999999999534,
+              "standalone_ms": 1363.4077920000127
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 6,
+              "native_ms": 1123.6999999999534,
+              "standalone_ms": 1244.5344170000026
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 7,
+              "native_ms": 684.3000000000466,
+              "standalone_ms": 1049.520000000004
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 8,
+              "native_ms": 1005.1000000000931,
+              "standalone_ms": 746.1654580000031
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 9,
+              "native_ms": 761,
+              "standalone_ms": 1319.4512079999986
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 10,
+              "native_ms": 1284.5,
+              "standalone_ms": 902.7992499999964
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 11,
+              "native_ms": 1046.7999999999302,
+              "standalone_ms": 1559.8587499999994
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 12,
+              "native_ms": 1171.4000000000233,
+              "standalone_ms": 788.7313329999888
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 13,
+              "native_ms": 919,
+              "standalone_ms": 1096.8202080000046
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 14,
+              "native_ms": 1158.9000000000233,
+              "standalone_ms": 763.0426670000015
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 15,
+              "native_ms": 819.8000000000466,
+              "standalone_ms": 935.7178330000024
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 16,
+              "native_ms": 917.1999999999534,
+              "standalone_ms": 629.9009159999987
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 17,
+              "native_ms": 753.1000000000931,
+              "standalone_ms": 1200.122875000001
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 18,
+              "native_ms": 1522.9000000000233,
+              "standalone_ms": 984.8400839999958
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 19,
+              "native_ms": 1194.3000000000466,
+              "standalone_ms": 1308.092875000002
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "standalone_response_sha256": "a77a847b4854b45a649aa71fdfb74eda02aa8ef1437450c07968dcc9d22806fd",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 20,
+              "native_ms": 1098.7000000000698,
+              "standalone_ms": 802.7280830000236
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 17105.599999999977,
+              "standalone_ms": 18301.825291000016
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 1,
+              "native_ms": 15334.399999999907,
+              "standalone_ms": 15790.665666999994
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 2,
+              "native_ms": 15453.29999999993,
+              "standalone_ms": 14656.402583000017
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 3,
+              "native_ms": 15000.5,
+              "standalone_ms": 13786.694207999972
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 4,
+              "native_ms": 14729.20000000007,
+              "standalone_ms": 13383.11383300001
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 5,
+              "native_ms": 16000.699999999953,
+              "standalone_ms": 14929.276249999995
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 6,
+              "native_ms": 18688.699999999953,
+              "standalone_ms": 15454.690250000043
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 7,
+              "native_ms": 17871,
+              "standalone_ms": 15799.585208999983
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 8,
+              "native_ms": 16418.5,
+              "standalone_ms": 15171.616082999972
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 9,
+              "native_ms": 15665.79999999993,
+              "standalone_ms": 15997.455292000028
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 10,
+              "native_ms": 16488.90000000014,
+              "standalone_ms": 14799.825000000012
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 11,
+              "native_ms": 15102.399999999907,
+              "standalone_ms": 15674.979166999983
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 12,
+              "native_ms": 15956,
+              "standalone_ms": 15250.467500000028
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 13,
+              "native_ms": 15487.5,
+              "standalone_ms": 16665.68245799991
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 14,
+              "native_ms": 16533.100000000093,
+              "standalone_ms": 14952.495915999985
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 15,
+              "native_ms": 14817.59999999986,
+              "standalone_ms": 15967.885666999966
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 16,
+              "native_ms": 15741.5,
+              "standalone_ms": 16047.691874999902
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 17,
+              "native_ms": 16043.09999999986,
+              "standalone_ms": 15763.345874999999
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 18,
+              "native_ms": 15870.800000000047,
+              "standalone_ms": 16924.037292000023
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 19,
+              "native_ms": 16033.100000000093,
+              "standalone_ms": 15554.692500000005
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "standalone_response_sha256": "b94df1ee76159436d927d046d9470cb8574b29844660ec20c1aa84798e92e181",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 20,
+              "native_ms": 16176.600000000093,
+              "standalone_ms": 16020.395291999914
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "1668a52bc4cd4e4a33a24fc07663ca35d55b9adf4f3414bd6c44747ef0a20626",
+              "native_response_sha256": "54161700ee1eb72d21fdc246aa606e35ecae9e778670c3d41d9d6786d986fc4d",
+              "standalone_response_sha256": "54161700ee1eb72d21fdc246aa606e35ecae9e778670c3d41d9d6786d986fc4d",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 151.9000000001397,
+              "standalone_ms": 159.25458299997263
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "standalone_response_sha256": "72064e1cdd1ede139e9f9a3dc7c1f8fb2ebc20ba4f6e60e2f6c0af515a115812",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 96,
+              "standalone_ms": 152.5127499999944
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "502173b668fc49ff774e1d65c6c69fc14b438516c76b24e1cf105aaba50e7ecc",
+              "native_response_sha256": "276e112e8e16a37ca23a51ccd7477ac93742c980e8aec36c2e3b1a1d8405fcb4",
+              "standalone_response_sha256": "276e112e8e16a37ca23a51ccd7477ac93742c980e8aec36c2e3b1a1d8405fcb4",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 45.10000000009313,
+              "standalone_ms": 33.735625000088476
+            }
+          ],
+          "timings": {
+            "/api/simulate": {
+              "native_ms": {
+                "samples": [
+                  94.40000000002328,
+                  271.5,
+                  216.09999999997672,
+                  283.4000000000233,
+                  187.09999999997672,
+                  425,
+                  101.5,
+                  100.70000000006985,
+                  75,
+                  165.40000000002328,
+                  76.5,
+                  118.19999999995343,
+                  101,
+                  267.4000000000233,
+                  108.40000000002328,
+                  56.699999999953434,
+                  50.5,
+                  58.300000000046566,
+                  54.09999999997672,
+                  124
+                ],
+                "median": 104.95000000001164,
+                "p95": 283.4000000000233,
+                "max": 425
+              },
+              "standalone_ms": {
+                "samples": [
+                  403.6735829999998,
+                  48.208041999998386,
+                  60.72724999999991,
+                  56.96512499999881,
+                  107.98112500000207,
+                  118.74749999999767,
+                  81.16258400000152,
+                  100.82520800000202,
+                  209.1429160000007,
+                  147.91491699999824,
+                  62.099458999997296,
+                  52.02654099999927,
+                  54.20400000000154,
+                  57.71166699999958,
+                  52.17874999999913,
+                  40.901458000000275,
+                  57.55500000000029,
+                  45.17374999999811,
+                  192.6375420000004,
+                  110.63595900000655
+                ],
+                "median": 61.413354499998604,
+                "p95": 209.1429160000007,
+                "max": 403.6735829999998
+              },
+              "absolute_median_difference_fraction": 0.7089116993277744,
+              "within_5_percent": false
+            },
+            "/api/evaluate-network": {
+              "native_ms": {
+                "samples": [
+                  1147.5,
+                  1209.5,
+                  921.4000000000233,
+                  1279.9000000000233,
+                  906.1999999999534,
+                  1123.6999999999534,
+                  684.3000000000466,
+                  1005.1000000000931,
+                  761,
+                  1284.5,
+                  1046.7999999999302,
+                  1171.4000000000233,
+                  919,
+                  1158.9000000000233,
+                  819.8000000000466,
+                  917.1999999999534,
+                  753.1000000000931,
+                  1522.9000000000233,
+                  1194.3000000000466,
+                  1098.7000000000698
+                ],
+                "median": 1072.75,
+                "p95": 1284.5,
+                "max": 1522.9000000000233
+              },
+              "standalone_ms": {
+                "samples": [
+                  1369.8239579999936,
+                  939.6175829999993,
+                  1518.6127090000082,
+                  1009.2665419999976,
+                  1363.4077920000127,
+                  1244.5344170000026,
+                  1049.520000000004,
+                  746.1654580000031,
+                  1319.4512079999986,
+                  902.7992499999964,
+                  1559.8587499999994,
+                  788.7313329999888,
+                  1096.8202080000046,
+                  763.0426670000015,
+                  935.7178330000024,
+                  629.9009159999987,
+                  1200.122875000001,
+                  984.8400839999958,
+                  1308.092875000002,
+                  802.7280830000236
+                ],
+                "median": 1029.3932710000008,
+                "p95": 1518.6127090000082,
+                "max": 1559.8587499999994
+              },
+              "absolute_median_difference_fraction": 0.042118721990362706,
+              "within_5_percent": true
+            },
+            "/api/optimize-network": {
+              "native_ms": {
+                "samples": [
+                  15334.399999999907,
+                  15453.29999999993,
+                  15000.5,
+                  14729.20000000007,
+                  16000.699999999953,
+                  18688.699999999953,
+                  17871,
+                  16418.5,
+                  15665.79999999993,
+                  16488.90000000014,
+                  15102.399999999907,
+                  15956,
+                  15487.5,
+                  16533.100000000093,
+                  14817.59999999986,
+                  15741.5,
+                  16043.09999999986,
+                  15870.800000000047,
+                  16033.100000000093,
+                  16176.600000000093
+                ],
+                "median": 15913.400000000023,
+                "p95": 17871,
+                "max": 18688.699999999953
+              },
+              "standalone_ms": {
+                "samples": [
+                  15790.665666999994,
+                  14656.402583000017,
+                  13786.694207999972,
+                  13383.11383300001,
+                  14929.276249999995,
+                  15454.690250000043,
+                  15799.585208999983,
+                  15171.616082999972,
+                  15997.455292000028,
+                  14799.825000000012,
+                  15674.979166999983,
+                  15250.467500000028,
+                  16665.68245799991,
+                  14952.495915999985,
+                  15967.885666999966,
+                  16047.691874999902,
+                  15763.345874999999,
+                  16924.037292000023,
+                  15554.692500000005,
+                  16020.395291999914
+                ],
+                "median": 15614.835833499994,
+                "p95": 16665.68245799991,
+                "max": 16924.037292000023
+              },
+              "absolute_median_difference_fraction": 0.019120544697593944,
+              "within_5_percent": true
+            }
+          },
+          "ui": {
+            "Evaluate Network": true,
+            "Optimize Network": true
+          },
+          "admission_waits": [
+            {
+              "transport": "standalone",
+              "endpoint": "/api/simulate",
+              "milliseconds": 50956
+            },
+            {
+              "transport": "native",
+              "endpoint": "/api/simulate",
+              "milliseconds": 692
+            },
+            {
+              "transport": "native",
+              "endpoint": "/api/evaluate-network",
+              "milliseconds": 19998
+            }
+          ],
+          "sampling": {
+            "warmup_pairs_per_endpoint": 1,
+            "timed_pairs_per_endpoint": 20,
+            "transport_order": "alternating; sequential RF requests"
+          },
+          "resource_build_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "binary_sha256": "e5ae2773d341092e651e9733174211d990a91124a0e2ef84744a1e79afa1f944",
+          "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "metadata_exact_equal": true,
+          "dataset": {
+            "id": "ankara-open-planning",
+            "version": "2026.07",
+            "hashes": {
+              "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+              "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+            }
+          },
+          "capabilities": [
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/analyze-sector",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/analyze-sector",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/analyze-sector",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/simulate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/simulate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/simulate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/coverage-surface",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/coverage-surface",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/coverage-surface",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/optimize-azimuth",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/optimize-azimuth",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/optimize-azimuth",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/optimize-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/optimize-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/optimize-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/evaluate-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/evaluate-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/evaluate-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/coverage-gaps",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/coverage-gaps",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/coverage-gaps",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/explain-network-cell",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/explain-network-cell",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/explain-network-cell",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/recommend-sites",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/recommend-sites",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/recommend-sites",
+              "status": "unsupported",
+              "reason": "unsupported_endpoint",
+              "note": "endpoint validation deliberately excludes this technology"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/path-profile",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/path-profile",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/path-profile",
+              "status": "research_only",
+              "reason": "research_profile_only",
+              "note": "endpoint is available only as the existing research/planning profile"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/interference",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/interference",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/interference",
+              "status": "unsupported",
+              "reason": "unsupported_endpoint",
+              "note": "endpoint validation deliberately excludes this technology"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/measurements/evaluate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/measurements/evaluate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/measurements/evaluate",
+              "status": "unsupported",
+              "reason": "unsupported_endpoint",
+              "note": "endpoint validation deliberately excludes this technology"
+            }
+          ],
+          "fixture": {
+            "cell_ids": [
+              "LTE-35877",
+              "LTE-1221413",
+              "LTE-1221389",
+              "LTE-1221409",
+              "LTE-322850",
+              "LTE-322848",
+              "LTE-748049",
+              "LTE-322828"
+            ],
+            "selection": "Eight dataset towers nearest 32.85,39.92 by squared geographic distance, then ID; defaults unchanged",
+            "settings": {
+              "frequencyGHz": 28,
+              "propagationModelID": "urban_short_range",
+              "txPowerDbm": 30,
+              "rayCount": 120,
+              "radiusMeters": 400,
+              "azimuthDeg": 90,
+              "beamWidthDeg": 120,
+              "interferenceBandwidthMHz": 100,
+              "cellLoadPct": 70,
+              "reuseFactor": 1,
+              "noiseFigureDb": 7,
+              "sampleSpacingMeters": 40,
+              "calibrationOffsetDb": 0
+            },
+            "optimization": {
+              "objectives": [
+                {
+                  "id": "demand",
+                  "weight": 50
+                },
+                {
+                  "id": "residential",
+                  "weight": 50
+                },
+                {
+                  "id": "coverage",
+                  "weight": 50
+                },
+                {
+                  "id": "overlap",
+                  "weight": 50
+                },
+                {
+                  "id": "radio_quality",
+                  "weight": 0
+                }
+              ],
+              "constraints": {}
+            },
+            "network_request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+          },
+          "technology_simulation_parity": true,
+          "map": {
+            "method": "20 real pointer pan gestures with all eight result-ray layers; animation-frame cadence is a render-scheduling proxy, not a physical-display presentation count; event timestamp to second animation frame is a presentation-latency proxy, not INP",
+            "frames": 274,
+            "elapsed_ms": 4650.70000000007,
+            "observed_fps": 58.700840733652115,
+            "frame_gap_ms": {
+              "samples": [
+                15.5,
+                16.599999999976717,
+                18.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.600000000093132,
+                16.79999999993015,
+                15,
+                18.300000000046566,
+                16.79999999993015,
+                16.5,
+                16.70000000006985,
+                14.699999999953434,
+                17.599999999976717,
+                15.70000000006985,
+                18.599999999976717,
+                15,
+                16.5,
+                17.300000000046566,
+                17.899999999906868,
+                16.600000000093132,
+                15.79999999993015,
+                15.599999999976717,
+                16.800000000046566,
+                18.5,
+                14.699999999953434,
+                16.70000000006985,
+                16.900000000023283,
+                16.399999999906868,
+                16.70000000006985,
+                17,
+                35,
+                14.699999999953434,
+                18.599999999976717,
+                17,
+                16.20000000006985,
+                14.79999999993015,
+                17.300000000046566,
+                18,
+                16.699999999953434,
+                14.600000000093132,
+                17.099999999976717,
+                16.599999999976717,
+                16.5,
+                18.599999999976717,
+                14.800000000046566,
+                17.199999999953434,
+                17.099999999976717,
+                17.600000000093132,
+                16.599999999976717,
+                14.900000000023283,
+                18.399999999906868,
+                15,
+                18.300000000046566,
+                16.699999999953434,
+                16,
+                33.90000000002328,
+                17.20000000006985,
+                14.29999999993015,
+                16.599999999976717,
+                16.70000000006985,
+                19.29999999993015,
+                14.100000000093132,
+                18.79999999993015,
+                19.70000000006985,
+                14.099999999976717,
+                14.199999999953434,
+                18.599999999976717,
+                17.300000000046566,
+                33.90000000002328,
+                16.099999999976717,
+                16.099999999976717,
+                18.5,
+                14.400000000023283,
+                16.900000000023283,
+                17.099999999976717,
+                16.199999999953434,
+                19.5,
+                14.100000000093132,
+                17,
+                16.29999999993015,
+                17.300000000046566,
+                16.599999999976717,
+                16.800000000046566,
+                14.599999999976717,
+                17.79999999993015,
+                16.800000000046566,
+                17.400000000023283,
+                14.699999999953434,
+                17.20000000006985,
+                18.199999999953434,
+                15.099999999976717,
+                18.5,
+                15.599999999976717,
+                17,
+                16.900000000023283,
+                17.5,
+                15.400000000023283,
+                15.099999999976717,
+                16,
+                19.599999999976717,
+                15.800000000046566,
+                16.800000000046566,
+                16.5,
+                16.599999999976717,
+                16.79999999993015,
+                17.100000000093132,
+                17.099999999976717,
+                13.79999999993015,
+                18.900000000023283,
+                18.70000000006985,
+                12.199999999953434,
+                17.400000000023283,
+                18.099999999976717,
+                16.599999999976717,
+                17.300000000046566,
+                16.400000000023283,
+                15.599999999976717,
+                18.699999999953434,
+                14,
+                18,
+                17.099999999976717,
+                14.5,
+                17.100000000093132,
+                16.399999999906868,
+                18.100000000093132,
+                16.79999999993015,
+                17.70000000006985,
+                16.29999999993015,
+                16.599999999976717,
+                19.600000000093132,
+                13.699999999953434,
+                16.300000000046566,
+                19.399999999906868,
+                31.5,
+                13.800000000046566,
+                18.599999999976717,
+                14.599999999976717,
+                16.600000000093132,
+                19.399999999906868,
+                14.5,
+                18.300000000046566,
+                17.199999999953434,
+                15.900000000023283,
+                16.900000000023283,
+                17.199999999953434,
+                16.600000000093132,
+                16.29999999993015,
+                18.400000000023283,
+                15,
+                20,
+                11.199999999953434,
+                20.300000000046566,
+                14.099999999976717,
+                17.20000000006985,
+                17.099999999976717,
+                16.79999999993015,
+                14.400000000023283,
+                19.099999999976717,
+                16.5,
+                17.900000000023283,
+                15.400000000023283,
+                18,
+                15.800000000046566,
+                15.699999999953434,
+                14.900000000023283,
+                19,
+                16.5,
+                16.400000000023283,
+                16.599999999976717,
+                16.599999999976717,
+                16.900000000023283,
+                16.5,
+                17.400000000023283,
+                16.599999999976717,
+                17,
+                16,
+                16.29999999993015,
+                15.100000000093132,
+                18.29999999993015,
+                17.099999999976717,
+                16,
+                17,
+                15.400000000023283,
+                17.900000000023283,
+                16.699999999953434,
+                16.5,
+                16.70000000006985,
+                17.199999999953434,
+                17,
+                16.900000000023283,
+                13.5,
+                19.800000000046566,
+                17,
+                15.699999999953434,
+                16.800000000046566,
+                16.599999999976717,
+                16.199999999953434,
+                16.900000000023283,
+                16.5,
+                17.099999999976717,
+                16.5,
+                17.099999999976717,
+                16.5,
+                15.400000000023283,
+                17.5,
+                16.5,
+                17.5,
+                16.5,
+                16,
+                16.800000000046566,
+                16.599999999976717,
+                17.300000000046566,
+                16.599999999976717,
+                16.79999999993015,
+                16.400000000023283,
+                16.800000000046566,
+                15.900000000023283,
+                14.899999999906868,
+                20.5,
+                14.900000000023283,
+                16.800000000046566,
+                19.599999999976717,
+                13.599999999976717,
+                16.599999999976717,
+                19.600000000093132,
+                31.099999999976717,
+                16.199999999953434,
+                17.20000000006985,
+                16.199999999953434,
+                15.400000000023283,
+                17.599999999976717,
+                14.900000000023283,
+                18.400000000023283,
+                16.899999999906868,
+                19.900000000023283,
+                12.599999999976717,
+                17.70000000006985,
+                17.599999999976717,
+                33.09999999997672,
+                13.5,
+                16.800000000046566,
+                16.5,
+                16.699999999953434,
+                18.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                20.099999999976717,
+                13.5,
+                19.699999999953434,
+                13.70000000006985,
+                17.899999999906868,
+                15.600000000093132,
+                16.599999999976717,
+                16.900000000023283,
+                15.899999999906868,
+                16.70000000006985,
+                17.199999999953434,
+                16.5,
+                17,
+                16.70000000006985,
+                16.099999999976717,
+                16.699999999953434,
+                14.900000000023283,
+                18.900000000023283,
+                17.199999999953434,
+                13.900000000023283,
+                18.599999999976717,
+                15.70000000006985,
+                15.199999999953434,
+                19.099999999976717,
+                16.20000000006985
+              ],
+              "median": 16.70000000006985,
+              "p95": 19.699999999953434,
+              "max": 35
+            },
+            "input_to_second_frame_ms": {
+              "samples": [
+                20.70000000006985,
+                24.400000000023283,
+                31.599999999976717,
+                27.400000000023283,
+                28.9000000001397,
+                30.699999999953434,
+                29.099999999976717,
+                26.300000000046566,
+                26.900000000023283,
+                30.80000000016298,
+                29.599999999976717,
+                32.09999999997672,
+                26.20000000006985,
+                28.400000000023283,
+                27.000000000116415,
+                29.5,
+                28.900000000023283,
+                29.900000000023283,
+                28.5,
+                29.20000000006985
+              ],
+              "median": 28.90000000008149,
+              "p95": 31.599999999976717,
+              "max": 32.09999999997672
+            },
+            "overlay_paths": 0,
+            "rays_on_canvas": [
+              {
+                "width": 1622,
+                "height": 1008,
+                "painted_pixels": 41735,
+                "sha256": "879e227bf1e955d2a9d9b4ff7eb80a3f232bd7e0921d73e90e40be909e38899b"
+              }
+            ],
+            "rays_off_canvas": [
+              {
+                "width": 1622,
+                "height": 1008,
+                "painted_pixels": 3531,
+                "sha256": "47a8984ca4c3cbd7491c1643322f142aa83312951dff844e7f89238183285313"
+              }
+            ],
+            "ray_drawing_verified_after_timing": true
+          },
+          "post_rf_process_tree": {
+            "processes": [
+              {
+                "pid": 16075,
+                "parent_pid": 13592,
+                "rss_bytes": 198279168,
+                "executable": "Electron",
+                "pss_bytes": null
+              },
+              {
+                "pid": 16103,
+                "parent_pid": 16075,
+                "rss_bytes": 101269504,
+                "executable": "Electron Helper",
+                "pss_bytes": null
+              },
+              {
+                "pid": 16104,
+                "parent_pid": 16075,
+                "rss_bytes": 37945344,
+                "executable": "Electron Helper",
+                "pss_bytes": null
+              },
+              {
+                "pid": 16117,
+                "parent_pid": 16075,
+                "rss_bytes": 655310848,
+                "executable": "Electron Helper (Renderer)",
+                "pss_bytes": null
+              },
+              {
+                "pid": 16122,
+                "parent_pid": 16075,
+                "rss_bytes": 718028800,
+                "executable": "atom-api",
+                "pss_bytes": null
+              }
+            ],
+            "rss_bytes": 1710833664,
+            "pss_bytes": null
+          },
+          "budgets": {
+            "rf_medians_within_5_percent": false,
+            "eight_cell_map_30fps": true,
+            "input_p95_100ms": true
+          },
+          "result": "BUDGET_REVIEW_REQUIRED"
+        }
+      },
+      "ubuntu": {
+        "startup": {
+          "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "source_dirty": false,
+          "reference": {
+            "platform": "linux",
+            "architecture": "x64",
+            "kernel": "7.0.0-1020-azure",
+            "cpu": "AMD EPYC 7763 64-Core Processor",
+            "logical_cpus": 4,
+            "memory_bytes": 16760320000,
+            "node": "v24.22.3",
+            "electron": "44.11.6"
+          },
+          "method": "20 paired fresh-profile launches and same-profile relaunches; OS file cache uncontrolled; no cache purge",
+          "samples": [
+            {
+              "index": 0,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5854,
+              "launch_to_dataset_ready_ms": 5579,
+              "sidecar_start_to_dataset_ready_ms": 4835
+            },
+            {
+              "index": 0,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5478,
+              "launch_to_dataset_ready_ms": 5204,
+              "sidecar_start_to_dataset_ready_ms": 4895
+            },
+            {
+              "index": 1,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5370,
+              "launch_to_dataset_ready_ms": 5083,
+              "sidecar_start_to_dataset_ready_ms": 4807
+            },
+            {
+              "index": 1,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5352,
+              "launch_to_dataset_ready_ms": 5075,
+              "sidecar_start_to_dataset_ready_ms": 4793
+            },
+            {
+              "index": 2,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5401,
+              "launch_to_dataset_ready_ms": 5137,
+              "sidecar_start_to_dataset_ready_ms": 4871
+            },
+            {
+              "index": 2,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5338,
+              "launch_to_dataset_ready_ms": 5065,
+              "sidecar_start_to_dataset_ready_ms": 4804
+            },
+            {
+              "index": 3,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5387,
+              "launch_to_dataset_ready_ms": 5117,
+              "sidecar_start_to_dataset_ready_ms": 4844
+            },
+            {
+              "index": 3,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5375,
+              "launch_to_dataset_ready_ms": 5102,
+              "sidecar_start_to_dataset_ready_ms": 4836
+            },
+            {
+              "index": 4,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5362,
+              "launch_to_dataset_ready_ms": 5099,
+              "sidecar_start_to_dataset_ready_ms": 4819
+            },
+            {
+              "index": 4,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5387,
+              "launch_to_dataset_ready_ms": 5117,
+              "sidecar_start_to_dataset_ready_ms": 4847
+            },
+            {
+              "index": 5,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5355,
+              "launch_to_dataset_ready_ms": 5083,
+              "sidecar_start_to_dataset_ready_ms": 4823
+            },
+            {
+              "index": 5,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5343,
+              "launch_to_dataset_ready_ms": 5066,
+              "sidecar_start_to_dataset_ready_ms": 4795
+            },
+            {
+              "index": 6,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5355,
+              "launch_to_dataset_ready_ms": 5083,
+              "sidecar_start_to_dataset_ready_ms": 4815
+            },
+            {
+              "index": 6,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5349,
+              "launch_to_dataset_ready_ms": 5079,
+              "sidecar_start_to_dataset_ready_ms": 4801
+            },
+            {
+              "index": 7,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5372,
+              "launch_to_dataset_ready_ms": 5100,
+              "sidecar_start_to_dataset_ready_ms": 4825
+            },
+            {
+              "index": 7,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5382,
+              "launch_to_dataset_ready_ms": 5108,
+              "sidecar_start_to_dataset_ready_ms": 4851
+            },
+            {
+              "index": 8,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5328,
+              "launch_to_dataset_ready_ms": 5049,
+              "sidecar_start_to_dataset_ready_ms": 4785
+            },
+            {
+              "index": 8,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5341,
+              "launch_to_dataset_ready_ms": 5063,
+              "sidecar_start_to_dataset_ready_ms": 4797
+            },
+            {
+              "index": 9,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5355,
+              "launch_to_dataset_ready_ms": 5091,
+              "sidecar_start_to_dataset_ready_ms": 4815
+            },
+            {
+              "index": 9,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5365,
+              "launch_to_dataset_ready_ms": 5095,
+              "sidecar_start_to_dataset_ready_ms": 4819
+            },
+            {
+              "index": 10,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5382,
+              "launch_to_dataset_ready_ms": 5101,
+              "sidecar_start_to_dataset_ready_ms": 4820
+            },
+            {
+              "index": 10,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5344,
+              "launch_to_dataset_ready_ms": 5069,
+              "sidecar_start_to_dataset_ready_ms": 4799
+            },
+            {
+              "index": 11,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5350,
+              "launch_to_dataset_ready_ms": 5061,
+              "sidecar_start_to_dataset_ready_ms": 4786
+            },
+            {
+              "index": 11,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5344,
+              "launch_to_dataset_ready_ms": 5061,
+              "sidecar_start_to_dataset_ready_ms": 4796
+            },
+            {
+              "index": 12,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5345,
+              "launch_to_dataset_ready_ms": 5067,
+              "sidecar_start_to_dataset_ready_ms": 4795
+            },
+            {
+              "index": 12,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5322,
+              "launch_to_dataset_ready_ms": 5044,
+              "sidecar_start_to_dataset_ready_ms": 4772
+            },
+            {
+              "index": 13,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5388,
+              "launch_to_dataset_ready_ms": 5115,
+              "sidecar_start_to_dataset_ready_ms": 4846
+            },
+            {
+              "index": 13,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5381,
+              "launch_to_dataset_ready_ms": 5110,
+              "sidecar_start_to_dataset_ready_ms": 4841
+            },
+            {
+              "index": 14,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5366,
+              "launch_to_dataset_ready_ms": 5102,
+              "sidecar_start_to_dataset_ready_ms": 4814
+            },
+            {
+              "index": 14,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5348,
+              "launch_to_dataset_ready_ms": 5072,
+              "sidecar_start_to_dataset_ready_ms": 4799
+            },
+            {
+              "index": 15,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5396,
+              "launch_to_dataset_ready_ms": 5122,
+              "sidecar_start_to_dataset_ready_ms": 4857
+            },
+            {
+              "index": 15,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5354,
+              "launch_to_dataset_ready_ms": 5077,
+              "sidecar_start_to_dataset_ready_ms": 4815
+            },
+            {
+              "index": 16,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5375,
+              "launch_to_dataset_ready_ms": 5104,
+              "sidecar_start_to_dataset_ready_ms": 4836
+            },
+            {
+              "index": 16,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5324,
+              "launch_to_dataset_ready_ms": 5058,
+              "sidecar_start_to_dataset_ready_ms": 4784
+            },
+            {
+              "index": 17,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5355,
+              "launch_to_dataset_ready_ms": 5085,
+              "sidecar_start_to_dataset_ready_ms": 4826
+            },
+            {
+              "index": 17,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5375,
+              "launch_to_dataset_ready_ms": 5060,
+              "sidecar_start_to_dataset_ready_ms": 4800
+            },
+            {
+              "index": 18,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5331,
+              "launch_to_dataset_ready_ms": 5060,
+              "sidecar_start_to_dataset_ready_ms": 4775
+            },
+            {
+              "index": 18,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5310,
+              "launch_to_dataset_ready_ms": 5053,
+              "sidecar_start_to_dataset_ready_ms": 4792
+            },
+            {
+              "index": 19,
+              "state": "fresh_profile",
+              "launch_to_plannable_ms": 5358,
+              "launch_to_dataset_ready_ms": 5088,
+              "sidecar_start_to_dataset_ready_ms": 4815
+            },
+            {
+              "index": 19,
+              "state": "same_profile_relaunch",
+              "launch_to_plannable_ms": 5357,
+              "launch_to_dataset_ready_ms": 5089,
+              "sidecar_start_to_dataset_ready_ms": 4829
+            }
+          ],
+          "resource_build_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "binary_sha256": "c84525f716f7c6344997e8fd171044977f5e3543f7411ff4a14d0b107a3a89d4",
+          "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "current_sample": {
+            "index": 19,
+            "state": "same_profile_relaunch"
+          },
+          "current_renderer_observation": {
+            "page_errors": [],
+            "failed_requests": [
+              {
+                "method": "GET",
+                "path": "/api/towers",
+                "reason": "net::ERR_ABORTED"
+              }
+            ],
+            "failed_responses": [],
+            "console_errors": [
+              {
+                "message_sha256": "d1dc62a9456c0d9582ea56f861af0a335d777558dfd3329501072f56a1ee1946",
+                "occurrences": 24
+              }
+            ],
+            "crashes": []
+          },
+          "current_renderer_errors": [],
+          "last_application_exit": {
+            "code": 0,
+            "signal": null,
+            "time": "2026-12-02T08:47:31.286Z"
+          },
+          "startup": {
+            "fresh_profile": {
+              "launch_to_plannable_ms": {
+                "samples": [
+                  5854,
+                  5370,
+                  5401,
+                  5387,
+                  5362,
+                  5355,
+                  5355,
+                  5372,
+                  5328,
+                  5355,
+                  5382,
+                  5350,
+                  5345,
+                  5388,
+                  5366,
+                  5396,
+                  5375,
+                  5355,
+                  5331,
+                  5358
+                ],
+                "median": 5364,
+                "p95": 5401,
+                "max": 5854
+              },
+              "launch_to_dataset_ready_ms": {
+                "samples": [
+                  5579,
+                  5083,
+                  5137,
+                  5117,
+                  5099,
+                  5083,
+                  5083,
+                  5100,
+                  5049,
+                  5091,
+                  5101,
+                  5061,
+                  5067,
+                  5115,
+                  5102,
+                  5122,
+                  5104,
+                  5085,
+                  5060,
+                  5088
+                ],
+                "median": 5095,
+                "p95": 5137,
+                "max": 5579
+              },
+              "sidecar_start_to_dataset_ready_ms": {
+                "samples": [
+                  4835,
+                  4807,
+                  4871,
+                  4844,
+                  4819,
+                  4823,
+                  4815,
+                  4825,
+                  4785,
+                  4815,
+                  4820,
+                  4786,
+                  4795,
+                  4846,
+                  4814,
+                  4857,
+                  4836,
+                  4826,
+                  4775,
+                  4815
+                ],
+                "median": 4819.5,
+                "p95": 4857,
+                "max": 4871
+              }
+            },
+            "same_profile_relaunch": {
+              "launch_to_plannable_ms": {
+                "samples": [
+                  5478,
+                  5352,
+                  5338,
+                  5375,
+                  5387,
+                  5343,
+                  5349,
+                  5382,
+                  5341,
+                  5365,
+                  5344,
+                  5344,
+                  5322,
+                  5381,
+                  5348,
+                  5354,
+                  5324,
+                  5375,
+                  5310,
+                  5357
+                ],
+                "median": 5350.5,
+                "p95": 5387,
+                "max": 5478
+              },
+              "launch_to_dataset_ready_ms": {
+                "samples": [
+                  5204,
+                  5075,
+                  5065,
+                  5102,
+                  5117,
+                  5066,
+                  5079,
+                  5108,
+                  5063,
+                  5095,
+                  5069,
+                  5061,
+                  5044,
+                  5110,
+                  5072,
+                  5077,
+                  5058,
+                  5060,
+                  5053,
+                  5089
+                ],
+                "median": 5073.5,
+                "p95": 5117,
+                "max": 5204
+              },
+              "sidecar_start_to_dataset_ready_ms": {
+                "samples": [
+                  4895,
+                  4793,
+                  4804,
+                  4836,
+                  4847,
+                  4795,
+                  4801,
+                  4851,
+                  4797,
+                  4819,
+                  4799,
+                  4796,
+                  4772,
+                  4841,
+                  4799,
+                  4815,
+                  4784,
+                  4800,
+                  4792,
+                  4829
+                ],
+                "median": 4800.5,
+                "p95": 4851,
+                "max": 4895
+              }
+            }
+          },
+          "idle": {
+            "full_pack": {
+              "processes": [
+                {
+                  "pid": 10715,
+                  "parent_pid": 6754,
+                  "rss_bytes": 196603904,
+                  "executable": "electron",
+                  "pss_bytes": 107633664
+                },
+                {
+                  "pid": 10718,
+                  "parent_pid": 10715,
+                  "rss_bytes": 74309632,
+                  "executable": "electron",
+                  "pss_bytes": 17608704
+                },
+                {
+                  "pid": 10719,
+                  "parent_pid": 10715,
+                  "rss_bytes": 75350016,
+                  "executable": "electron",
+                  "pss_bytes": 15947776
+                },
+                {
+                  "pid": 10721,
+                  "parent_pid": 10719,
+                  "rss_bytes": 16887808,
+                  "executable": "electron",
+                  "pss_bytes": 4687872
+                },
+                {
+                  "pid": 10746,
+                  "parent_pid": 10718,
+                  "rss_bytes": 175239168,
+                  "executable": "electron",
+                  "pss_bytes": 106806272
+                },
+                {
+                  "pid": 10749,
+                  "parent_pid": 10715,
+                  "rss_bytes": 99221504,
+                  "executable": "electron",
+                  "pss_bytes": 32681984
+                },
+                {
+                  "pid": 10753,
+                  "parent_pid": 10721,
+                  "rss_bytes": 198045696,
+                  "executable": "electron",
+                  "pss_bytes": 115625984
+                },
+                {
+                  "pid": 10788,
+                  "parent_pid": 10715,
+                  "rss_bytes": 417923072,
+                  "executable": "atom-api",
+                  "pss_bytes": 416423936
+                }
+              ],
+              "rss_bytes": 1253580800,
+              "pss_bytes": 817416192,
+              "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5"
+            },
+            "sample_pack": {
+              "processes": [
+                {
+                  "pid": 10821,
+                  "parent_pid": 6754,
+                  "rss_bytes": 195710976,
+                  "executable": "electron",
+                  "pss_bytes": 107508736
+                },
+                {
+                  "pid": 10824,
+                  "parent_pid": 10821,
+                  "rss_bytes": 74412032,
+                  "executable": "electron",
+                  "pss_bytes": 17740800
+                },
+                {
+                  "pid": 10825,
+                  "parent_pid": 10821,
+                  "rss_bytes": 75087872,
+                  "executable": "electron",
+                  "pss_bytes": 16045056
+                },
+                {
+                  "pid": 10827,
+                  "parent_pid": 10825,
+                  "rss_bytes": 16564224,
+                  "executable": "electron",
+                  "pss_bytes": 4657152
+                },
+                {
+                  "pid": 10852,
+                  "parent_pid": 10824,
+                  "rss_bytes": 176005120,
+                  "executable": "electron",
+                  "pss_bytes": 107139072
+                },
+                {
+                  "pid": 10854,
+                  "parent_pid": 10821,
+                  "rss_bytes": 101789696,
+                  "executable": "electron",
+                  "pss_bytes": 33925120
+                },
+                {
+                  "pid": 10860,
+                  "parent_pid": 10827,
+                  "rss_bytes": 192937984,
+                  "executable": "electron",
+                  "pss_bytes": 110605312
+                },
+                {
+                  "pid": 10892,
+                  "parent_pid": 10821,
+                  "rss_bytes": 15536128,
+                  "executable": "atom-api",
+                  "pss_bytes": 14033920
+                }
+              ],
+              "rss_bytes": 848044032,
+              "pss_bytes": 411655168,
+              "manifest_sha256": "d476596fa2945de417d0de0dcfbe428c193a913f47d969562590bf468d4b14e7"
+            },
+            "full_minus_sample_rss_bytes": 405536768
+          },
+          "budgets": {
+            "fresh_profile_launch_p95_10s": true,
+            "same_profile_launch_p95_5s": false,
+            "fresh_profile_sidecar_dataset_p95_8s": true,
+            "same_profile_sidecar_dataset_p95_4s": false,
+            "aggregate_idle_rss_500MiB": false
+          },
+          "result": "BUDGET_REVIEW_REQUIRED"
+        },
+        "rf": {
+          "source_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "source_dirty": false,
+          "reference": {
+            "platform": "linux",
+            "architecture": "x64",
+            "kernel": "7.0.0-1020-azure",
+            "cpu": "AMD EPYC 7763 64-Core Processor",
+            "logical_cpus": 4,
+            "memory_bytes": 16760320000,
+            "node": "v24.22.3",
+            "viewport": {
+              "width": 1440,
+              "height": 900,
+              "device_pixel_ratio": 1
+            },
+            "work_area": {
+              "x": 0,
+              "y": 0,
+              "width": 1600,
+              "height": 1200
+            },
+            "electron": "44.11.6"
+          },
+          "comparisons": [
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 171.59999999997672,
+              "standalone_ms": 74.84347600000001
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 1,
+              "native_ms": 74.20000000006985,
+              "standalone_ms": 108.82280799999899
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 2,
+              "native_ms": 70.5,
+              "standalone_ms": 55.542356000001746
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 3,
+              "native_ms": 66.79999999993015,
+              "standalone_ms": 41.18970900000022
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 4,
+              "native_ms": 67.90000000002328,
+              "standalone_ms": 40.66608399999859
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 5,
+              "native_ms": 61.40000000002328,
+              "standalone_ms": 43.90108599999985
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 6,
+              "native_ms": 113.19999999995343,
+              "standalone_ms": 41.027242000000115
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 7,
+              "native_ms": 58.59999999997672,
+              "standalone_ms": 41.16539200000079
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 8,
+              "native_ms": 57.699999999953434,
+              "standalone_ms": 40.258169000000635
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 9,
+              "native_ms": 69,
+              "standalone_ms": 71.29236899999887
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 10,
+              "native_ms": 79.5,
+              "standalone_ms": 34.43936500000018
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 11,
+              "native_ms": 56.09999999997672,
+              "standalone_ms": 43.24546999999984
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 12,
+              "native_ms": 56.199999999953434,
+              "standalone_ms": 34.869134000000486
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 13,
+              "native_ms": 58.59999999997672,
+              "standalone_ms": 34.87446900000032
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 14,
+              "native_ms": 133.90000000002328,
+              "standalone_ms": 33.08706700000039
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 15,
+              "native_ms": 67.5,
+              "standalone_ms": 35.16467499999999
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 16,
+              "native_ms": 55.40000000002328,
+              "standalone_ms": 36.2878610000007
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 17,
+              "native_ms": 70.90000000002328,
+              "standalone_ms": 36.54912200000035
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 18,
+              "native_ms": 97.69999999995343,
+              "standalone_ms": 67.6170689999999
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 19,
+              "native_ms": 56.5,
+              "standalone_ms": 34.820582000000286
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 20,
+              "native_ms": 73.40000000002328,
+              "standalone_ms": 39.78048000000126
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 1004.8000000000466,
+              "standalone_ms": 930.731323
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 1,
+              "native_ms": 930.2999999999302,
+              "standalone_ms": 973.5594229999988
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 2,
+              "native_ms": 975.1000000000931,
+              "standalone_ms": 950.0748230000027
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 3,
+              "native_ms": 934.9000000000233,
+              "standalone_ms": 945.0188869999984
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 4,
+              "native_ms": 973.7000000000698,
+              "standalone_ms": 1000.3989090000105
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 5,
+              "native_ms": 971.6999999999534,
+              "standalone_ms": 974.0609070000064
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 6,
+              "native_ms": 935.1999999999534,
+              "standalone_ms": 938.3561169999884
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 7,
+              "native_ms": 934.2000000000698,
+              "standalone_ms": 984.0216260000016
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 8,
+              "native_ms": 1000,
+              "standalone_ms": 928.7698479999963
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 9,
+              "native_ms": 944.1999999999534,
+              "standalone_ms": 992.7582199999888
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 10,
+              "native_ms": 983.7000000000698,
+              "standalone_ms": 922.9920050000073
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 11,
+              "native_ms": 949,
+              "standalone_ms": 977.9477299999999
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 12,
+              "native_ms": 942.0999999999767,
+              "standalone_ms": 943.0112240000017
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 13,
+              "native_ms": 993.5999999999767,
+              "standalone_ms": 982.1539789999952
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 14,
+              "native_ms": 924.7999999999302,
+              "standalone_ms": 931.0560960000003
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 15,
+              "native_ms": 962.7000000000698,
+              "standalone_ms": 967.9475800000073
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 16,
+              "native_ms": 925,
+              "standalone_ms": 930.2431249999936
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 17,
+              "native_ms": 991.1999999999534,
+              "standalone_ms": 981.0736729999917
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 18,
+              "native_ms": 922.4000000000233,
+              "standalone_ms": 925.6343829999969
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 19,
+              "native_ms": 975.3000000000466,
+              "standalone_ms": 978.8041320000193
+            },
+            {
+              "endpoint": "/api/evaluate-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "standalone_response_sha256": "83ad0ccd1b61298b4bf3a77dbea9c0859239186ecc9da8aa2ce32da00a230166",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 20,
+              "native_ms": 978.6999999999534,
+              "standalone_ms": 968.2392279999913
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 17874.699999999953,
+              "standalone_ms": 17909.451583000016
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 1,
+              "native_ms": 17859.800000000047,
+              "standalone_ms": 17951.157827999996
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 2,
+              "native_ms": 17929.59999999986,
+              "standalone_ms": 17990.837550000026
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 3,
+              "native_ms": 17885.899999999907,
+              "standalone_ms": 18004.318656000018
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 4,
+              "native_ms": 17838.90000000014,
+              "standalone_ms": 17924.391474000004
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 5,
+              "native_ms": 17866.5,
+              "standalone_ms": 17911.58888200001
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 6,
+              "native_ms": 17783.800000000047,
+              "standalone_ms": 17933.31310000003
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 7,
+              "native_ms": 17855.300000000047,
+              "standalone_ms": 17941.878252999973
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 8,
+              "native_ms": 17875.399999999907,
+              "standalone_ms": 17915.302657000022
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 9,
+              "native_ms": 17854,
+              "standalone_ms": 17996.46499800001
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 10,
+              "native_ms": 17969,
+              "standalone_ms": 17992.43250699999
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 11,
+              "native_ms": 17906.5,
+              "standalone_ms": 17912.98416600004
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 12,
+              "native_ms": 17842.5,
+              "standalone_ms": 17989.391339999973
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 13,
+              "native_ms": 17902.90000000014,
+              "standalone_ms": 17999.69027400005
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 14,
+              "native_ms": 17801.300000000047,
+              "standalone_ms": 17888.174537000014
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 15,
+              "native_ms": 17814.5,
+              "standalone_ms": 17924.963075999985
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 16,
+              "native_ms": 17853.800000000047,
+              "standalone_ms": 17921.490906999912
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 17,
+              "native_ms": 17921.40000000014,
+              "standalone_ms": 17937.489835000015
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 18,
+              "native_ms": 17902.199999999953,
+              "standalone_ms": 17951.588449999923
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 19,
+              "native_ms": 17907.899999999907,
+              "standalone_ms": 17909.676246000105
+            },
+            {
+              "endpoint": "/api/optimize-network",
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273",
+              "native_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "standalone_response_sha256": "0a9eb87eaef6fb928b3240d4d1e86e87aee7bb6171aa1586aad2e94ff7fbc147",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 20,
+              "native_ms": 17879.699999999953,
+              "standalone_ms": 17919.277691000025
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "1668a52bc4cd4e4a33a24fc07663ca35d55b9adf4f3414bd6c44747ef0a20626",
+              "native_response_sha256": "59583f9c7f25d781ad257bf01fec42352bcef04c0ba954be56e5922496d27c7b",
+              "standalone_response_sha256": "59583f9c7f25d781ad257bf01fec42352bcef04c0ba954be56e5922496d27c7b",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 141.5,
+              "standalone_ms": 61.896025000023656
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "5ca3d11655bfb3d70b5b35337b5af564d70584f2e40955c1268eba992475313a",
+              "native_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "standalone_response_sha256": "30e29a2c1fe02f5f2b4161e49f7e97d54fc32d098e897fadd6dd61bd763b6b18",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 77.30000000004657,
+              "standalone_ms": 37.487085000029765
+            },
+            {
+              "endpoint": "/api/simulate",
+              "request_sha256": "502173b668fc49ff774e1d65c6c69fc14b438516c76b24e1cf105aaba50e7ecc",
+              "native_response_sha256": "89047f7f50df6056b54eae62edd63edbfa127406e8a45711f27e9d6e6769ebfe",
+              "standalone_response_sha256": "89047f7f50df6056b54eae62edd63edbfa127406e8a45711f27e9d6e6769ebfe",
+              "status": 200,
+              "exact_json_equal": true,
+              "index": 0,
+              "native_ms": 27.299999999813735,
+              "standalone_ms": 21.14205700007733
+            }
+          ],
+          "timings": {
+            "/api/simulate": {
+              "native_ms": {
+                "samples": [
+                  74.20000000006985,
+                  70.5,
+                  66.79999999993015,
+                  67.90000000002328,
+                  61.40000000002328,
+                  113.19999999995343,
+                  58.59999999997672,
+                  57.699999999953434,
+                  69,
+                  79.5,
+                  56.09999999997672,
+                  56.199999999953434,
+                  58.59999999997672,
+                  133.90000000002328,
+                  67.5,
+                  55.40000000002328,
+                  70.90000000002328,
+                  97.69999999995343,
+                  56.5,
+                  73.40000000002328
+                ],
+                "median": 67.70000000001164,
+                "p95": 113.19999999995343,
+                "max": 133.90000000002328
+              },
+              "standalone_ms": {
+                "samples": [
+                  108.82280799999899,
+                  55.542356000001746,
+                  41.18970900000022,
+                  40.66608399999859,
+                  43.90108599999985,
+                  41.027242000000115,
+                  41.16539200000079,
+                  40.258169000000635,
+                  71.29236899999887,
+                  34.43936500000018,
+                  43.24546999999984,
+                  34.869134000000486,
+                  34.87446900000032,
+                  33.08706700000039,
+                  35.16467499999999,
+                  36.2878610000007,
+                  36.54912200000035,
+                  67.6170689999999,
+                  34.820582000000286,
+                  39.78048000000126
+                ],
+                "median": 40.46212649999961,
+                "p95": 71.29236899999887,
+                "max": 108.82280799999899
+              },
+              "absolute_median_difference_fraction": 0.6731695997246285,
+              "within_5_percent": false
+            },
+            "/api/evaluate-network": {
+              "native_ms": {
+                "samples": [
+                  930.2999999999302,
+                  975.1000000000931,
+                  934.9000000000233,
+                  973.7000000000698,
+                  971.6999999999534,
+                  935.1999999999534,
+                  934.2000000000698,
+                  1000,
+                  944.1999999999534,
+                  983.7000000000698,
+                  949,
+                  942.0999999999767,
+                  993.5999999999767,
+                  924.7999999999302,
+                  962.7000000000698,
+                  925,
+                  991.1999999999534,
+                  922.4000000000233,
+                  975.3000000000466,
+                  978.6999999999534
+                ],
+                "median": 955.8500000000349,
+                "p95": 993.5999999999767,
+                "max": 1000
+              },
+              "standalone_ms": {
+                "samples": [
+                  973.5594229999988,
+                  950.0748230000027,
+                  945.0188869999984,
+                  1000.3989090000105,
+                  974.0609070000064,
+                  938.3561169999884,
+                  984.0216260000016,
+                  928.7698479999963,
+                  992.7582199999888,
+                  922.9920050000073,
+                  977.9477299999999,
+                  943.0112240000017,
+                  982.1539789999952,
+                  931.0560960000003,
+                  967.9475800000073,
+                  930.2431249999936,
+                  981.0736729999917,
+                  925.6343829999969,
+                  978.8041320000193,
+                  968.2392279999913
+                ],
+                "median": 968.0934039999993,
+                "p95": 992.7582199999888,
+                "max": 1000.3989090000105
+              },
+              "absolute_median_difference_fraction": 0.012646924304387075,
+              "within_5_percent": true
+            },
+            "/api/optimize-network": {
+              "native_ms": {
+                "samples": [
+                  17859.800000000047,
+                  17929.59999999986,
+                  17885.899999999907,
+                  17838.90000000014,
+                  17866.5,
+                  17783.800000000047,
+                  17855.300000000047,
+                  17875.399999999907,
+                  17854,
+                  17969,
+                  17906.5,
+                  17842.5,
+                  17902.90000000014,
+                  17801.300000000047,
+                  17814.5,
+                  17853.800000000047,
+                  17921.40000000014,
+                  17902.199999999953,
+                  17907.899999999907,
+                  17879.699999999953
+                ],
+                "median": 17870.949999999953,
+                "p95": 17929.59999999986,
+                "max": 17969
+              },
+              "standalone_ms": {
+                "samples": [
+                  17951.157827999996,
+                  17990.837550000026,
+                  18004.318656000018,
+                  17924.391474000004,
+                  17911.58888200001,
+                  17933.31310000003,
+                  17941.878252999973,
+                  17915.302657000022,
+                  17996.46499800001,
+                  17992.43250699999,
+                  17912.98416600004,
+                  17989.391339999973,
+                  17999.69027400005,
+                  17888.174537000014,
+                  17924.963075999985,
+                  17921.490906999912,
+                  17937.489835000015,
+                  17951.588449999923,
+                  17909.676246000105,
+                  17919.277691000025
+                ],
+                "median": 17935.40146750002,
+                "p95": 17999.69027400005,
+                "max": 18004.318656000018
+              },
+              "absolute_median_difference_fraction": 0.0035935335831125403,
+              "within_5_percent": true
+            }
+          },
+          "ui": {
+            "Evaluate Network": true,
+            "Optimize Network": true
+          },
+          "admission_waits": [
+            {
+              "transport": "standalone",
+              "endpoint": "/api/simulate",
+              "milliseconds": 54972
+            },
+            {
+              "transport": "native",
+              "endpoint": "/api/evaluate-network",
+              "milliseconds": 24999
+            }
+          ],
+          "sampling": {
+            "warmup_pairs_per_endpoint": 1,
+            "timed_pairs_per_endpoint": 20,
+            "transport_order": "alternating; sequential RF requests"
+          },
+          "resource_build_commit": "93058ab1acdd08b4d9f316c8f6e155fb3a84b7d4",
+          "binary_sha256": "c84525f716f7c6344997e8fd171044977f5e3543f7411ff4a14d0b107a3a89d4",
+          "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "metadata_exact_equal": true,
+          "dataset": {
+            "id": "ankara-open-planning",
+            "version": "2026.07",
+            "hashes": {
+              "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+              "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+            }
+          },
+          "capabilities": [
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/analyze-sector",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/analyze-sector",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/analyze-sector",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/simulate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/simulate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/simulate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/coverage-surface",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/coverage-surface",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/coverage-surface",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/optimize-azimuth",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/optimize-azimuth",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/optimize-azimuth",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/optimize-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/optimize-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/optimize-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/evaluate-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/evaluate-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/evaluate-network",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/coverage-gaps",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/coverage-gaps",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/coverage-gaps",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/explain-network-cell",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/explain-network-cell",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/explain-network-cell",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/recommend-sites",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/recommend-sites",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/recommend-sites",
+              "status": "unsupported",
+              "reason": "unsupported_endpoint",
+              "note": "endpoint validation deliberately excludes this technology"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/path-profile",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/path-profile",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/path-profile",
+              "status": "research_only",
+              "reason": "research_profile_only",
+              "note": "endpoint is available only as the existing research/planning profile"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/interference",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/interference",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/interference",
+              "status": "unsupported",
+              "reason": "unsupported_endpoint",
+              "note": "endpoint validation deliberately excludes this technology"
+            },
+            {
+              "technology": "4g",
+              "frequency_ghz": 2.6,
+              "endpoint": "/api/measurements/evaluate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "5g",
+              "frequency_ghz": 28,
+              "endpoint": "/api/measurements/evaluate",
+              "status": "supported",
+              "reason": "accepted_by_current_validation",
+              "note": "current deterministic engine accepts the technology at this endpoint"
+            },
+            {
+              "technology": "6g",
+              "frequency_ghz": 140,
+              "endpoint": "/api/measurements/evaluate",
+              "status": "unsupported",
+              "reason": "unsupported_endpoint",
+              "note": "endpoint validation deliberately excludes this technology"
+            }
+          ],
+          "fixture": {
+            "cell_ids": [
+              "LTE-35877",
+              "LTE-1221413",
+              "LTE-1221389",
+              "LTE-1221409",
+              "LTE-322850",
+              "LTE-322848",
+              "LTE-748049",
+              "LTE-322828"
+            ],
+            "selection": "Eight dataset towers nearest 32.85,39.92 by squared geographic distance, then ID; defaults unchanged",
+            "settings": {
+              "frequencyGHz": 28,
+              "propagationModelID": "urban_short_range",
+              "txPowerDbm": 30,
+              "rayCount": 120,
+              "radiusMeters": 400,
+              "azimuthDeg": 90,
+              "beamWidthDeg": 120,
+              "interferenceBandwidthMHz": 100,
+              "cellLoadPct": 70,
+              "reuseFactor": 1,
+              "noiseFigureDb": 7,
+              "sampleSpacingMeters": 40,
+              "calibrationOffsetDb": 0
+            },
+            "optimization": {
+              "objectives": [
+                {
+                  "id": "demand",
+                  "weight": 50
+                },
+                {
+                  "id": "residential",
+                  "weight": 50
+                },
+                {
+                  "id": "coverage",
+                  "weight": 50
+                },
+                {
+                  "id": "overlap",
+                  "weight": 50
+                },
+                {
+                  "id": "radio_quality",
+                  "weight": 0
+                }
+              ],
+              "constraints": {}
+            },
+            "network_request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+          },
+          "technology_simulation_parity": true,
+          "map": {
+            "method": "20 real pointer pan gestures with all eight result-ray layers; animation-frame cadence is a render-scheduling proxy, not a physical-display presentation count; event timestamp to second animation frame is a presentation-latency proxy, not INP",
+            "frames": 286,
+            "elapsed_ms": 5066.434000000008,
+            "observed_fps": 56.252583177832676,
+            "frame_gap_ms": {
+              "samples": [
+                16.63400000007823,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.599999999976717,
+                33.40000000002328,
+                16.599999999976717,
+                16.800000000046566,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.800000000046566,
+                16.599999999976717,
+                16.70000000006985,
+                33.29999999993015,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.70000000006985,
+                33.29999999993015,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                33.40000000002328,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.800000000046566,
+                16.599999999976717,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.800000000046566,
+                33.29999999993015,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.70000000006985,
+                33.29999999993015,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                33.300000000046566,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                33.300000000046566,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                33.300000000046566,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                33.300000000046566,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.599999999976717,
+                16.800000000046566,
+                16.599999999976717,
+                16.699999999953434,
+                33.300000000046566,
+                16.599999999976717,
+                16.800000000046566,
+                16.699999999953434,
+                16.599999999976717,
+                16.600000000093132,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                33.300000000046566,
+                16.599999999976717,
+                16.800000000046566,
+                16.5,
+                16.79999999993015,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                16.70000000006985,
+                16.5,
+                16.79999999993015,
+                16.600000000093132,
+                16.699999999953434,
+                16.699999999953434,
+                33.300000000046566,
+                16.599999999976717,
+                16.800000000046566,
+                16.599999999976717,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                33.40000000002328,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                33.300000000046566,
+                16.79999999993015,
+                16.5,
+                16.800000000046566,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.599999999976717,
+                16.800000000046566,
+                16.599999999976717,
+                33.300000000046566,
+                16.79999999993015,
+                16.5,
+                16.70000000006985,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                33.40000000002328,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.699999999953434,
+                16.600000000093132,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                33.300000000046566,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                33.300000000046566,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434,
+                16.70000000006985,
+                16.699999999953434,
+                16.599999999976717,
+                16.70000000006985,
+                16.599999999976717,
+                16.699999999953434
+              ],
+              "median": 16.699999999953434,
+              "p95": 33.300000000046566,
+              "max": 33.40000000002328
+            },
+            "input_to_second_frame_ms": {
+              "samples": [
+                27.300000000046566,
+                43.09999999997672,
+                46.20000000006985,
+                45.90000000002328,
+                46.59999999997672,
+                45.59999999997672,
+                46.70000000006985,
+                45.699999999953434,
+                45.9000000001397,
+                46.300000000046566,
+                46.5,
+                47,
+                46.300000000046566,
+                46.800000000046566,
+                46.60000000009313,
+                46.70000000006985,
+                46.500000000116415,
+                46.800000000046566,
+                46.40000000002328,
+                46.90000000002328
+              ],
+              "median": 46.45000000001164,
+              "p95": 46.90000000002328,
+              "max": 47
+            },
+            "overlay_paths": 0,
+            "rays_on_canvas": [
+              {
+                "width": 1622,
+                "height": 1008,
+                "painted_pixels": 41811,
+                "sha256": "e2eee57d3d0ca4679bca0d5a02e661ba4c757307e482d27ead64ac8ac2c6ef44"
+              }
+            ],
+            "rays_off_canvas": [
+              {
+                "width": 1622,
+                "height": 1008,
+                "painted_pixels": 3621,
+                "sha256": "9056d57f1089519b64cd104d8eb0e5ce9d2f1888acb7a15660b484365f24e0f4"
+              }
+            ],
+            "ray_drawing_verified_after_timing": true
+          },
+          "post_rf_process_tree": {
+            "processes": [
+              {
+                "pid": 11106,
+                "parent_pid": 10957,
+                "rss_bytes": 228302848,
+                "executable": "electron",
+                "pss_bytes": 137175040
+              },
+              {
+                "pid": 11109,
+                "parent_pid": 11106,
+                "rss_bytes": 74850304,
+                "executable": "electron",
+                "pss_bytes": 17821696
+              },
+              {
+                "pid": 11110,
+                "parent_pid": 11106,
+                "rss_bytes": 75206656,
+                "executable": "electron",
+                "pss_bytes": 16055296
+              },
+              {
+                "pid": 11112,
+                "parent_pid": 11110,
+                "rss_bytes": 17096704,
+                "executable": "electron",
+                "pss_bytes": 4732928
+              },
+              {
+                "pid": 11139,
+                "parent_pid": 11109,
+                "rss_bytes": 180019200,
+                "executable": "electron",
+                "pss_bytes": 109120512
+              },
+              {
+                "pid": 11141,
+                "parent_pid": 11106,
+                "rss_bytes": 102522880,
+                "executable": "electron",
+                "pss_bytes": 33640448
+              },
+              {
+                "pid": 11150,
+                "parent_pid": 11112,
+                "rss_bytes": 686428160,
+                "executable": "electron",
+                "pss_bytes": 600904704
+              },
+              {
+                "pid": 11178,
+                "parent_pid": 11106,
+                "rss_bytes": 684126208,
+                "executable": "atom-api",
+                "pss_bytes": 676575232
+              }
+            ],
+            "rss_bytes": 2048552960,
+            "pss_bytes": 1596025856
+          },
+          "budgets": {
+            "rf_medians_within_5_percent": false,
+            "eight_cell_map_30fps": true,
+            "input_p95_100ms": true
+          },
+          "result": "BUDGET_REVIEW_REQUIRED"
+        }
+      }
+    }
   }
 }

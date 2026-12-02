@@ -2637,6 +2637,10 @@
     "docs/assets/container-alpine-security-inputs.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Frozen baseline OS scan and digest-verified repository/image inputs, separate clean local ARM64 healthy-image/scanner receipts and exact-source successful Ubuntu amd64 container-security job; overall Quality and external release gates remain separate."
+    },
+    "docs/assets/desktop-packaged-network-corrected-ci.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact clean 2773966 corrected-source ARM/Intel production-package networks and installed X11/native Wayland upgrade/persistence receipts. Original geometry/lifecycle failures, SDK budgets and external release gates remain separate."
     }
   }
 }

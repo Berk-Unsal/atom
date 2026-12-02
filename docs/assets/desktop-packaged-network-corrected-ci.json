@@ -1,0 +1,3352 @@
+{
+  "recorded": "2026-12-02",
+  "head_and_execution_commit": "277396635c6e1f47374266397742aff75c2b349f",
+  "scope": "Separate manual workflows on the exact clean visible-window sizing source. Actual ARM/Intel package networks and installed X11/native Wayland pass; original failures and SDK performance results remain separate. Metadata/receipts only, without Project/report files, app/data archives or raw RF response bodies.",
+  "runs": {
+    "macos": 46847137718,
+    "installed_linux": 46847132374
+  },
+  "artifacts": {
+    "macos_arm": 15587183316,
+    "macos_intel": 15586729741,
+    "installed_x11": 15586559007,
+    "installed_wayland": 15585649883
+  },
+  "macos": {
+    "arm": {
+      "packaged": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3",
+          "electron": "44.11.6"
+        },
+        "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "qualification": true,
+        "package": {
+          "schema": 1,
+          "version": "0.13.1",
+          "commit": "277396635c6e1f47374266397742aff75c2b349f",
+          "source_dirty": false,
+          "platform": "darwin",
+          "arch": "arm64",
+          "shell": "electron",
+          "shell_version": "44.11.6",
+          "bundle_id": "io.github.berk-unsal.atom",
+          "trust": "internal-unsigned",
+          "public_distribution": false,
+          "data_redistribution_approved": false,
+          "binary_upload_permitted": false,
+          "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "data_layer_sha256": {
+            "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+            "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+          },
+          "notices_complete": true,
+          "sbom_sha256": "9f9c20792779715aa0f6dda2f3672dd388cedb9e8df9181528f0a2466be4d134",
+          "license_index_sha256": "e6ce00888266622c5761cd328127eaeaafa6b1a5d3e2a67cb47c65666f7a5c51",
+          "file_manifest_sha256": "13d5f26faec754dc9f4daabb49e1b030bd85109a68c76547b36cb47567ecd4d8",
+          "unpacked_bytes": 464335641,
+          "native_architectures": {
+            "Contents/Frameworks/A.T.O.M Helper (GPU).app/Contents/MacOS/A.T.O.M Helper (GPU)": "arm64",
+            "Contents/Frameworks/A.T.O.M Helper (Plugin).app/Contents/MacOS/A.T.O.M Helper (Plugin)": "arm64",
+            "Contents/Frameworks/A.T.O.M Helper (Renderer).app/Contents/MacOS/A.T.O.M Helper (Renderer)": "arm64",
+            "Contents/Frameworks/A.T.O.M Helper.app/Contents/MacOS/A.T.O.M Helper": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib": "arm64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib": "arm64",
+            "Contents/Frameworks/Mantle.framework/Versions/A/Mantle": "arm64",
+            "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC": "arm64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt": "arm64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel": "arm64",
+            "Contents/MacOS/atom-desktop": "arm64",
+            "Contents/Resources/atom-api": "arm64"
+          },
+          "artifacts": [
+            {
+              "file": "atom-0.13.1-darwin-arm64-internal-unsigned.zip",
+              "bytes": 154063219,
+              "sha256": "29157ebba7f59f2d44fb82d3d014e199fe6573b3fda8216a6308e5126482d729"
+            },
+            {
+              "file": "atom-0.13.1-darwin-arm64-internal-unsigned.dmg",
+              "bytes": 171873365,
+              "sha256": "8c6ed6c25671ca950312a7a7f712a982e06f1f04430032df1c2d1b3bbfd836dc"
+            }
+          ],
+          "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+        },
+        "api_responses": [
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          }
+        ],
+        "renderer_errors": [],
+        "readonly_relocated_production_bundle_launched": true,
+        "installed_root_owned_bundle_launched": false,
+        "display_session": null,
+        "pdf": {
+          "bytes": 639437,
+          "sha256": "82829cbe4ef620595f37175983d01b099cf72e08a2429e739da36ad49eb832a3"
+        },
+        "restored_project_differences": [],
+        "network": {
+          "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+          "phase": "relaunch",
+          "rf_posts": [
+            "/api/evaluate-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/optimize-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate"
+          ],
+          "endpoints": {
+            "/api/evaluate-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            },
+            "/api/optimize-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            }
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cell_ids": [
+            "LTE-35877",
+            "LTE-1221413",
+            "LTE-1221389",
+            "LTE-1221409",
+            "LTE-322850",
+            "LTE-322848",
+            "LTE-748049",
+            "LTE-322828"
+          ],
+          "import_created_independent_project_with_same_cell_inputs": true,
+          "rays_on_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 41735,
+              "sha256": "4c88af9ced19f259ae750f09bfd62090aecdedb263621bfdf196fafde81f76eb"
+            }
+          ],
+          "rays_off_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 3531,
+              "sha256": "15325d5d3907836bc4168fed03312e712eae7cda8ea46da835bc51eca0e087e7"
+            }
+          ],
+          "same_runtime_generation": true,
+          "saved_version_retains_network_result": true,
+          "saved_project": {
+            "bytes": 4447978,
+            "sha256": "7eb3ccc1ea09343f58f880de4b6ca1abb5d7d5c9d95189b1cfd1b237ddbd2082"
+          },
+          "relaunch_preserved_project_and_file_without_rf": true,
+          "ordinary_quit_and_owned_cleanup": true,
+          "result": "PASS"
+        },
+        "relaunch_preserved_version_file_association_and_profile": true,
+        "bundle_bytes_and_links_unchanged": true,
+        "owned_processes_exited": true,
+        "result": "PASS"
+      },
+      "files": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3"
+        },
+        "scope": "Read-only relocated production app on disposable hosted macOS, actual System Events Open/Save/Cancel widgets, private native HOME and exact retained file/PDF checks. Not clean minimum-OS or signed/quarantined qualification.",
+        "dialogs": [
+          {
+            "pid": 21104,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Export project copy",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 486,
+                "width": 460,
+                "height": 180
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 472,
+                "width": 460,
+                "height": 208
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 458,
+                "width": 460,
+                "height": 236
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "cancel-open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 444,
+                "width": 460,
+                "height": 264
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 400,
+                "y": 352,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1107,
+                  "y": 759,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 430,
+                "width": 460,
+                "height": 292
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 570,
+                "y": 416,
+                "width": 460,
+                "height": 320
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 21104,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 585,
+                "y": 508,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 922,
+                  "y": 602,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "last_association_observation": {
+          "associated": true,
+          "clean": true,
+          "lexical_path_matches": false,
+          "normalized_filename_matches": true,
+          "file_identity_matches": true,
+          "parent_identity_matches": true,
+          "valid": true
+        },
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "20a86707afdafb97953bcc129338a18014bb6a6695c71a73e6a510140e464a12",
+          "path_characters": 162
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "5e4633fa4074da89401fd3c01b622c6c9f37bb42784c4fca939c357271c5f349"
+        },
+        "pdf": {
+          "bytes": 643983,
+          "sha256": "794636e0e95014c68ef2866c0ca2830e2ebc4202669876aec56adb712c10318a"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "file_status_before_quit": [
+          {
+            "id": "project-b0ec961b-120a-493b-bde1-dc534925c595",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-2cb364a7-04aa-4c9f-ba93-d349e0e5081e",
+            "path": "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/atom-macos-files-Lpfp08/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-7e617414-23fd-4865-bbd9-16b791f62b11",
+            "path": "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/atom-macos-files-Lpfp08/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "print": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "24.6.0",
+          "cpu": "Apple M1 (Virtual)",
+          "logical_cpus": 3,
+          "memory_bytes": 7516192768,
+          "node": "v24.22.3"
+        },
+        "scope": "Actual production packaged macOS app, System Events native Print widgets and owned loopback IPP print-to-file queue on disposable CI. Not physical printer, signed/quarantined or clean minimum-OS acceptance.",
+        "dialogs": [
+          {
+            "pid": 19848,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "cancel",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 534,
+                "y": 430,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 892,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 974,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 869,
+                  "y": 490,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          },
+          {
+            "pid": 19848,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "print",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 534,
+                "y": 430,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 892,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 974,
+                  "y": 881,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 869,
+                  "y": 490,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "printer_server": {
+          "executable": "/usr/bin/ippeveprinter",
+          "loopback_only": true,
+          "pid": 19617
+        },
+        "printer": {
+          "name": "AtomQualification",
+          "enumerated_by_production_app": true,
+          "system_default": true
+        },
+        "real_print_cancel_preserved_retained_bytes_and_empty_queue": true,
+        "printed_text": {
+          "characters": 23735,
+          "sha256": "62064b1f5ab3fa30fe19dba761e89c76f47c085f72ff0138c499e5761332c18c",
+          "project_label_recovered": true,
+          "run_label_recovered": true
+        },
+        "printed_visual": {
+          "characters": 902,
+          "sha256": "c0f338113ae14481f194751fc54ab5ca6b9f72e4a61ada6f91f2cbff290aacee",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        },
+        "completed_job": {
+          "bytes": 554664,
+          "sha256": "032b137ba2f2f986f803e02f12fdf10903c12cce3eadb51c4ca35d5639ade6a7",
+          "completed_jobs": 1,
+          "rendered_project_and_run_labels": true
+        },
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      }
+    },
+    "intel": {
+      "packaged": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0",
+          "electron": "44.11.6"
+        },
+        "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "qualification": true,
+        "package": {
+          "schema": 1,
+          "version": "0.13.1",
+          "commit": "277396635c6e1f47374266397742aff75c2b349f",
+          "source_dirty": false,
+          "platform": "darwin",
+          "arch": "x64",
+          "shell": "electron",
+          "shell_version": "44.11.6",
+          "bundle_id": "io.github.berk-unsal.atom",
+          "trust": "internal-unsigned",
+          "public_distribution": false,
+          "data_redistribution_approved": false,
+          "binary_upload_permitted": false,
+          "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "data_layer_sha256": {
+            "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+            "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+          },
+          "notices_complete": true,
+          "sbom_sha256": "70c332e5391e926a784eb347d9eb982d566a167b8d9f0fc90653b2fb4ccd3aed",
+          "license_index_sha256": "bea545e03a3e95419d3d3c3a52030efed6bdb3855cc961bdac17bcc866128c7e",
+          "file_manifest_sha256": "e84c86335fa29d4548ba5a5acc0360f71f2f583cf5bc04cec22bd0555f274bd0",
+          "unpacked_bytes": 469950997,
+          "native_architectures": {
+            "Contents/Frameworks/A.T.O.M Helper (GPU).app/Contents/MacOS/A.T.O.M Helper (GPU)": "x86_64",
+            "Contents/Frameworks/A.T.O.M Helper (Plugin).app/Contents/MacOS/A.T.O.M Helper (Plugin)": "x86_64",
+            "Contents/Frameworks/A.T.O.M Helper (Renderer).app/Contents/MacOS/A.T.O.M Helper (Renderer)": "x86_64",
+            "Contents/Frameworks/A.T.O.M Helper.app/Contents/MacOS/A.T.O.M Helper": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib": "x86_64",
+            "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib": "x86_64",
+            "Contents/Frameworks/Mantle.framework/Versions/A/Mantle": "x86_64",
+            "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC": "x86_64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt": "x86_64",
+            "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel": "x86_64",
+            "Contents/MacOS/atom-desktop": "x86_64",
+            "Contents/Resources/atom-api": "x86_64"
+          },
+          "artifacts": [
+            {
+              "file": "atom-0.13.1-darwin-x64-internal-unsigned.zip",
+              "bytes": 159127980,
+              "sha256": "93b31654496a1a885a43e84ebf6f30c4fb4b9d5ea12c9da208d59c033e6469b7"
+            },
+            {
+              "file": "atom-0.13.1-darwin-x64-internal-unsigned.dmg",
+              "bytes": 178208533,
+              "sha256": "ad2381eff69300ba57aaf35d06cdbc2011d343240465e4a7a669be0c3bc4228c"
+            }
+          ],
+          "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+        },
+        "api_responses": [
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          }
+        ],
+        "renderer_errors": [],
+        "readonly_relocated_production_bundle_launched": true,
+        "installed_root_owned_bundle_launched": false,
+        "display_session": null,
+        "pdf": {
+          "bytes": 639643,
+          "sha256": "e602a0521a98519ed5c14c48cbd63f1b4f3712b3523fa6aebc07a2305bbb7964"
+        },
+        "restored_project_differences": [],
+        "network": {
+          "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+          "phase": "relaunch",
+          "rf_posts": [
+            "/api/evaluate-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/optimize-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate"
+          ],
+          "endpoints": {
+            "/api/evaluate-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            },
+            "/api/optimize-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            }
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cell_ids": [
+            "LTE-35877",
+            "LTE-1221413",
+            "LTE-1221389",
+            "LTE-1221409",
+            "LTE-322850",
+            "LTE-322848",
+            "LTE-748049",
+            "LTE-322828"
+          ],
+          "import_created_independent_project_with_same_cell_inputs": true,
+          "rays_on_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 41811,
+              "sha256": "28dd729a1eacf903044c03d5631753e22144973e339318200ca7734ffe26c236"
+            }
+          ],
+          "rays_off_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 3621,
+              "sha256": "77b87d5cc13f6b8d3911d7b11545b9cd2e6aea2e1897985dac4002783f2502ea"
+            }
+          ],
+          "same_runtime_generation": true,
+          "saved_version_retains_network_result": true,
+          "saved_project": {
+            "bytes": 4446126,
+            "sha256": "856350f45448cf92b6f8b4f937e991fa244194eaeffc36c5ded2381da4d8eba1"
+          },
+          "relaunch_preserved_project_and_file_without_rf": true,
+          "ordinary_quit_and_owned_cleanup": true,
+          "result": "PASS"
+        },
+        "relaunch_preserved_version_file_association_and_profile": true,
+        "bundle_bytes_and_links_unchanged": true,
+        "owned_processes_exited": true,
+        "result": "PASS"
+      },
+      "files": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "scope": "Read-only relocated production app on disposable hosted macOS, actual System Events Open/Save/Cancel widgets, private native HOME and exact retained file/PDF checks. Not clean minimum-OS or signed/quarantined qualification.",
+        "dialogs": [
+          {
+            "pid": 22602,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Export project copy",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 420,
+                "width": 460,
+                "height": 180
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 406,
+                "width": 460,
+                "height": 208
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 392,
+                "width": 460,
+                "height": 236
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "cancel-open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "open",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Open A.T.O.M project",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": false
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 378,
+                "width": 460,
+                "height": 264
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 560,
+                "y": 286,
+                "width": 800,
+                "height": 448
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1267,
+                  "y": 693,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 364,
+                "width": 460,
+                "height": 292
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            },
+            "path_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 730,
+                "y": 350,
+                "width": 460,
+                "height": 320
+              },
+              "confirm": {
+                "method": "focused-native-path-field Return"
+              },
+              "field_role": "AXTextField"
+            },
+            "final_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          },
+          {
+            "pid": 22602,
+            "operation": "cancel-save",
+            "bundle_id": "io.github.berk-unsal.atom",
+            "title": "Save A.T.O.M report",
+            "native_widgets_only": true,
+            "method": "System Events actual native path/filename controls and AXPress; no dialog response replacement",
+            "initial_panel": {
+              "role": "AXSheet",
+              "frame": {
+                "x": 745,
+                "y": 442,
+                "width": 430,
+                "height": 135
+              },
+              "confirm": {
+                "role": "AXButton",
+                "frame": {
+                  "x": 1082,
+                  "y": 536,
+                  "width": 74,
+                  "height": 22
+                },
+                "enabled": true
+              },
+              "field_role": "AXTextField"
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "last_association_observation": {
+          "associated": true,
+          "clean": true,
+          "lexical_path_matches": false,
+          "normalized_filename_matches": true,
+          "file_identity_matches": true,
+          "parent_identity_matches": true,
+          "valid": true
+        },
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "00a8392b14fe95349c3eb00c4f6ae486c73a441450a4c4fa932c9d9564474ace",
+          "path_characters": 162
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "1a004b5a907ff6be04a2168831b115a1c6a1f1b5bb4149c1fa5102b45c9f4b2f"
+        },
+        "pdf": {
+          "bytes": 643993,
+          "sha256": "a4e37671a76df535468853576a0b6cbdefbea0274be97c3a7c73f2fcd94cbca5"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "file_status_before_quit": [
+          {
+            "id": "project-725e2771-1cbd-4368-bcad-8239264af39d",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-8b2a9203-3b24-4d3e-82d9-c19b9b4bf61b",
+            "path": "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/atom-macos-files-oeccU8/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-7ff97d88-7168-4be7-bc26-d9edc63be03b",
+            "path": "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/atom-macos-files-oeccU8/Native home — çığ spaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "print": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "scope": "Actual production packaged macOS app, System Events native Print widgets and owned loopback IPP print-to-file queue on disposable CI. Not physical printer, signed/quarantined or clean minimum-OS acceptance.",
+        "dialogs": [
+          {
+            "pid": 21009,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "cancel",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 694,
+                "y": 397,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1052,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1134,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 1029,
+                  "y": 457,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          },
+          {
+            "pid": 21009,
+            "bundle_id": "io.github.berk-unsal.atom",
+            "operation": "print",
+            "method": "System Events actual native AXPress; no print method or response replacement",
+            "native_widgets_only": true,
+            "panel": {
+              "role": "AXWindow",
+              "subrole": "AXDialog",
+              "frame": {
+                "x": 694,
+                "y": 397,
+                "width": 531,
+                "height": 492
+              }
+            },
+            "widgets": {
+              "cancel": {
+                "id": "3",
+                "role": "AXButton",
+                "name": "Cancel",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1052,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "print": {
+                "id": "4",
+                "role": "AXButton",
+                "name": "Print",
+                "value": null,
+                "enabled": true,
+                "frame": {
+                  "x": 1134,
+                  "y": 848,
+                  "width": 72,
+                  "height": 22
+                }
+              },
+              "queue": {
+                "id": "7",
+                "role": "AXPopUpButton",
+                "name": null,
+                "value": "AtomQualification",
+                "enabled": true,
+                "frame": {
+                  "x": 1029,
+                  "y": 457,
+                  "width": 164,
+                  "height": 22
+                }
+              }
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "printer_server": {
+          "executable": "/usr/bin/ippeveprinter",
+          "loopback_only": true,
+          "pid": 20951
+        },
+        "printer": {
+          "name": "AtomQualification",
+          "enumerated_by_production_app": true,
+          "system_default": true
+        },
+        "real_print_cancel_preserved_retained_bytes_and_empty_queue": true,
+        "printed_text": {
+          "characters": 23735,
+          "sha256": "26f9f58efd386921c9a036babc1e95fe4926aa2260948adb14ac19539dc80ee8",
+          "project_label_recovered": true,
+          "run_label_recovered": true
+        },
+        "printed_visual": {
+          "characters": 904,
+          "sha256": "cc9d41da3c1aacab71a7b8da5dfd29455d6b1b02257234517dc85b0864dde284",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        },
+        "completed_job": {
+          "bytes": 554654,
+          "sha256": "4a9cde6dbe89b699625f3042337b3dbdab845f98a99ae38cdff1b9af944b4bab",
+          "completed_jobs": 1,
+          "rendered_project_and_run_labels": true
+        },
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "readonly_bundle_unchanged": true,
+        "result": "PASS",
+        "cleanup_errors": []
+      },
+      "system_launch": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "darwin",
+          "architecture": "x64",
+          "kernel": "24.6.0",
+          "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 15032385536,
+          "node": "v24.19.0"
+        },
+        "resource_build_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "result": "PASS",
+        "secondLaunch": {
+          "method": "macos-nsworkspace",
+          "pid": 25359,
+          "executable_verified": true,
+          "second_instance_exited": true
+        },
+        "cleanViteWithoutDist": true,
+        "repeatedLaunchFocusedExistingHost": true,
+        "crashRequiredExplicitRecovery": true,
+        "generationRotated": true,
+        "canceledStoredHtmlPreservedBytesWithoutRendering": true,
+        "sameProfileRelaunchAfterHostDeath": true,
+        "missingSidecarKeptUsableWindow": true,
+        "abruptHostDeath": {
+          "childExited": true,
+          "listenerClosed": true,
+          "milliseconds": 91
+        }
+      }
+    }
+  },
+  "installed_linux": {
+    "x11": {
+      "packaged": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "linux",
+          "architecture": "x64",
+          "kernel": "7.0.0-1020-azure",
+          "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+          "logical_cpus": 4,
+          "memory_bytes": 16759279616,
+          "node": "v24.22.3",
+          "electron": "44.11.6"
+        },
+        "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "qualification": true,
+        "package": {
+          "schema": 1,
+          "version": "0.13.1",
+          "commit": "277396635c6e1f47374266397742aff75c2b349f",
+          "source_dirty": false,
+          "platform": "linux",
+          "arch": "x64",
+          "shell": "electron",
+          "shell_version": "44.11.6",
+          "bundle_id": "io.github.berk-unsal.atom",
+          "trust": "internal-unsigned",
+          "public_distribution": false,
+          "data_redistribution_approved": false,
+          "binary_upload_permitted": false,
+          "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "data_layer_sha256": {
+            "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+            "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+          },
+          "notices_complete": true,
+          "sbom_sha256": "af389cd9a195c8d728010ddfd17cb1c857e63f5385f8f901451398b6dc3e30e1",
+          "license_index_sha256": "03ecd8eb283fba77e81d2cc25a3aaed13f0a125f14e16ef0ad783ba90cb143cc",
+          "file_manifest_sha256": "bc726d163d01aca979984c8965abd674ed8a2686483e7f8b70e1094d3cbbb746",
+          "unpacked_bytes": 460661137,
+          "native_architectures": {
+            "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+            "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=ojYjHIKYY7tNypwZxMrK/XLk6Orr6_rgF1j2gpM1m/CyTjRqHuGVioU7uNGR6W/tjfxr0UGgEp21sYgsZYW, BuildID[sha1]=a15a66232f00a2c51c04027f3a8da5c53ad7df9e, with debug_info, not stripped"
+          },
+          "artifacts": [
+            {
+              "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+              "bytes": 149689031,
+              "sha256": "30f043982fddb50099d3cec34427abf906a84860b732d3bbf86656a1dc6e3508"
+            }
+          ],
+          "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+        },
+        "api_responses": [
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          }
+        ],
+        "renderer_errors": [],
+        "readonly_relocated_production_bundle_launched": false,
+        "installed_root_owned_bundle_launched": true,
+        "display_session": "x11",
+        "preserved_existing_version_for_its_new_run": "2ae09943-54cd-4c9d-b604-e5c575e9ebe9",
+        "pdf": {
+          "bytes": 361475,
+          "sha256": "89983472e472d9a09982e468c3e6bda088b923f3731c905068bfe19e137de33d"
+        },
+        "restored_project_differences": [],
+        "network": {
+          "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+          "phase": "relaunch",
+          "rf_posts": [
+            "/api/evaluate-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/optimize-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate"
+          ],
+          "endpoints": {
+            "/api/evaluate-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            },
+            "/api/optimize-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            }
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cell_ids": [
+            "LTE-35877",
+            "LTE-1221413",
+            "LTE-1221389",
+            "LTE-1221409",
+            "LTE-322850",
+            "LTE-322848",
+            "LTE-748049",
+            "LTE-322828"
+          ],
+          "import_created_independent_project_with_same_cell_inputs": true,
+          "rays_on_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 41811,
+              "sha256": "dae3e13643c374d2fc6257c3d4b5c1c27a25dd6dcbfc6da79d29ed6e1a7b57bd"
+            }
+          ],
+          "rays_off_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 3621,
+              "sha256": "a87059e90a633be325bc38e4898b1ace19a9a2b8626762d1cc0d463cafff2483"
+            }
+          ],
+          "same_runtime_generation": true,
+          "saved_version_retains_network_result": true,
+          "saved_project": {
+            "bytes": 4446126,
+            "sha256": "27033cdf891d7657fa6eefe10990fb197ce137bb72a6371190fa3788bacfcab0"
+          },
+          "relaunch_preserved_project_and_file_without_rf": true,
+          "ordinary_quit_and_owned_cleanup": true,
+          "result": "PASS"
+        },
+        "relaunch_preserved_version_file_association_and_profile": true,
+        "bundle_bytes_and_links_unchanged": true,
+        "owned_processes_exited": true,
+        "result": "PASS"
+      },
+      "installer": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "platform": "linux",
+        "arch": "x64",
+        "display_session": "x11",
+        "fixture": "Previous Debian package version only; app source/VERSION remain current. Tests apt upgrade dispatch, not a real historical product migration.",
+        "phases": [
+          {
+            "phase": "installed previous-package-version fixture",
+            "native": {
+              "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+              "source_dirty": false,
+              "reference": {
+                "platform": "linux",
+                "architecture": "x64",
+                "kernel": "7.0.0-1020-azure",
+                "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+                "logical_cpus": 4,
+                "memory_bytes": 16759279616,
+                "node": "v24.22.3",
+                "electron": "44.11.6"
+              },
+              "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+              "rf_posts": [
+                "/api/analyze-sector"
+              ],
+              "qualification": true,
+              "package": {
+                "schema": 1,
+                "version": "0.13.1",
+                "commit": "277396635c6e1f47374266397742aff75c2b349f",
+                "source_dirty": false,
+                "platform": "linux",
+                "arch": "x64",
+                "shell": "electron",
+                "shell_version": "44.11.6",
+                "bundle_id": "io.github.berk-unsal.atom",
+                "trust": "internal-unsigned",
+                "public_distribution": false,
+                "data_redistribution_approved": false,
+                "binary_upload_permitted": false,
+                "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+                "data_layer_sha256": {
+                  "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+                  "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+                },
+                "notices_complete": true,
+                "sbom_sha256": "af389cd9a195c8d728010ddfd17cb1c857e63f5385f8f901451398b6dc3e30e1",
+                "license_index_sha256": "03ecd8eb283fba77e81d2cc25a3aaed13f0a125f14e16ef0ad783ba90cb143cc",
+                "file_manifest_sha256": "bc726d163d01aca979984c8965abd674ed8a2686483e7f8b70e1094d3cbbb746",
+                "unpacked_bytes": 460661137,
+                "native_architectures": {
+                  "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+                  "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=ojYjHIKYY7tNypwZxMrK/XLk6Orr6_rgF1j2gpM1m/CyTjRqHuGVioU7uNGR6W/tjfxr0UGgEp21sYgsZYW, BuildID[sha1]=a15a66232f00a2c51c04027f3a8da5c53ad7df9e, with debug_info, not stripped"
+                },
+                "artifacts": [
+                  {
+                    "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+                    "bytes": 149689031,
+                    "sha256": "30f043982fddb50099d3cec34427abf906a84860b732d3bbf86656a1dc6e3508"
+                  }
+                ],
+                "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+              },
+              "api_responses": [
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                }
+              ],
+              "renderer_errors": [],
+              "readonly_relocated_production_bundle_launched": false,
+              "installed_root_owned_bundle_launched": true,
+              "display_session": "x11",
+              "pdf": {
+                "bytes": 361482,
+                "sha256": "22ec5757861f88b01cc7715bbd2b0a9ceb890ec535101a6a596b7b6c877b5701"
+              },
+              "restored_project_differences": [],
+              "network": {
+                "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+                "phase": "relaunch",
+                "rf_posts": [
+                  "/api/evaluate-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/optimize-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate"
+                ],
+                "endpoints": {
+                  "/api/evaluate-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  },
+                  "/api/optimize-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  }
+                },
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "cell_ids": [
+                  "LTE-35877",
+                  "LTE-1221413",
+                  "LTE-1221389",
+                  "LTE-1221409",
+                  "LTE-322850",
+                  "LTE-322848",
+                  "LTE-748049",
+                  "LTE-322828"
+                ],
+                "import_created_independent_project_with_same_cell_inputs": true,
+                "rays_on_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 41811,
+                    "sha256": "dae3e13643c374d2fc6257c3d4b5c1c27a25dd6dcbfc6da79d29ed6e1a7b57bd"
+                  }
+                ],
+                "rays_off_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 3621,
+                    "sha256": "a87059e90a633be325bc38e4898b1ace19a9a2b8626762d1cc0d463cafff2483"
+                  }
+                ],
+                "same_runtime_generation": true,
+                "saved_version_retains_network_result": true,
+                "saved_project": {
+                  "bytes": 4446126,
+                  "sha256": "893d7c6348ab44eb0d325211f1daf9508f44dd53991f1b97178b674906784c2d"
+                },
+                "relaunch_preserved_project_and_file_without_rf": true,
+                "ordinary_quit_and_owned_cleanup": true,
+                "result": "PASS"
+              },
+              "relaunch_preserved_version_file_association_and_profile": true,
+              "bundle_bytes_and_links_unchanged": true,
+              "owned_processes_exited": true,
+              "result": "PASS"
+            }
+          },
+          {
+            "phase": "upgraded current candidate",
+            "native": {
+              "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+              "source_dirty": false,
+              "reference": {
+                "platform": "linux",
+                "architecture": "x64",
+                "kernel": "7.0.0-1020-azure",
+                "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+                "logical_cpus": 4,
+                "memory_bytes": 16759279616,
+                "node": "v24.22.3",
+                "electron": "44.11.6"
+              },
+              "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+              "rf_posts": [
+                "/api/analyze-sector"
+              ],
+              "qualification": true,
+              "package": {
+                "schema": 1,
+                "version": "0.13.1",
+                "commit": "277396635c6e1f47374266397742aff75c2b349f",
+                "source_dirty": false,
+                "platform": "linux",
+                "arch": "x64",
+                "shell": "electron",
+                "shell_version": "44.11.6",
+                "bundle_id": "io.github.berk-unsal.atom",
+                "trust": "internal-unsigned",
+                "public_distribution": false,
+                "data_redistribution_approved": false,
+                "binary_upload_permitted": false,
+                "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+                "data_layer_sha256": {
+                  "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+                  "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+                },
+                "notices_complete": true,
+                "sbom_sha256": "af389cd9a195c8d728010ddfd17cb1c857e63f5385f8f901451398b6dc3e30e1",
+                "license_index_sha256": "03ecd8eb283fba77e81d2cc25a3aaed13f0a125f14e16ef0ad783ba90cb143cc",
+                "file_manifest_sha256": "bc726d163d01aca979984c8965abd674ed8a2686483e7f8b70e1094d3cbbb746",
+                "unpacked_bytes": 460661137,
+                "native_architectures": {
+                  "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+                  "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=ojYjHIKYY7tNypwZxMrK/XLk6Orr6_rgF1j2gpM1m/CyTjRqHuGVioU7uNGR6W/tjfxr0UGgEp21sYgsZYW, BuildID[sha1]=a15a66232f00a2c51c04027f3a8da5c53ad7df9e, with debug_info, not stripped"
+                },
+                "artifacts": [
+                  {
+                    "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+                    "bytes": 149689031,
+                    "sha256": "30f043982fddb50099d3cec34427abf906a84860b732d3bbf86656a1dc6e3508"
+                  }
+                ],
+                "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+              },
+              "api_responses": [
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                }
+              ],
+              "renderer_errors": [],
+              "readonly_relocated_production_bundle_launched": false,
+              "installed_root_owned_bundle_launched": true,
+              "display_session": "x11",
+              "preserved_existing_version_for_its_new_run": "2ae09943-54cd-4c9d-b604-e5c575e9ebe9",
+              "pdf": {
+                "bytes": 361475,
+                "sha256": "89983472e472d9a09982e468c3e6bda088b923f3731c905068bfe19e137de33d"
+              },
+              "restored_project_differences": [],
+              "network": {
+                "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+                "phase": "relaunch",
+                "rf_posts": [
+                  "/api/evaluate-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/optimize-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate"
+                ],
+                "endpoints": {
+                  "/api/evaluate-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  },
+                  "/api/optimize-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  }
+                },
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "cell_ids": [
+                  "LTE-35877",
+                  "LTE-1221413",
+                  "LTE-1221389",
+                  "LTE-1221409",
+                  "LTE-322850",
+                  "LTE-322848",
+                  "LTE-748049",
+                  "LTE-322828"
+                ],
+                "import_created_independent_project_with_same_cell_inputs": true,
+                "rays_on_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 41811,
+                    "sha256": "dae3e13643c374d2fc6257c3d4b5c1c27a25dd6dcbfc6da79d29ed6e1a7b57bd"
+                  }
+                ],
+                "rays_off_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 3621,
+                    "sha256": "a87059e90a633be325bc38e4898b1ace19a9a2b8626762d1cc0d463cafff2483"
+                  }
+                ],
+                "same_runtime_generation": true,
+                "saved_version_retains_network_result": true,
+                "saved_project": {
+                  "bytes": 4446126,
+                  "sha256": "27033cdf891d7657fa6eefe10990fb197ce137bb72a6371190fa3788bacfcab0"
+                },
+                "relaunch_preserved_project_and_file_without_rf": true,
+                "ordinary_quit_and_owned_cleanup": true,
+                "result": "PASS"
+              },
+              "relaunch_preserved_version_file_association_and_profile": true,
+              "bundle_bytes_and_links_unchanged": true,
+              "owned_processes_exited": true,
+              "result": "PASS"
+            }
+          }
+        ],
+        "apt_upgrade_remove_purge_preserved_user_bytes": true,
+        "result": "PASS"
+      }
+    },
+    "wayland": {
+      "packaged": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "source_dirty": false,
+        "reference": {
+          "platform": "linux",
+          "architecture": "x64",
+          "kernel": "7.0.0-1018-aws",
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "memory_bytes": 16464273408,
+          "node": "v24.22.3",
+          "electron": "44.11.6"
+        },
+        "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "qualification": true,
+        "package": {
+          "schema": 1,
+          "version": "0.13.1",
+          "commit": "277396635c6e1f47374266397742aff75c2b349f",
+          "source_dirty": false,
+          "platform": "linux",
+          "arch": "x64",
+          "shell": "electron",
+          "shell_version": "44.11.6",
+          "bundle_id": "io.github.berk-unsal.atom",
+          "trust": "internal-unsigned",
+          "public_distribution": false,
+          "data_redistribution_approved": false,
+          "binary_upload_permitted": false,
+          "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+          "data_layer_sha256": {
+            "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+            "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+          },
+          "notices_complete": true,
+          "sbom_sha256": "af389cd9a195c8d728010ddfd17cb1c857e63f5385f8f901451398b6dc3e30e1",
+          "license_index_sha256": "03ecd8eb283fba77e81d2cc25a3aaed13f0a125f14e16ef0ad783ba90cb143cc",
+          "file_manifest_sha256": "bc726d163d01aca979984c8965abd674ed8a2686483e7f8b70e1094d3cbbb746",
+          "unpacked_bytes": 460661137,
+          "native_architectures": {
+            "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+            "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=ojYjHIKYY7tNypwZxMrK/XLk6Orr6_rgF1j2gpM1m/CyTjRqHuGVioU7uNGR6W/tjfxr0UGgEp21sYgsZYW, BuildID[sha1]=a15a66232f00a2c51c04027f3a8da5c53ad7df9e, with debug_info, not stripped"
+          },
+          "artifacts": [
+            {
+              "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+              "bytes": 149686582,
+              "sha256": "e188cf0a0fc1c922cb953a6d2e8fd1f0b0a56d04864cd592eb6d47a8b142827d"
+            }
+          ],
+          "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+        },
+        "api_responses": [
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/meta",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 1,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "status": 200
+          },
+          {
+            "launch": 1,
+            "method": "POST",
+            "path": "/api/analyze-sector",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/meta",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/datasets",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "status": 200
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/towers",
+            "failure": "net::ERR_ABORTED"
+          },
+          {
+            "launch": 2,
+            "method": "GET",
+            "path": "/api/buildings/summary",
+            "status": 200
+          }
+        ],
+        "renderer_errors": [],
+        "readonly_relocated_production_bundle_launched": false,
+        "installed_root_owned_bundle_launched": true,
+        "display_session": "wayland",
+        "preserved_existing_version_for_its_new_run": "b26191d3-2d5a-4a25-805b-a2a1e487823e",
+        "pdf": {
+          "bytes": 361500,
+          "sha256": "dc518abbca3b0166ac9f393530194a34e199b7808518a7447389d7777179c0a0"
+        },
+        "restored_project_differences": [],
+        "network": {
+          "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+          "phase": "relaunch",
+          "rf_posts": [
+            "/api/evaluate-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/optimize-network",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate",
+            "/api/simulate"
+          ],
+          "endpoints": {
+            "/api/evaluate-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            },
+            "/api/optimize-network": {
+              "status": 200,
+              "map_simulations": 8,
+              "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+            }
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "cell_ids": [
+            "LTE-35877",
+            "LTE-1221413",
+            "LTE-1221389",
+            "LTE-1221409",
+            "LTE-322850",
+            "LTE-322848",
+            "LTE-748049",
+            "LTE-322828"
+          ],
+          "import_created_independent_project_with_same_cell_inputs": true,
+          "rays_on_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 41811,
+              "sha256": "23bb0d6fdc217b975d61f3dc51ccb8fae217d8220a738cf6f26eb763c334ecba"
+            }
+          ],
+          "rays_off_canvas": [
+            {
+              "width": 1622,
+              "height": 1008,
+              "painted_pixels": 3621,
+              "sha256": "ccae3c69fb4a1eff0b3189015d7ef3674a06a690c7b35e79f0ea5290b7aaded3"
+            }
+          ],
+          "same_runtime_generation": true,
+          "saved_version_retains_network_result": true,
+          "saved_project": {
+            "bytes": 4446126,
+            "sha256": "a451610278f0ba22c909d9b46a5d86b5b3d6f30d62995df8a78c622cc2509877"
+          },
+          "relaunch_preserved_project_and_file_without_rf": true,
+          "ordinary_quit_and_owned_cleanup": true,
+          "result": "PASS"
+        },
+        "relaunch_preserved_version_file_association_and_profile": true,
+        "bundle_bytes_and_links_unchanged": true,
+        "owned_processes_exited": true,
+        "result": "PASS"
+      },
+      "installer": {
+        "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+        "platform": "linux",
+        "arch": "x64",
+        "display_session": "wayland",
+        "fixture": "Previous Debian package version only; app source/VERSION remain current. Tests apt upgrade dispatch, not a real historical product migration.",
+        "phases": [
+          {
+            "phase": "installed previous-package-version fixture",
+            "native": {
+              "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+              "source_dirty": false,
+              "reference": {
+                "platform": "linux",
+                "architecture": "x64",
+                "kernel": "7.0.0-1018-aws",
+                "cpu": "Intel(R) Xeon(R) 6975P-C",
+                "logical_cpus": 4,
+                "memory_bytes": 16464273408,
+                "node": "v24.22.3",
+                "electron": "44.11.6"
+              },
+              "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+              "rf_posts": [
+                "/api/analyze-sector"
+              ],
+              "qualification": true,
+              "package": {
+                "schema": 1,
+                "version": "0.13.1",
+                "commit": "277396635c6e1f47374266397742aff75c2b349f",
+                "source_dirty": false,
+                "platform": "linux",
+                "arch": "x64",
+                "shell": "electron",
+                "shell_version": "44.11.6",
+                "bundle_id": "io.github.berk-unsal.atom",
+                "trust": "internal-unsigned",
+                "public_distribution": false,
+                "data_redistribution_approved": false,
+                "binary_upload_permitted": false,
+                "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+                "data_layer_sha256": {
+                  "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+                  "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+                },
+                "notices_complete": true,
+                "sbom_sha256": "af389cd9a195c8d728010ddfd17cb1c857e63f5385f8f901451398b6dc3e30e1",
+                "license_index_sha256": "03ecd8eb283fba77e81d2cc25a3aaed13f0a125f14e16ef0ad783ba90cb143cc",
+                "file_manifest_sha256": "bc726d163d01aca979984c8965abd674ed8a2686483e7f8b70e1094d3cbbb746",
+                "unpacked_bytes": 460661137,
+                "native_architectures": {
+                  "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+                  "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=ojYjHIKYY7tNypwZxMrK/XLk6Orr6_rgF1j2gpM1m/CyTjRqHuGVioU7uNGR6W/tjfxr0UGgEp21sYgsZYW, BuildID[sha1]=a15a66232f00a2c51c04027f3a8da5c53ad7df9e, with debug_info, not stripped"
+                },
+                "artifacts": [
+                  {
+                    "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+                    "bytes": 149686582,
+                    "sha256": "e188cf0a0fc1c922cb953a6d2e8fd1f0b0a56d04864cd592eb6d47a8b142827d"
+                  }
+                ],
+                "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+              },
+              "api_responses": [
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                }
+              ],
+              "renderer_errors": [],
+              "readonly_relocated_production_bundle_launched": false,
+              "installed_root_owned_bundle_launched": true,
+              "display_session": "wayland",
+              "pdf": {
+                "bytes": 361481,
+                "sha256": "819d40cda3fab5b994582d61ef4714682756d7451ac08bc771ece1f7bd92a172"
+              },
+              "restored_project_differences": [],
+              "network": {
+                "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+                "phase": "relaunch",
+                "rf_posts": [
+                  "/api/evaluate-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/optimize-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate"
+                ],
+                "endpoints": {
+                  "/api/evaluate-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  },
+                  "/api/optimize-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  }
+                },
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "cell_ids": [
+                  "LTE-35877",
+                  "LTE-1221413",
+                  "LTE-1221389",
+                  "LTE-1221409",
+                  "LTE-322850",
+                  "LTE-322848",
+                  "LTE-748049",
+                  "LTE-322828"
+                ],
+                "import_created_independent_project_with_same_cell_inputs": true,
+                "rays_on_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 41811,
+                    "sha256": "23bb0d6fdc217b975d61f3dc51ccb8fae217d8220a738cf6f26eb763c334ecba"
+                  }
+                ],
+                "rays_off_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 3621,
+                    "sha256": "ccae3c69fb4a1eff0b3189015d7ef3674a06a690c7b35e79f0ea5290b7aaded3"
+                  }
+                ],
+                "same_runtime_generation": true,
+                "saved_version_retains_network_result": true,
+                "saved_project": {
+                  "bytes": 4446126,
+                  "sha256": "19249c7adcd5058a4b48658976cf76099f2508c2c4120fa431e80bae9e85f5ae"
+                },
+                "relaunch_preserved_project_and_file_without_rf": true,
+                "ordinary_quit_and_owned_cleanup": true,
+                "result": "PASS"
+              },
+              "relaunch_preserved_version_file_association_and_profile": true,
+              "bundle_bytes_and_links_unchanged": true,
+              "owned_processes_exited": true,
+              "result": "PASS"
+            }
+          },
+          {
+            "phase": "upgraded current candidate",
+            "native": {
+              "source_commit": "277396635c6e1f47374266397742aff75c2b349f",
+              "source_dirty": false,
+              "reference": {
+                "platform": "linux",
+                "architecture": "x64",
+                "kernel": "7.0.0-1018-aws",
+                "cpu": "Intel(R) Xeon(R) 6975P-C",
+                "logical_cpus": 4,
+                "memory_bytes": 16464273408,
+                "node": "v24.22.3",
+                "electron": "44.11.6"
+              },
+              "mode": "production packaged host; native Save responses supplied by test, actual Print surface not qualified",
+              "rf_posts": [
+                "/api/analyze-sector"
+              ],
+              "qualification": true,
+              "package": {
+                "schema": 1,
+                "version": "0.13.1",
+                "commit": "277396635c6e1f47374266397742aff75c2b349f",
+                "source_dirty": false,
+                "platform": "linux",
+                "arch": "x64",
+                "shell": "electron",
+                "shell_version": "44.11.6",
+                "bundle_id": "io.github.berk-unsal.atom",
+                "trust": "internal-unsigned",
+                "public_distribution": false,
+                "data_redistribution_approved": false,
+                "binary_upload_permitted": false,
+                "data_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+                "data_layer_sha256": {
+                  "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+                  "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+                },
+                "notices_complete": true,
+                "sbom_sha256": "af389cd9a195c8d728010ddfd17cb1c857e63f5385f8f901451398b6dc3e30e1",
+                "license_index_sha256": "03ecd8eb283fba77e81d2cc25a3aaed13f0a125f14e16ef0ad783ba90cb143cc",
+                "file_manifest_sha256": "bc726d163d01aca979984c8965abd674ed8a2686483e7f8b70e1094d3cbbb746",
+                "unpacked_bytes": 460661137,
+                "native_architectures": {
+                  "atom-desktop": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=71cb33a958aaec0168ef0eca126eb1d52baa85a5, stripped",
+                  "resources/atom-api": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=ojYjHIKYY7tNypwZxMrK/XLk6Orr6_rgF1j2gpM1m/CyTjRqHuGVioU7uNGR6W/tjfxr0UGgEp21sYgsZYW, BuildID[sha1]=a15a66232f00a2c51c04027f3a8da5c53ad7df9e, with debug_info, not stripped"
+                },
+                "artifacts": [
+                  {
+                    "file": "atom-0.13.1-linux-x64-internal-unsigned.tar.gz",
+                    "bytes": 149686582,
+                    "sha256": "e188cf0a0fc1c922cb953a6d2e8fd1f0b0a56d04864cd592eb6d47a8b142827d"
+                  }
+                ],
+                "qualification": "Build evidence only; native launch, clean-machine, signing and public-release gates remain separate"
+              },
+              "api_responses": [
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 1,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "status": 200
+                },
+                {
+                  "launch": 1,
+                  "method": "POST",
+                  "path": "/api/analyze-sector",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/meta",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/datasets",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "status": 200
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/towers",
+                  "failure": "net::ERR_ABORTED"
+                },
+                {
+                  "launch": 2,
+                  "method": "GET",
+                  "path": "/api/buildings/summary",
+                  "status": 200
+                }
+              ],
+              "renderer_errors": [],
+              "readonly_relocated_production_bundle_launched": false,
+              "installed_root_owned_bundle_launched": true,
+              "display_session": "wayland",
+              "preserved_existing_version_for_its_new_run": "b26191d3-2d5a-4a25-805b-a2a1e487823e",
+              "pdf": {
+                "bytes": 361500,
+                "sha256": "dc518abbca3b0166ac9f393530194a34e199b7808518a7447389d7777179c0a0"
+              },
+              "restored_project_differences": [],
+              "network": {
+                "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+                "phase": "relaunch",
+                "rf_posts": [
+                  "/api/evaluate-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/optimize-network",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate",
+                  "/api/simulate"
+                ],
+                "endpoints": {
+                  "/api/evaluate-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  },
+                  "/api/optimize-network": {
+                    "status": 200,
+                    "map_simulations": 8,
+                    "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+                  }
+                },
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "cell_ids": [
+                  "LTE-35877",
+                  "LTE-1221413",
+                  "LTE-1221389",
+                  "LTE-1221409",
+                  "LTE-322850",
+                  "LTE-322848",
+                  "LTE-748049",
+                  "LTE-322828"
+                ],
+                "import_created_independent_project_with_same_cell_inputs": true,
+                "rays_on_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 41811,
+                    "sha256": "23bb0d6fdc217b975d61f3dc51ccb8fae217d8220a738cf6f26eb763c334ecba"
+                  }
+                ],
+                "rays_off_canvas": [
+                  {
+                    "width": 1622,
+                    "height": 1008,
+                    "painted_pixels": 3621,
+                    "sha256": "ccae3c69fb4a1eff0b3189015d7ef3674a06a690c7b35e79f0ea5290b7aaded3"
+                  }
+                ],
+                "same_runtime_generation": true,
+                "saved_version_retains_network_result": true,
+                "saved_project": {
+                  "bytes": 4446126,
+                  "sha256": "a451610278f0ba22c909d9b46a5d86b5b3d6f30d62995df8a78c622cc2509877"
+                },
+                "relaunch_preserved_project_and_file_without_rf": true,
+                "ordinary_quit_and_owned_cleanup": true,
+                "result": "PASS"
+              },
+              "relaunch_preserved_version_file_association_and_profile": true,
+              "bundle_bytes_and_links_unchanged": true,
+              "owned_processes_exited": true,
+              "result": "PASS"
+            }
+          }
+        ],
+        "apt_upgrade_remove_purge_preserved_user_bytes": true,
+        "result": "PASS"
+      }
+    }
+  }
+}

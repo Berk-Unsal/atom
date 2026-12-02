@@ -31,6 +31,8 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 ### Fixed
 
+- Update `golang.org/x/crypto` to 0.59.0 with required `x/sys` 0.50.0 and `x/text` 0.44.0 to remove unmaintained OpenPGP packages from the dependency inventory (GO-2026-5932).
+
 - Pin supported Alpine runtime security updates for BusyBox and OpenSSL in the production and Core Lab adapter container images.
 
 - Update frontend lint and desktop packaging dependencies for current cross-spawn, minimatch and glob security advisories while retaining supported tool major versions.
@@ -47,7 +49,7 @@ All notable changes to A.T.O.M are recorded here. The project follows [Semantic 
 
 - Prepare existing project compatibility metadata before native portable Save, keeping untouched files clean when later report/domain operations materialize defaults without creating a planning Version or running RF.
 
-- Build both Go services and container builders with Go 1.26.11 for GO-2026-6859, update the backend HTML dependency to golang.org/x/net 0.62.0 for CVE-2026-78661/97045, and remove the adapter’s unused x/net dependency.
+- Build both Go services and container builders with Go 1.27.4, retaining the fix for GO-2026-6859, update the backend HTML dependency to golang.org/x/net 0.62.0 for CVE-2026-78661/97045, and remove the adapter’s unused x/net dependency.
 
 - Keep a saved native project clean across restoration when domain metadata only makes existing Cell RF/source defaults explicit, while preserving dirty status for actual input edits.
 

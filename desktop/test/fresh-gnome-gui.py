@@ -14,6 +14,37 @@ def command(*args):
     return subprocess.run(args, text=True, capture_output=True, timeout=30)
 
 
+def advance_authentication(application, widgets, api, password, evidence):
+    # The real submit control is disabled while the native password entry is
+    # empty. Fill that entry once, then observe submit becoming actionable.
+    candidates = list(widgets.matching(application, lambda node: node.getRole() == api.ROLE_PASSWORD_TEXT))
+    if not evidence["password_entry_write_requests"]:
+        summary = {"nodes_observed": len(widgets.snapshot(application)), "password_entries": len(candidates),
+                   "password_states": [{name: node.getState().contains(getattr(api, "STATE_" + name.upper()))
+                                        for name in ["showing", "enabled", "sensitive"]} for node in candidates[:4]]}
+        summaries = evidence.setdefault("pre_write_auth_summaries", [])
+        if summary not in summaries and len(summaries) < 8:
+            summaries.append(summary)
+    entries = [node for node in candidates if widgets.ready(node, api)]
+    if len(entries) not in evidence["ready_password_entry_counts"]:
+        evidence["ready_password_entry_counts"].append(len(entries))
+    if len(entries) == 1 and not evidence["password_entry_write_requests"]:
+        evidence["password_entry_write_requests"] = 1
+        if not entries[0].queryEditableText().setTextContents(password):
+            raise RuntimeError("Native authentication entry refused text")
+        evidence["password_entry_updated"] = True
+        application.clear_cache()
+    buttons = list(widgets.matching(application, lambda node:
+        node.getRole() == api.ROLE_PUSH_BUTTON and
+        node.name.replace("_", "").strip().casefold() == "authenticate" and widgets.ready(node, api)))
+    if len(buttons) not in evidence["ready_authenticate_counts"]:
+        evidence["ready_authenticate_counts"].append(len(buttons))
+    if evidence["password_entry_updated"] and len(buttons) == 1 and not evidence["authentication_submissions"]:
+        evidence["authentication_submissions"] = 1
+        if not widgets.activate(buttons[0]):
+            raise RuntimeError("Authentication button refused its action")
+
+
 def default_launch(widgets, api, context):
     """Use the installed desktop entry with no inspection/automation flags."""
     from gi.repository import Gio
@@ -118,7 +149,9 @@ def main():
     result = {"result": "FAIL", "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
               "install_button_activations": 0, "authentication_submissions": 0,
               "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": [], "ready_install_counts": [],
-              "software_gtk4_verified": True, "release_offer_postponements": 0}
+              "software_gtk4_verified": True, "release_offer_postponements": 0,
+              "password_entry_write_requests": 0, "password_entry_updated": False,
+              "ready_password_entry_counts": [], "ready_authenticate_counts": [], "owned_accessible_applications": []}
     log = (Path.home() / ".cache/atom-qualification-software.log").open("w")
     launcher = None
     last_tree = []
@@ -127,7 +160,6 @@ def main():
                                     stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         context = GLib.MainContext.default()
         deadline = time.monotonic() + 480
-        password_entered = False
         while time.monotonic() < deadline:
             while context.pending():
                 context.iteration(False)
@@ -154,6 +186,9 @@ def main():
                     if process.stat().st_uid != os.getuid():
                         continue
                     executable = str((process / "exe").resolve(strict=True))
+                    identity = {"pid": pid, "application": application.name, "executable": executable}
+                    if identity not in result["owned_accessible_applications"] and len(result["owned_accessible_applications"]) < 16:
+                        result["owned_accessible_applications"].append(identity)
                     release_checker = Path("/usr/lib/ubuntu-release-upgrader/check-new-release-gtk")
                     arguments = (process / "cmdline").read_bytes().split(b"\0")
                     if (str(release_checker).encode() in arguments and release_checker.is_file()
@@ -179,7 +214,7 @@ def main():
                     application.clear_cache()
                     # Snapshot labels/roles only; never editable values or a
                     # post-authentication tree containing fixture credentials.
-                    if not password_entered:
+                    if not result["password_entry_write_requests"]:
                         tree = widgets.snapshot(application)
                         observed.extend(tree[:20] + tree[-100:])
                     if executable == "/usr/bin/gnome-software" and not result["install_button_activations"]:
@@ -199,22 +234,15 @@ def main():
                             result["install_button_activations"] = 1
                             assert widgets.activate(buttons[0]), "Install button refused its action"
                     elif executable != "/usr/bin/gnome-software" and result["install_button_activations"]:
-                        entries = list(widgets.matching(application, lambda node:
-                            node.getRole() == pyatspi.ROLE_PASSWORD_TEXT and widgets.ready(node, pyatspi)))
-                        buttons = list(widgets.matching(application, lambda node:
-                            node.getRole() == pyatspi.ROLE_PUSH_BUTTON and
-                            node.name.replace("_", "").strip().casefold() == "authenticate" and widgets.ready(node, pyatspi)))
-                        if len(entries) == 1 and len(buttons) == 1 and not result["authentication_submissions"]:
-                            assert entries[0].queryEditableText().setTextContents(password)
-                            password_entered = True
-                            last_tree = []
-                            result["authentication_submissions"] = 1
-                            assert widgets.activate(buttons[0]), "Authentication button refused its action"
+                        # Clear before any write request, including a widget
+                        # failure after partially accepting native text.
+                        last_tree = []
+                        advance_authentication(application, widgets, pyatspi, password, result)
                 except (FileNotFoundError, ProcessLookupError, *widgets.READ_ERRORS):
                     # A read-only observation may race a destroyed widget.
                     # Action counters survive and prohibit blind replay.
                     continue
-            if observed and not password_entered:
+            if observed and not result["password_entry_write_requests"]:
                 last_tree = observed[-120:]
             time.sleep(0.5)
         else:

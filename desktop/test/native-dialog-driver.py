@@ -75,8 +75,13 @@ def activate(node):
         action = node.queryAction()
     except NotImplementedError:
         return False
-    for index in range(action.nActions):
-        if action.getName(index) in ("click", "press", "activate"):
+    # A low-level press may only hold a control down. Prefer a complete
+    # activation regardless of the toolkit's enumeration order. Never try
+    # another action after a request has already been made.
+    for name in ("click", "activate", "press"):
+        for index in range(action.nActions):
+            if action.getName(index) != name:
+                continue
             if not action.doAction(index):
                 raise RuntimeError("Native widget refused activation")
             return True

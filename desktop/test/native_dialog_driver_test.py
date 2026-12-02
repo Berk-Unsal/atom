@@ -41,6 +41,21 @@ class Node:
 
 
 class NativeDriverTest(unittest.TestCase):
+    def test_complete_click_precedes_an_enumerated_press_and_is_not_retried(self):
+        class Actions(Node):
+            nActions = 3
+            def __init__(self, accepted=True):
+                self.requests, self.accepted = [], accepted
+            def getName(self, index): return ["press", "release", "click"][index]
+            def doAction(self, index):
+                self.requests.append(self.getName(index))
+                return self.accepted
+        control = Actions()
+        self.assertTrue(driver.activate(control)); self.assertEqual(control.requests, ["click"])
+        control = Actions(accepted=False)
+        with self.assertRaisesRegex(RuntimeError, "refused activation"): driver.activate(control)
+        self.assertEqual(control.requests, ["click"])
+
     def test_gtk4_sensitive_visible_controls_work_without_the_unpublished_enabled_flag(self):
         class GTK4Node(Node):
             def __init__(self, *args, flags=None, **kwargs):

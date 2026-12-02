@@ -44,6 +44,9 @@ def advance_authentication(application, widgets, api, password, evidence):
     if len(buttons) not in evidence["ready_authenticate_counts"]:
         evidence["ready_authenticate_counts"].append(len(buttons))
     if evidence["password_entry_updated"] and len(buttons) == 1 and not evidence["authentication_submissions"]:
+        actions = buttons[0].queryAction()
+        evidence["authentication_action_names"] = [actions.getName(index)[:32] for index in range(min(actions.nActions, 8))]
+        evidence["authentication_action_preference"] = ["click", "activate", "press"]
         evidence["authentication_submissions"] = 1
         if not widgets.activate(buttons[0]):
             raise RuntimeError("Authentication button refused its action")

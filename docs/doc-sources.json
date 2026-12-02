@@ -2628,7 +2628,7 @@
     },
     "docs/assets/desktop-tooling-security-audit.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
-      "reason": "Frozen exact-lock before/after npm tooling audits; retains historical versus current scope and does not establish shipped-app exploitability or public-release acceptance."
+      "reason": "Dated exact-lock before/after tooling audits, distinct local package receipt and completed 4bba46c/8bf208b SDK startup/RF observations; original budgets and shipped-app exploitability/release limits remain explicit."
     },
     "docs/container-security-follow-up.md": {
       "classification": "INTERNAL DESIGN",
@@ -2641,6 +2641,10 @@
     "docs/assets/desktop-packaged-network-corrected-ci.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact clean 2773966 corrected-source ARM/Intel production-package networks and installed X11/native Wayland upgrade/persistence receipts. Original geometry/lifecycle failures, SDK budgets and external release gates remain separate."
+    },
+    "docs/assets/desktop-consolidated-local.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Clean c734fd7 actual assembled ARM64 network/Version/Project persistence and cleanup, current npm audits, and actual healthy/scanned ARM64 final container images; hosted combined-source and external acceptance remain separate."
     }
   }
 }

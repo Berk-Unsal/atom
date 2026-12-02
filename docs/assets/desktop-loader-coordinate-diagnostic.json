@@ -1,0 +1,256 @@
+{
+  "recorded": "2026-12-02",
+  "baseline_commit": "3efc6b85ed864da985fef731c30c9856acf7e984",
+  "scope": "Local isolated loader/allocator investigation only. Not native/reference-hardware, startup, RF, aggregate RSS, release or budget acceptance. Experimental production changes were removed; no prototype PR or integration change is proposed.",
+  "reference": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "kernel": "27.2.0",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "memory_bytes": 25769803776,
+    "node": "v24.22.3"
+  },
+  "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+  "cpu_profile_run": {
+    "allocated_bytes": 619742200,
+    "allocations": 19180249,
+    "buildings": 161784,
+    "gc_cycles": 14,
+    "go": "go1.26.11",
+    "live_heap_bytes": 290258536,
+    "load_ms": 1726.248792,
+    "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+    "towers": 451,
+    "vertices": 936651
+  },
+  "allocation_profile_run": {
+    "allocated_bytes": 619741944,
+    "allocations": 19180269,
+    "buildings": 161784,
+    "gc_cycles": 14,
+    "go": "go1.26.11",
+    "live_heap_bytes": 290253648,
+    "load_ms": 1755.179542,
+    "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+    "towers": 451,
+    "vertices": 936651
+  },
+  "cpu_top": "File: atom-load\nType: cpu\nTime: 2026-12-02 20:45:44 +03\nDuration: 1.83s, Total samples = 1850ms (101.11%)\nShowing nodes accounting for 1560ms, 84.32% of 1850ms total\nShowing top 18 nodes out of 159\n      flat  flat%   sum%        cum   cum%\n    1030ms 55.68% 55.68%     1030ms 55.68%  runtime.madvise\n     100ms  5.41% 61.08%      100ms  5.41%  syscall.rawsyscalln\n      40ms  2.16% 63.24%       40ms  2.16%  runtime.(*mspan).init\n      40ms  2.16% 65.41%       90ms  4.86%  runtime.scanObject\n      40ms  2.16% 67.57%       40ms  2.16%  runtime.usleep\n      30ms  1.62% 69.19%      240ms 12.97%  ankara-5g-raytracer/raytracer.appendFeatureFootprintsWithStrings\n      30ms  1.62% 70.81%       30ms  1.62%  encoding/json.stateInString\n      30ms  1.62% 72.43%       30ms  1.62%  runtime.(*gcBits).bytep (inline)\n      30ms  1.62% 74.05%       30ms  1.62%  runtime.markBits.setMarked\n      30ms  1.62% 75.68%       30ms  1.62%  runtime.pthread_cond_signal\n      20ms  1.08% 76.76%       20ms  1.08%  ankara-5g-raytracer/raytracer.NewBuildingIndex\n      20ms  1.08% 77.84%       90ms  4.86%  encoding/json.(*Decoder).readValue\n      20ms  1.08% 78.92%       30ms  1.62%  encoding/json.indirect\n      20ms  1.08% 80.00%       20ms  1.08%  encoding/json.stateEndValue\n      20ms  1.08% 81.08%       20ms  1.08%  encoding/json.unquoteBytes\n      20ms  1.08% 82.16%       20ms  1.08%  runtime.(*mspan).typePointersOfUnchecked\n      20ms  1.08% 83.24%       20ms  1.08%  runtime.(*spanSet).push\n      20ms  1.08% 84.32%       20ms  1.08%  runtime.memclrNoHeapPointers\n",
+  "allocation_top": "File: atom-load-alloc\nType: alloc_space\nTime: 2026-12-02 20:49:24 +03\nShowing nodes accounting for 562.27MB, 96.20% of 584.50MB total\nDropped 44 nodes (cum <= 2.92MB)\nShowing top 16 nodes out of 45\n      flat  flat%   sum%        cum   cum%\n  184.69MB 31.60% 31.60%   210.71MB 36.05%  ankara-5g-raytracer/raytracer.feature.stringProperties\n  102.52MB 17.54% 49.14%   102.52MB 17.54%  reflect.growslice\n   49.93MB  8.54% 57.68%   445.67MB 76.25%  ankara-5g-raytracer/raytracer.appendFeatureFootprintsWithStrings\n   46.50MB  7.96% 65.64%    46.50MB  7.96%  reflect.unsafe_New\n   30.50MB  5.22% 70.85%   111.01MB 18.99%  encoding/json.(*decodeState).object\n   24.50MB  4.19% 75.05%       33MB  5.65%  encoding/json.(*decodeState).literalStore\n   22.50MB  3.85% 78.90%   135.02MB 23.10%  encoding/json.Unmarshal\n   17.50MB  2.99% 81.89%    17.50MB  2.99%  ankara-5g-raytracer/raytracer.coordinatesToPoints (inline)\n   14.50MB  2.48% 84.37%    14.50MB  2.48%  strconv.syntaxError (inline)\n      13MB  2.22% 86.59%       13MB  2.22%  encoding/json.Marshal\n   11.10MB  1.90% 88.49%    19.62MB  3.36%  ankara-5g-raytracer/raytracer.NewBuildingIndex\n      10MB  1.71% 90.20%       10MB  1.71%  internal/strconv.FormatFloat (inline)\n    9.50MB  1.63% 91.83%     9.50MB  1.63%  encoding/json.(*scanner).pushParseState\n    8.52MB  1.46% 93.29%     8.52MB  1.46%  github.com/tidwall/rtree.(*RTreeGN[go.shape.float64,go.shape.*uint8]).newNode (inline)\n    8.50MB  1.45% 94.74%   160.52MB 27.46%  ankara-5g-raytracer/raytracer.geometry.OuterRings\n    8.50MB  1.45% 96.20%     8.50MB  1.45%  encoding/json.(*decodeState).convertNumber\n",
+  "retained_top": "File: atom-load-alloc\nType: inuse_space\nTime: 2026-12-02 20:49:24 +03\nShowing nodes accounting for 276.33MB, 100% of 276.33MB total\nDropped 11 nodes (cum <= 1.38MB)\nShowing top 16 nodes out of 29\n      flat  flat%   sum%        cum   cum%\n  184.69MB 66.84% 66.84%   187.69MB 67.92%  ankara-5g-raytracer/raytracer.feature.stringProperties\n   46.01MB 16.65% 83.49%   253.71MB 91.81%  ankara-5g-raytracer/raytracer.appendFeatureFootprintsWithStrings\n   17.50MB  6.33% 89.82%    17.50MB  6.33%  ankara-5g-raytracer/raytracer.coordinatesToPoints (inline)\n   11.10MB  4.02% 93.84%    19.62MB  7.10%  ankara-5g-raytracer/raytracer.NewBuildingIndex\n    8.52MB  3.08% 96.92%     8.52MB  3.08%  github.com/tidwall/rtree.(*RTreeGN[go.shape.float64,go.shape.*uint8]).newNode (inline)\n       3MB  1.09% 98.01%        3MB  1.09%  runtime.mallocgc\n    2.50MB   0.9% 98.91%     2.50MB   0.9%  ankara-5g-raytracer/raytracer.feature.IDOrIndex\n       2MB  0.72% 99.64%        2MB  0.72%  internal/strconv.FormatFloat (inline)\n       1MB  0.36%   100%        3MB  1.09%  ankara-5g-raytracer/raytracer.toString\n         0     0%   100%   273.32MB 98.91%  ankara-5g-raytracer/raytracer.LoadBuildingIndexFromGeoJSON\n         0     0%   100%   273.32MB 98.91%  ankara-5g-raytracer/raytracer.LoadDatasetPack\n         0     0%   100%    17.50MB  6.33%  ankara-5g-raytracer/raytracer.geometry.OuterRings\n         0     0%   100%     8.52MB  3.08%  github.com/tidwall/rtree.(*RTreeGN[go.shape.float64,go.shape.*uint8]).Insert\n         0     0%   100%     8.52MB  3.08%  github.com/tidwall/rtree.(*RTreeGN[go.shape.float64,go.shape.*uint8]).nodeInsert\n         0     0%   100%     8.52MB  3.08%  github.com/tidwall/rtree.(*RTreeGN[go.shape.float64,go.shape.*uint8]).splitNode (inline)\n         0     0%   100%     8.52MB  3.08%  github.com/tidwall/rtree.(*RTreeGN[go.shape.float64,go.shape.*uint8]).splitNodeLargestAxisEdgeSnap\n",
+  "comparison": {
+    "scope": "Local dirty-prototype allocation/load diagnostic only. Five sequential alternating full-pack pairs, no profiler/fuzz workload during measurement. Not native/reference-hardware, RF or budget acceptance.",
+    "baseline_commit": "3efc6b85ed864da985fef731c30c9856acf7e984",
+    "candidate_dirty": true,
+    "machine": "arm64",
+    "kernel": "27.2.0",
+    "candidate_files": {
+      "backend-go/raytracer/geometry.go": "b06df8b6d32f0d8171dfda963535bed773ab1e4a14317f57299c971fcb4d245c",
+      "backend-go/raytracer/geometry_coordinates.go": "b7685b8e0d97f309f9d2fa32d703830a901de94a94f7a8641638e598e1b4a1d3"
+    },
+    "binary_sha256": {
+      "baseline": "20468d66fded5ea7a28add25acc92a3b927b21af6b3d9890ae12bf3307a369c5",
+      "candidate": "3d492d4b543e71e7aa2f10ce4199246bf99cdbd2873b02fa6251705564e8e70b"
+    },
+    "pairs": [
+      {
+        "index": 0,
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "allocated_bytes": 619731016,
+          "allocations": 19180400,
+          "buildings": 161784,
+          "gc_cycles": 16,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290246224,
+          "load_ms": 1745.406291,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 567890272,
+          "allocations": 16973126,
+          "buildings": 161784,
+          "gc_cycles": 14,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290248200,
+          "load_ms": 1768.517625,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 1,
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "allocated_bytes": 567882592,
+          "allocations": 16973141,
+          "buildings": 161784,
+          "gc_cycles": 14,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290248328,
+          "load_ms": 1757.946834,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "baseline": {
+          "allocated_bytes": 619735696,
+          "allocations": 19180415,
+          "buildings": 161784,
+          "gc_cycles": 16,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290253712,
+          "load_ms": 1766.386625,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 2,
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "allocated_bytes": 619729656,
+          "allocations": 19180418,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290248648,
+          "load_ms": 1770.793875,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 567886608,
+          "allocations": 16973140,
+          "buildings": 161784,
+          "gc_cycles": 14,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247816,
+          "load_ms": 1770.183375,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 3,
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "allocated_bytes": 567883552,
+          "allocations": 16973132,
+          "buildings": 161784,
+          "gc_cycles": 14,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247912,
+          "load_ms": 1767.389375,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "baseline": {
+          "allocated_bytes": 619734632,
+          "allocations": 19180423,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290248296,
+          "load_ms": 1775.882292,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      },
+      {
+        "index": 4,
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "allocated_bytes": 619735464,
+          "allocations": 19180425,
+          "buildings": 161784,
+          "gc_cycles": 15,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247912,
+          "load_ms": 1783.621417,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        },
+        "candidate": {
+          "allocated_bytes": 567887440,
+          "allocations": 16973122,
+          "buildings": 161784,
+          "gc_cycles": 14,
+          "go": "go1.26.11",
+          "live_heap_bytes": 290247576,
+          "load_ms": 1764.229292,
+          "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+          "towers": 451,
+          "vertices": 936651
+        }
+      }
+    ],
+    "exploratory_overlapped_fuzz": {
+      "allocated_bytes": 567897808,
+      "allocations": 16972975,
+      "buildings": 161784,
+      "gc_cycles": 13,
+      "go": "go1.26.11",
+      "live_heap_bytes": 290252960,
+      "load_ms": 2533.713208,
+      "snapshot_sha256": "a420550cfee8b9d08c994fb3e15f4389883db206904bce75ef723ab6d2612573",
+      "towers": 451,
+      "vertices": 936651
+    },
+    "medians": {
+      "baseline": {
+        "load_ms": 1770.793875,
+        "allocated_bytes": 619734632,
+        "allocations": 19180418,
+        "live_heap_bytes": 290248296
+      },
+      "candidate": {
+        "load_ms": 1767.389375,
+        "allocated_bytes": 567886608,
+        "allocations": 16973132,
+        "live_heap_bytes": 290247912
+      }
+    },
+    "prototype_test_sha256": "f5a05d794b30019724c78f2b4508a35cf130056cfa7a7cd54219786fc4def592",
+    "fuzz": {
+      "go": "go1.26.11",
+      "command": "go test ./raytracer -run ^$ -fuzz ^FuzzGeometryCoordinateCompatibility$ -fuzztime=20s -parallel=2",
+      "executions": 843382,
+      "seconds": 20.338,
+      "result": "PASS",
+      "independent_reference": "Original nested-slice JSON decoder, including null/extra dimensions/holes/float bits and malformed input"
+    },
+    "decision": "Archive diagnostic prototype. Allocations decreased, but measured load time and retained heap were unchanged; no native, RF or performance-budget improvement is established. The prototype is excluded from the proposal."
+  },
+  "instrumentation": {
+    "cpu_helper": "Committed desktop/test/go/dataset-load.go; CPU capture stops before snapshot encoding.",
+    "allocation_helper": "Private copy adds an allocs profile after the existing post-load GC and before snapshot encoding. It changes no pack loader code.",
+    "allocation_helper_sha256": "7a822373e0fae5534193dcb9eafcde521385eb89292bbf75cf9f565cb8b39f84",
+    "prototype_patch_sha256": "e0e927964605cabaeaebdfaed5e001be9abb4d2de6a24d269ee29d0c72e4750f"
+  }
+}

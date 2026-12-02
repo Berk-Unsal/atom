@@ -22,8 +22,8 @@ def descendants(root, limit=768):
             continue
 
 
-def matching(root, predicate):
-    for node in descendants(root):
+def matching(root, predicate, limit=768):
+    for node in descendants(root, limit=limit):
         try:
             if predicate(node):
                 yield node
@@ -33,9 +33,9 @@ def matching(root, predicate):
             continue
 
 
-def snapshot(root):
+def snapshot(root, limit=768):
     rows = []
-    for node in descendants(root):
+    for node in descendants(root, limit=limit):
         try:
             rows.append({"name": node.name, "role": node.getRoleName()})
         except READ_ERRORS:

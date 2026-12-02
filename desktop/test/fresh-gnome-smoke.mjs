@@ -5,6 +5,7 @@ import path from "node:path";
 import { guestTransport } from "./fresh-gnome-transport.mjs";
 import { waitForRuntime } from "./runtime-wait.mjs";
 import { sourceIdentity, sleep, sha256 } from "./qualification-support.mjs";
+import { freshDatasets } from "./fresh-gnome-datasets.mjs";
 import { freshNativeFiles } from "./fresh-gnome-native-files.mjs";
 import { packagedNetworkSmoke } from "./packaged-network.mjs";
 import { exportProjectFile } from "../../frontend-react/src/utils/projectStore.js";
@@ -15,7 +16,7 @@ const [control, scratch] = process.argv.slice(2), root = path.resolve(import.met
 const transport = await guestTransport(control);
 assert.equal(await fs.realpath(scratch), path.join(path.dirname(path.dirname(control)), "share"));
 const identity = sourceIdentity(root);
-const result = { source_commit: identity.source_commit, source_dirty: identity.source_dirty, automation_host: identity.reference, scope: "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. Project/PDF chooser responses supplied; real native surfaces, datasets, security faults and performance are separate D11 cases.", result: "FAIL", rf_posts: [] };
+const result = { source_commit: identity.source_commit, source_dirty: identity.source_dirty, automation_host: identity.reference, scope: "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel and full-layer dataset cases use actual OS controls. Submitted Print output, other faults/parity/performance and full D11 acceptance remain separate.", result: "FAIL", rf_posts: [] };
 assert.equal(result.source_dirty, false);
 const version = (await fs.readFile(path.join(root, "VERSION"), "utf8")).trim();
 const home = path.join(scratch, "Guest native home — çığ spaces"), file = path.join(scratch, "Türkçe guest.atom-project.json"), pdf = path.join(scratch, "Guest report — çığ.pdf");
@@ -93,6 +94,8 @@ try {
   assert.equal(sha256(await fs.readFile(file)), result.project.sha256);
   result.native_files = {}; result.phase = "actual native file portals";
   await freshNativeFiles({ transport, scratch, sourceCommit: result.source_commit, version, evidence: result.native_files });
+  result.datasets = {}; result.phase = "actual native full-pack dataset import and activation";
+  await freshDatasets({ transport, scratch, sourceCommit: result.source_commit, version, evidence: result.datasets });
   result.result = "PASS";
 } catch (error) {
   result.failure = error.message;

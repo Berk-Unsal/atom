@@ -137,7 +137,7 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
       return { processes: rows, rss_bytes: rows.reduce((sum, row) => sum + row.rss_bytes, 0), pss_bytes: null };
     },
     async fileDialog({ title, operation, target, root }) {
-      assert.ok(["Save A.T.O.M project", "Open A.T.O.M project", "Export project copy", "Save A.T.O.M report"].includes(title));
+      assert.ok(["Save A.T.O.M project", "Open A.T.O.M project", "Export project copy", "Save A.T.O.M report", "Add A.T.O.M dataset pack"].includes(title));
       assert.ok(["save", "open", "cancel"].includes(operation));
       assert.equal(await fs.realpath(root), path.join(config.share, "native-surfaces"));
       assert.ok((await fs.realpath(path.dirname(target))).startsWith(root + path.sep));

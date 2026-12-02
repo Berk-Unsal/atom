@@ -64,6 +64,17 @@ class AuthenticationSequenceTest(unittest.TestCase):
         gui.advance_authentication(application, widgets, API, "fixture", evidence)
         self.assertEqual(events, ["password", "authenticate"])
 
+    def test_full_shell_scene_before_the_prompt_does_not_hide_authentication(self):
+        application, _button, events = self.fixture()
+        application.children = [Node("", "panel") for _index in range(1000)] + application.children
+        self.assertEqual(list(widgets.matching(application, lambda node: node.getRole() == API.ROLE_PASSWORD_TEXT)), [])
+        evidence = state()
+        gui.advance_authentication(application, widgets, API, "fixture", evidence)
+        self.assertEqual(events, ["password", "authenticate"])
+        self.assertEqual(evidence["pre_write_auth_summaries"][0]["nodes_observed"], 1003)
+        self.assertEqual(evidence["password_entry_write_requests"], 1)
+        self.assertEqual(evidence["authentication_submissions"], 1)
+
     def test_observes_delayed_enable_without_rewriting_or_resubmitting(self):
         application, button, events = self.fixture(immediate=False)
         evidence = state()

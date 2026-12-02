@@ -17,9 +17,13 @@ def command(*args):
 def advance_authentication(application, widgets, api, password, evidence):
     # The real submit control is disabled while the native password entry is
     # empty. Fill that entry once, then observe submit becoming actionable.
-    candidates = list(widgets.matching(application, lambda node: node.getRole() == api.ROLE_PASSWORD_TEXT))
+    # The full shell includes its hidden overview/calendar scene before the
+    # modal group; the small file-chooser budget can stop before the prompt.
+    # Expand only this known-owned authentication observation, never actions.
+    tree_limit = 8192
+    candidates = list(widgets.matching(application, lambda node: node.getRole() == api.ROLE_PASSWORD_TEXT, limit=tree_limit))
     if not evidence["password_entry_write_requests"]:
-        summary = {"nodes_observed": len(widgets.snapshot(application)), "password_entries": len(candidates),
+        summary = {"tree_limit": tree_limit, "nodes_observed": len(widgets.snapshot(application, limit=tree_limit)), "password_entries": len(candidates),
                    "password_states": [{name: node.getState().contains(getattr(api, "STATE_" + name.upper()))
                                         for name in ["showing", "enabled", "sensitive"]} for node in candidates[:4]]}
         summaries = evidence.setdefault("pre_write_auth_summaries", [])
@@ -36,7 +40,7 @@ def advance_authentication(application, widgets, api, password, evidence):
         application.clear_cache()
     buttons = list(widgets.matching(application, lambda node:
         node.getRole() == api.ROLE_PUSH_BUTTON and
-        node.name.replace("_", "").strip().casefold() == "authenticate" and widgets.ready(node, api)))
+        node.name.replace("_", "").strip().casefold() == "authenticate" and widgets.ready(node, api), limit=tree_limit))
     if len(buttons) not in evidence["ready_authenticate_counts"]:
         evidence["ready_authenticate_counts"].append(len(buttons))
     if evidence["password_entry_updated"] and len(buttons) == 1 and not evidence["authentication_submissions"]:

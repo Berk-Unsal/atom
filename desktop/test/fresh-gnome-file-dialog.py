@@ -30,7 +30,7 @@ def main():
     assert subprocess.check_output(["findmnt", "-n", "-o", "FSTYPE", "--target", str(root)], text=True).strip() == "9p"
     target = Path(args.target)
     assert target.is_absolute() and target.parent.resolve(strict=True).is_relative_to(root)
-    assert args.title in ["Save A.T.O.M project", "Open A.T.O.M project", "Export project copy", "Save A.T.O.M report"]
+    assert args.title in ["Save A.T.O.M project", "Open A.T.O.M project", "Export project copy", "Save A.T.O.M report", "Add A.T.O.M dataset pack"]
     def owned_portal(pid):
         process = Path(f"/proc/{pid}")
         executable = (process / "exe").resolve(strict=True)

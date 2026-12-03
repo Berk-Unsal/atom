@@ -50,6 +50,25 @@ class DesktopSessionTest(unittest.TestCase):
 
 
 class DesktopLaunchTest(unittest.TestCase):
+    def test_file_menu_uses_its_advertised_open_verb_once(self):
+        requests = []
+        control = fixtures.Node("File", "popup button", click=lambda: requests.append("open") or True)
+        control.getName = lambda _index: "open"
+        application = fixtures.Node("A.T.O.M", "application", [control])
+        evidence = {}
+        gui.open_file_menu(application, widgets, fixtures.API, evidence)
+        self.assertEqual(requests, ["open"])
+        self.assertEqual(evidence["file_menu"]["candidates"][0]["action_names"], ["open"])
+        self.assertEqual(evidence["file_menu"]["activation_requests"], 1)
+
+    def test_ambiguous_or_disabled_file_menu_never_requests_activation(self):
+        for controls in [[fixtures.Node("File", "popup button", enabled=False)],
+                         [fixtures.Node("File", "popup button"), fixtures.Node("File", "popup button")]]:
+            evidence = {}
+            with self.subTest(controls=len(controls)), self.assertRaisesRegex(AssertionError, "not uniquely ready"):
+                gui.open_file_menu(fixtures.Node("A.T.O.M", "application", controls), widgets, fixtures.API, evidence)
+            self.assertNotIn("activation_requests", evidence["file_menu"])
+
     def test_normal_launch_has_no_flags_and_child_output_stays_private(self):
         calls = []
         class Entry:

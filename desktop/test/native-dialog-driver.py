@@ -70,7 +70,7 @@ def find_dialog(applications, pid, title, api, is_ready=ready):
     return None
 
 
-def activate(node):
+def activate(node, action_names=("click", "activate", "press")):
     try:
         action = node.queryAction()
     except NotImplementedError:
@@ -78,7 +78,7 @@ def activate(node):
     # A low-level press may only hold a control down. Prefer a complete
     # activation regardless of the toolkit's enumeration order. Never try
     # another action after a request has already been made.
-    for name in ("click", "activate", "press"):
+    for name in action_names:
         for index in range(action.nActions):
             if action.getName(index) != name:
                 continue

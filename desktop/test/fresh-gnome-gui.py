@@ -112,6 +112,24 @@ def observe_accessibility_attributes(application, widgets):
     return reads
 
 
+def open_file_menu(application, widgets, api, observations):
+    controls = list(widgets.matching(application, lambda node: node.name == "File", limit=8192))
+    ready = [node for node in controls if widgets.ready(node, api)]
+    observations["file_menu"] = {"controls": len(controls), "ready_controls": len(ready), "candidates": []}
+    for node in controls[:4]:
+        action = node.queryAction()
+        observations["file_menu"]["candidates"].append({
+            "role": node.getRoleName(),
+            "states": {flag: node.getState().contains(getattr(api, "STATE_" + flag.upper()))
+                       for flag in ["showing", "enabled", "sensitive"]},
+            "action_names": [action.getName(index)[:48] for index in range(min(action.nActions, 8))]})
+    assert len(ready) == 1, "Native File menu is not uniquely ready"
+    # Chromium MenuButtonController advertises the default action as 'open'.
+    # This menu-specific vocabulary leaves ordinary chooser defaults intact.
+    observations["file_menu"]["activation_requests"] = 1
+    assert widgets.activate(ready[0], action_names=("open", "click", "activate", "press")), "Native File menu exposes no supported action"
+
+
 def default_launch(widgets, api, context, observations):
     """Use the installed desktop entry with no inspection/automation flags."""
     from gi.repository import Gio
@@ -195,8 +213,7 @@ def default_launch(widgets, api, context, observations):
     profile = Path.home() / ".local/share/atom/webview"
     assert profile.is_dir() and profile.stat().st_uid == os.getuid()
     assert command("findmnt", "-n", "-o", "FSTYPE", "--target", str(profile)).stdout.strip() == "ext4"
-    files = list(widgets.matching(application, lambda node: node.name == "File" and widgets.ready(node, api)))
-    assert len(files) == 1 and widgets.activate(files[0]), "Native File menu could not be opened"
+    open_file_menu(application, widgets, api, observations)
     deadline = time.monotonic() + 15
     quit_invoked = False
     while time.monotonic() < deadline:

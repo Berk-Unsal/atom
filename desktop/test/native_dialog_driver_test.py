@@ -41,6 +41,20 @@ class Node:
 
 
 class NativeDriverTest(unittest.TestCase):
+    def test_explicit_menu_open_action_keeps_chooser_defaults_and_never_retries(self):
+        control = Node("File")
+        control.getName = lambda _index: "open"
+        self.assertFalse(driver.activate(control))
+        self.assertFalse(control.clicked)
+        self.assertTrue(driver.activate(control, action_names=("open", "click", "activate", "press")))
+        requests = []
+        control.nActions = 2
+        control.getName = lambda index: ["open", "click"][index]
+        control.doAction = lambda index: requests.append(index) or False
+        with self.assertRaisesRegex(RuntimeError, "refused activation"):
+            driver.activate(control, action_names=("open", "click", "activate", "press"))
+        self.assertEqual(requests, [0])
+
     def test_complete_click_precedes_an_enumerated_press_and_is_not_retried(self):
         class Actions(Node):
             nActions = 3

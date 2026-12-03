@@ -47,6 +47,24 @@ def desktop_environment(exported, uid, session_type):
             "XDG_RUNTIME_DIR": f"/run/user/{uid}", "LANG": "C.UTF-8"}
 
 
+def cloud_init_observation(response, service=""):
+    try:
+        status = json.loads(response.stdout)
+    except (ValueError, TypeError):
+        status = None
+    serialized = json.dumps(status).casefold() if isinstance(status, dict) else ""
+    allowed = {"ActiveState", "SubState", "Result", "ExecMainCode", "ExecMainStatus"}
+    gdm = {}
+    for line in service.splitlines():
+        key, separator, value = line.partition("=")
+        if separator and key in allowed and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", value):
+            gdm[key] = value
+    return {"exit_code": response.returncode, "json_status_parsed": isinstance(status, dict),
+            "package_stage_mentioned": any(name in serialized for name in ["package-update-upgrade-install", "package_update_upgrade_install"]),
+            "user_scripts_mentioned": any(name in serialized for name in ["scripts-user", "scripts_user"]),
+            "gdm_service": gdm}
+
+
 def progress(result, phase):
     result["phase"] = phase
     (OUTPUT / "fresh-gnome-baseline.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -204,7 +222,15 @@ class Guest:
         raise RuntimeError("Fresh guest SSH/boot acknowledgement timed out")
 
     def baseline(self):
-        self.ssh("sudo", "-n", "cloud-init", "status", "--wait", timeout=1800)
+        initialization = self.ssh("sudo", "-n", "cloud-init", "status", "--wait", "--format", "json", timeout=1800, check=False)
+        self.preparation_observations = cloud_init_observation(initialization)
+        if initialization.returncode:
+            try:
+                service = self.ssh("systemctl", "show", "gdm3", "--property=ActiveState,SubState,Result,ExecMainCode,ExecMainStatus", check=False)
+                self.preparation_observations = cloud_init_observation(initialization, service.stdout)
+            except Exception:
+                pass
+            raise RuntimeError(f"Guest cloud-init failed with exit {initialization.returncode}; see bounded preparation observations")
         initial_boot = self.wait_ssh()
         reboot = self.ssh("sudo", "-n", "systemctl", "reboot", check=False)
         assert reboot.returncode in [0, 255], "Guest reboot request failed"
@@ -420,6 +446,18 @@ print(json.dumps(selected))""" % (DESKTOP_VARIABLES, int(shell_ids[0]))
         control.chmod(0o600)
         response = run("node", "desktop/test/fresh-gnome-smoke.mjs", str(control), str(self.share), timeout=900, check=False)
         receipt = json.loads((OUTPUT / "fresh-gnome-smoke.json").read_text())
+        if response.returncode or receipt.get("result") != "PASS":
+            try:
+                output = OUTPUT / "fresh-gnome-smoke-failure.png"
+                if not output.exists():
+                    frame = self.transport / "functional-failure.ppm"
+                    self.qmp("screendump", {"filename": str(frame)})
+                    from PIL import Image
+                    Image.open(frame).save(output)
+                receipt["failure_frame_captured"] = True
+            except Exception:
+                receipt["failure_frame_captured"] = False
+            (OUTPUT / "fresh-gnome-smoke.json").write_text(json.dumps(receipt, indent=2) + "\n")
         assert response.returncode == 0 and receipt.get("result") == "PASS", "Fresh installed functional smoke failed; see scoped receipt"
         return {"result": receipt["result"], "scope": receipt["scope"], "source_commit": receipt["source_commit"]}
 
@@ -498,6 +536,7 @@ def main():
         result["result"] = "FAIL"
         result["failure"] = str(error)
     finally:
+        result["preparation_observations"] = getattr(guest, "preparation_observations", None)
         result["kvm_at_launch"] = getattr(guest, "kvm_at_launch", None)
         result["boot_observation"] = guest.boot_observation()
         result["owned_guest_and_private_image_key_cleanup"] = guest.close()

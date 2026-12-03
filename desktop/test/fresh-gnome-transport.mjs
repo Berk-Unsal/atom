@@ -7,6 +7,7 @@ import net from "node:net";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launchNative } from "./native-launch.mjs";
+import { nativeChooserFailure } from "./qualification-support.mjs";
 
 const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
 const guestExecutable = "/opt/atom-planner/atom-desktop";
@@ -148,9 +149,34 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
       const args = ["env", `HOME=/home/${config.user}`, ...Object.entries(config.desktop_environment).map(([key, value]) => `${key}=${value}`),
         "python3", path.join(config.share, "installer/fresh-gnome-file-dialog.py"),
         "--title", title, "--action", operation, "--target", target, "--root", root, "--nonce", config.nonce];
-      const receipt = execFileSync("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
-        { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });
+      let receipt;
+      try {
+        receipt = execFileSync("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
+          { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });
+      } catch (error) {
+        // Keep the native helper's bounded failure facts, not the SSH command,
+        // session environment or private control arguments in public receipts.
+        throw new Error(nativeChooserFailure(error));
+      }
       return JSON.parse(receipt);
+    },
+    async captureFailureFrame() {
+      const output = path.join(path.dirname(fileURLToPath(import.meta.url)), "../test-results/fresh-gnome-smoke-failure.png");
+      const source = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-vm.py");
+      return JSON.parse(execFileSync("python3", ["-c", `import importlib.util,json,os,pathlib,stat,sys
+from types import SimpleNamespace
+p=json.loads(sys.stdin.readline()); directory=pathlib.Path(p['transport']); monitor=directory/'qmp.sock'
+assert directory.stat().st_uid==os.getuid() and directory.stat().st_mode&0o777==0o700
+assert stat.S_ISSOCK(monitor.lstat().st_mode) and monitor.stat().st_uid==os.getuid()
+spec=importlib.util.spec_from_file_location('owned_frame_vm',p['source']); vm=importlib.util.module_from_spec(spec); spec.loader.exec_module(vm)
+owner=SimpleNamespace(monitor=monitor)
+assert vm.Guest.qmp(owner,'query-name')=={'name':'atom-fresh-gnome-owned'}
+frame=directory/'native-failure.ppm'; vm.Guest.qmp(owner,'screendump',{'filename':str(frame)})
+from PIL import Image
+image=Image.open(frame); assert image.size==(1600,1200)
+image.save(p['output'])
+print(json.dumps({'captured':True,'scope':'Owned VM passive native failure frame before app cleanup','display_pixels':{'width':1600,'height':1200},'input_requests':0}))`],
+        { input: JSON.stringify({ transport: config.transport, output, source }) + "\n", encoding: "utf8", timeout: 15_000, maxBuffer: 4096 }));
     },
     async printAction(appPID, action = "cancel") {
       assert.ok(Number.isSafeInteger(appPID) && appPID > 0);

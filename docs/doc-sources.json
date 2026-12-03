@@ -2717,6 +2717,14 @@
     "docs/assets/desktop-fresh-gnome-quit-action-attempt.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact-source real ready Quit command exposes doDefault, unsupported by the old fixture; no delivered Quit/owned-exit or D11 qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-functional-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source real graphical install/default launch/native Quit and full eight-Cell functional passes, with failed actual native Save and explicit SSH-argument redactions; not full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-preparation-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source requested full GNOME X11 preparation fails before app installation; no native qualification."
     }
   }
 }

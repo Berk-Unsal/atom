@@ -132,6 +132,10 @@ export async function freshDatasets({ transport, scratch, sourceCommit, version,
       assert.equal(sha256(await fs.readFile(path.join(reference.directory, reference.manifest.files[layer]))), originalManifest.sha256[originalManifest.files[layer]]);
     }
     assert.deepEqual(evidence.rf_posts, []); await quit(); evidence.selection_persisted_without_rf_and_owned_exit = true; evidence.result = "PASS";
-  } catch (error) { evidence.failure = error.message; throw error; }
+  } catch (error) {
+    evidence.failure = error.message;
+    evidence.failure_frame = await transport.captureFailureFrame().catch(() => ({ captured: false }));
+    throw error;
+  }
   finally { if (app) { await app.evaluate(({ app }) => app.exit()).catch(() => {}); await app.close().catch(() => {}); if (owned.length) await transport.assertExited(owned); } }
 }

@@ -149,6 +149,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     app = null; await transport.assertExited(owned); evidence.ordinary_quit_and_owned_exit = true; evidence.result = "PASS";
   } catch (error) {
     evidence.failure = error.message;
+    evidence.failure_frame = await transport.captureFailureFrame().catch(() => ({ captured: false }));
     throw error;
   } finally {
     if (app) { await app.evaluate(({ app }) => app.exit()).catch(() => {}); await app.close().catch(() => {}); if (owned.length) await transport.assertExited(owned); }

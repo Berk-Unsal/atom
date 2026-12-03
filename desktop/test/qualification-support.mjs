@@ -6,6 +6,10 @@ import { createHash } from "node:crypto";
 
 export const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+export function nativeChooserFailure(error) {
+  const detail = String(error?.stderr || "").split("\n").findLast((line) => /^(RuntimeError|ChooserActionError):/.test(line));
+  return `Owned guest native chooser failed: ${detail?.slice(0, 4096) || `exit ${Number.isInteger(error?.status) ? error.status : "unknown"}`}`;
+}
 export const distribution = (samples) => {
   const sorted = [...samples].sort((a, b) => a - b);
   return { samples, median: sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2,

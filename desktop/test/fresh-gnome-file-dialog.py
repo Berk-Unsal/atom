@@ -9,6 +9,43 @@ import subprocess
 import time
 
 
+class ChooserActionError(Exception):
+    pass
+
+
+def advance_save_path(dialog, target, api, widgets, state, is_ready):
+    """Write once, then observe the real filename entry within the driver bound."""
+    entries = list(widgets.matching(dialog, lambda node: node.getRole() == api.ROLE_TEXT
+                                   and is_ready(node, api) and node.getState().contains(api.STATE_EDITABLE)))
+    try:
+        named = [node for node in entries if node.name.replace("_", "").strip(" :").casefold()
+                 in ("name", "file name", "filename", "save as")]
+    except widgets.READ_ERRORS:
+        return False
+    candidates = named or (entries if len(entries) == 1 else [])
+    if len(candidates) != 1:
+        return False
+    entry = candidates[0]
+    if not state.get("filename_write_requests"):
+        state["filename_write_requests"] = 1
+        try:
+            accepted = entry.queryEditableText().setTextContents(str(target))
+        except Exception as error:
+            raise ChooserActionError("Native filename write failed") from error
+        if not accepted:
+            raise ChooserActionError("Native filename entry refused text")
+    try:
+        actual = entry.queryText().getText(0, -1)
+    except widgets.READ_ERRORS:
+        return False
+    observation = {"matches_full_path": actual == str(target), "matches_basename": actual == target.name,
+                   "empty": not actual, "characters": len(actual)}
+    observed = state.setdefault("filename_observations", [])
+    if observation not in observed and len(observed) < 8:
+        observed.append(observation)
+    return observation["matches_full_path"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pid", type=int)
@@ -53,6 +90,8 @@ def main():
     visited = set()
     last_tree = []
     toolkits = {}
+    save_state = {}
+    toolkit = None
     while time.monotonic() < deadline:
         while context.pending():
             context.iteration(False)
@@ -83,7 +122,7 @@ def main():
         if dialog is not None:
             last_tree = widgets.snapshot(dialog)
             if not selected:
-                selected = (widgets.set_save_path(dialog, target, pyatspi, is_ready=is_ready) if args.action == "save"
+                selected = (advance_save_path(dialog, target, pyatspi, widgets, save_state, is_ready) if args.action == "save"
                             else widgets.select_open_path(dialog, target, pyatspi, visited, is_ready=is_ready))
                 time.sleep(0.2)
                 continue
@@ -91,10 +130,10 @@ def main():
             if button:
                 print(json.dumps({"pid": pid, "portal": executable.name, "toolkit": toolkit, "title": args.title,
                                   "operation": args.action, "button": button, "target": str(target),
-                                  "native_widgets_only": True, "tree": last_tree[-80:]}, ensure_ascii=False))
+                                  "native_widgets_only": True, "save_observations": save_state, "tree": last_tree[-80:]}, ensure_ascii=False))
                 return
         time.sleep(0.2)
-    raise RuntimeError("Owned fresh-GNOME file chooser did not complete: " + json.dumps(last_tree[-80:], ensure_ascii=False))
+    raise RuntimeError("Owned fresh-GNOME file chooser did not complete: " + json.dumps({"toolkit": toolkit, "save": save_state}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

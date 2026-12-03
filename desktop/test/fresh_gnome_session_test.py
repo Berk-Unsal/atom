@@ -1,8 +1,11 @@
 import importlib.util
+import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 
 def module(name, filename):
@@ -16,9 +19,107 @@ vm = module("fresh_vm_session", "fresh-gnome-vm.py")
 gui = module("fresh_gui_launch", "fresh-gnome-gui.py")
 widgets = module("fresh_native_widgets", "native-dialog-driver.py")
 fixtures = module("fresh_gui_fixtures", "fresh_gnome_gui_test.py")
+chooser = module("fresh_native_chooser", "fresh-gnome-file-dialog.py")
+
+
+class NativeSaveObservationTest(unittest.TestCase):
+    class API(fixtures.API):
+        ROLE_TEXT, STATE_EDITABLE = "text", 5
+
+    def fixture(self, accepted=True):
+        data = {"text": "original filename", "writes": []}
+        def write(value):
+            data["writes"].append(value)
+            return accepted
+        entry = fixtures.Node("Name:", self.API.ROLE_TEXT, write=write)
+        entry.queryText = lambda: SimpleNamespace(getText=lambda *_args: data["text"])
+        dialog = fixtures.Node("Save A.T.O.M project", "dialog", [entry])
+        return dialog, data
+
+    def test_delayed_native_text_is_observed_without_rewriting_or_early_acceptance(self):
+        target = Path("/tmp/Çankaya çığ.atom-project.json")
+        dialog, _data = self.fixture()
+        with self.assertRaisesRegex(RuntimeError, "did not retain"):
+            widgets.set_save_path(dialog, target, self.API)
+        dialog, data = self.fixture()
+        state = {}
+        self.assertFalse(chooser.advance_save_path(dialog, target, self.API, widgets, state, widgets.ready))
+        data["text"] = str(target)
+        self.assertTrue(chooser.advance_save_path(dialog, target, self.API, widgets, state, widgets.ready))
+        self.assertEqual(data["writes"], [str(target)])
+        self.assertEqual(state["filename_write_requests"], 1)
+
+    def test_basename_alone_does_not_prove_the_requested_native_destination(self):
+        target = Path("/tmp/Çankaya çığ.atom-project.json")
+        dialog, data = self.fixture(); data["text"] = target.name
+        state = {}
+        for _index in range(2):
+            self.assertFalse(chooser.advance_save_path(dialog, target, self.API, widgets, state, widgets.ready))
+        self.assertEqual(data["writes"], [str(target)])
+        self.assertEqual(state["filename_observations"], [{"matches_full_path": False, "matches_basename": True,
+                                                         "empty": False, "characters": len(target.name)}])
+        self.assertNotIn(target.name, json.dumps(state))
+
+    def test_refused_native_write_is_not_replayed(self):
+        dialog, data = self.fixture(accepted=False)
+        state = {}; target = Path("/tmp/project.json")
+        with self.assertRaisesRegex(chooser.ChooserActionError, "refused text"):
+            chooser.advance_save_path(dialog, target, self.API, widgets, state, widgets.ready)
+        self.assertFalse(chooser.advance_save_path(dialog, target, self.API, widgets, state, widgets.ready))
+        self.assertEqual(data["writes"], [str(target)])
+
+    def test_ambiguous_filename_controls_never_receive_input(self):
+        dialog, data = self.fixture()
+        dialog.children.append(dialog.children[0]); state = {}
+        self.assertFalse(chooser.advance_save_path(dialog, Path("/tmp/project.json"), self.API, widgets, state, widgets.ready))
+        self.assertEqual(data["writes"], [])
+        self.assertNotIn("filename_write_requests", state)
+
+
+class FunctionalFailureFrameTest(unittest.TestCase):
+    def test_owned_vm_retains_a_failure_frame_when_the_previous_renderer_has_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); transport = root / "transport"; transport.mkdir()
+            output = root / "output"; output.mkdir()
+            receipt = output / "fresh-gnome-smoke.json"; receipt.write_text(json.dumps({"result": "FAIL"}))
+            calls = []
+            owner = SimpleNamespace(session_type="wayland", expected_session="wayland", transport=transport, share=root,
+                                    uid=1001, user="atom-ci", port=45000, marker="fixture", desktop_environment={},
+                                    qmp=lambda command, arguments: calls.append((command, arguments)))
+            image = SimpleNamespace(save=lambda target: target.write_bytes(b"stub owned VM frame"))
+            pil = SimpleNamespace(Image=SimpleNamespace(open=lambda _path: image))
+            with mock.patch.object(vm, "run", return_value=SimpleNamespace(returncode=1)), mock.patch.object(vm, "OUTPUT", output), \
+                    mock.patch.dict("sys.modules", {"PIL": pil}), self.assertRaisesRegex(AssertionError, "functional smoke failed"):
+                vm.Guest.functional_smoke(owner)
+            self.assertEqual(calls, [("screendump", {"filename": str(transport / "functional-failure.ppm")})])
+            self.assertTrue((output / "fresh-gnome-smoke-failure.png").exists())
+            self.assertTrue(json.loads(receipt.read_text())["failure_frame_captured"])
+            owner.qmp = lambda *_args: self.fail("An earlier native failure frame must survive cleanup")
+            with mock.patch.object(vm, "run", return_value=SimpleNamespace(returncode=1)), mock.patch.object(vm, "OUTPUT", output), \
+                    self.assertRaisesRegex(AssertionError, "functional smoke failed"):
+                vm.Guest.functional_smoke(owner)
+            self.assertEqual((output / "fresh-gnome-smoke-failure.png").read_bytes(), b"stub owned VM frame")
 
 
 class DesktopSessionTest(unittest.TestCase):
+    def test_preparation_error_keeps_only_module_flags_and_bounded_service_facts(self):
+        response = SimpleNamespace(returncode=1, stdout=json.dumps({"status": "error", "errors": [
+            "scripts-user failed with private-fixture-password", "cc_package_update_upgrade_install failed"]}))
+        data = vm.cloud_init_observation(response, "ActiveState=failed\nResult=exit-code\nExecMainStatus=1\nSecret=private-key\n")
+        self.assertTrue(data["json_status_parsed"])
+        self.assertTrue(data["user_scripts_mentioned"])
+        self.assertTrue(data["package_stage_mentioned"])
+        self.assertEqual(data["gdm_service"], {"ActiveState": "failed", "Result": "exit-code", "ExecMainStatus": "1"})
+        self.assertNotIn("private", json.dumps(data))
+
+    def test_unparsed_preparation_output_and_foreign_service_values_are_not_published(self):
+        data = vm.cloud_init_observation(SimpleNamespace(returncode=255, stdout="private bootstrap output"),
+                                         "ActiveState=arbitrary sensitive text\n")
+        self.assertFalse(data["json_status_parsed"])
+        self.assertEqual(data["exit_code"], 255)
+        self.assertEqual(data["gdm_service"], {})
+        self.assertNotIn("private", json.dumps(data))
+
     def environment(self):
         return {"DISPLAY": ":1", "WAYLAND_DISPLAY": "wayland-1", "XAUTHORITY": "/run/user/1001/gdm/Xauthority",
                 "XDG_CURRENT_DESKTOP": "ubuntu:GNOME", "XDG_SESSION_TYPE": "tty"}

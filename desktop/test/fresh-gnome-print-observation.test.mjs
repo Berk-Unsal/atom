@@ -4,13 +4,16 @@ import { EventEmitter } from "node:events";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { observeNativePrint } from "./fresh-gnome-print-observation.mjs";
+import { observeNativePrint, probeHiddenReport } from "./fresh-gnome-print-observation.mjs";
 
 const require = createRequire(import.meta.url), { ReportFiles } = require("../lib/report-files.cjs");
 function install(t) {
   const original = ReportFiles.prototype.output;
-  t.after(() => { ReportFiles.prototype.output = original; delete globalThis.__atomFreshPrintObservations; });
-  observeNativePrint({ app: { getAppPath: () => fileURLToPath(new URL("..", import.meta.url)) } });
+  t.after(() => { ReportFiles.prototype.output = original; delete globalThis.__atomFreshPrintObservations; delete globalThis.__atomFreshHiddenReportProbe; });
+  const app = new EventEmitter();
+  app.getAppPath = () => fileURLToPath(new URL("..", import.meta.url));
+  observeNativePrint({ app });
+  return app;
 }
 function request() {
   const bytes = Buffer.from("<!doctype html><h1>private retained report bytes</h1>");
@@ -77,4 +80,77 @@ test("record count is bounded while every real output still runs", async (t) => 
   const files = new ReportFiles({ createSurface: async () => surface((_options, callback) => { calls++; callback(true); }) });
   for (let index = 0; index < 12; index++) await files.output(request());
   assert.equal(calls, 12); assert.equal(globalThis.__atomFreshPrintObservations.length, 8);
+});
+
+test("passive load events exclude private URLs and release only their own listeners", async (t) => {
+  const app = install(t), contents = new EventEmitter(), hooks = {}, isolated = { webRequest: {} };
+  const unrelated = () => {};
+  app.on("web-contents-created", unrelated);
+  for (const name of ["onResponseStarted", "onCompleted", "onErrorOccurred"]) isolated.webRequest[name] = (callback) => { hooks[name] = callback; };
+  const error = new Error("Report surface did not load");
+  const files = new ReportFiles({ createSurface: async () => {
+    app.emit("session-created", isolated); app.emit("web-contents-created", {}, contents);
+    for (let i = 0; i < 32; i++) contents.emit("did-start-loading");
+    contents.emit("did-fail-load", {}, -20, "private error", "atom-report://private/report.html", true);
+    hooks.onErrorOccurred({ url: "atom-report://private/report.html", resourceType: "mainFrame", error: "net::ERR_BLOCKED_BY_CLIENT" });
+    throw error;
+  } });
+  await assert.rejects(files.output(request()), (value) => value === error);
+  const observed = globalThis.__atomFreshPrintObservations[0];
+  assert.equal(observed.load.events.length, 24);
+  assert.deepEqual(observed.load.network, [{ event: "onErrorOccurred", type: "mainFrame", report_scheme: true, error: "net::ERR_BLOCKED_BY_CLIENT" }]);
+  assert.ok(!JSON.stringify(observed).includes("private"));
+  assert.deepEqual(app.listeners("web-contents-created"), [unrelated]);
+  assert.equal(app.listenerCount("session-created"), 0); assert.equal(contents.eventNames().length, 0);
+  assert.ok(Object.values(hooks).every((value) => value === null));
+});
+
+test("load failure records numeric codes without arbitrary descriptions", async (t) => {
+  const app = install(t), contents = new EventEmitter();
+  const files = new ReportFiles({ createSurface: async () => {
+    app.emit("web-contents-created", {}, contents);
+    contents.emit("did-fail-load", {}, -20, "private description", "private URL", true);
+    contents.emit("render-process-gone", {}, { reason: "oom" });
+    throw new Error("Report surface did not load");
+  } });
+  await assert.rejects(files.output(request()));
+  assert.deepEqual(globalThis.__atomFreshPrintObservations[0].load.events, [
+    { event: "did-fail-load", code: -20, main_frame: true }, { event: "render-process-gone", reason: "oom" },
+  ]);
+});
+
+test("separate hidden probe preserves actual HTML and security without native Print or acceptance", async (t) => {
+  const app = install(t), parent = {}, error = new Error("Report surface did not load");
+  const files = new ReportFiles({ createSurface: async () => {
+    app.emit("browser-window-created", {}, { getParentWindow: () => parent }); throw error;
+  } });
+  const payload = request(); await assert.rejects(files.output(payload), (value) => value === error);
+  let options, handler, beforeRequest, destroyed = false, seenHTML;
+  const isolated = new EventEmitter();
+  Object.assign(isolated, { setPermissionRequestHandler() {}, setPermissionCheckHandler() {},
+    protocol: { handle: (_scheme, callback) => { handler = callback; }, unhandle() {} },
+    webRequest: { onBeforeRequest: (callback) => { beforeRequest = callback; } } });
+  function BrowserWindow(value) {
+    options = value;
+    const window = new EventEmitter(), contents = new EventEmitter();
+    contents.id = 31; contents.setWindowOpenHandler = () => {};
+    Object.assign(window, { webContents: contents, setMenu() {}, isDestroyed: () => destroyed,
+      destroy() { destroyed = true; window.emit("closed"); },
+      async loadURL(url) {
+        const response = handler({ url, method: "GET" }); seenHTML = await response.text();
+        let decision; beforeRequest({ url, webContentsId: 31, resourceType: "mainFrame" }, (value) => { decision = value; });
+        assert.deepEqual(decision, { cancel: false });
+        assert.ok(response.headers.get("content-security-policy").includes("script-src 'none'"));
+      } });
+    return window;
+  }
+  const receipt = await probeHiddenReport({ BrowserWindow, session: { fromPartition: (name) => { assert.ok(!name.startsWith("persist:")); return isolated; } } });
+  assert.equal(options.show, false); assert.equal(options.parent, parent);
+  assert.equal(options.webPreferences.backgroundThrottling, false);
+  assert.equal(options.webPreferences.sandbox, true); assert.equal(options.webPreferences.javascript, false);
+  assert.equal(options.webPreferences.contextIsolation, true); assert.equal(options.webPreferences.nodeIntegration, false);
+  assert.equal(seenHTML, payload.bytes.toString()); assert.equal(receipt.html_sha256, payload.sha256);
+  assert.ok(receipt.loaded && receipt.supporting_only && receipt.original_case_still_failed && destroyed);
+  assert.ok(!globalThis.__atomFreshPrintObservations[0].invoked);
+  assert.deepEqual(await probeHiddenReport({}), { supporting_only: true, unavailable: true });
 });

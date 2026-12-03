@@ -2769,6 +2769,14 @@
     "docs/assets/desktop-native-header-ocr-diagnostic.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Offline Ubuntu 5.3.4 saved-frame OCR reproduction and exact candidate-helper fingerprints with mocked input; not native application acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-wayland-report-load-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen f2c1ef6 actual fresh GNOME partial pass and real pre-Print report-load timeout; source, session, cleanup and failed overall acceptance remain explicit."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-report-load-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen f2c1ef6 actual fresh GNOME partial pass and real pre-Print report-load timeout; source, session, cleanup and failed overall acceptance remain explicit."
     }
   }
 }

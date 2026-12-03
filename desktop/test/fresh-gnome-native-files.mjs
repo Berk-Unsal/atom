@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { waitForRuntime } from "./runtime-wait.mjs";
 import { sleep, sha256 } from "./qualification-support.mjs";
 import { exportProjectFile } from "../../frontend-react/src/utils/projectStore.js";
-import { observeNativePrint } from "./fresh-gnome-print-observation.mjs";
+import { observeNativePrint, probeHiddenReport } from "./fresh-gnome-print-observation.mjs";
 
 export async function freshNativeFiles({ transport, scratch, sourceCommit, version, evidence }) {
   const root = path.join(scratch, "native-surfaces"), home = path.join(root, "Native home — çığ spaces"), documents = path.join(root, "Documents — çığ");
@@ -157,6 +157,9 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     if (app) evidence.print_observations = await app.evaluate(() => globalThis.__atomFreshPrintObservations || []).catch(() => []);
     if (nativePID) evidence.native_environment_after_print_failure = await transport.nativeEnvironment(nativePID).catch(() => ({ unavailable: true }));
     evidence.failure_frame = await transport.captureFailureFrame().catch(() => ({ captured: false }));
+    if (app && evidence.print_observations?.some((row) => row.surface_rejected && row.reason === "Report surface did not load")) {
+      evidence.hidden_report_probe = await app.evaluate(probeHiddenReport).catch(() => ({ supporting_only: true, unavailable: true }));
+    }
     throw error;
   } finally {
     if (app) { await app.evaluate(({ app }) => app.exit()).catch(() => {}); await app.close().catch(() => {}); if (owned.length) await transport.assertExited(owned); }

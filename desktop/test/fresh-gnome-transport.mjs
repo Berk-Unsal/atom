@@ -168,12 +168,13 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
             const expectedLabels = title === "Open A.T.O.M project" ? ["atom", "cancel", "open", "project", "select"] : ["add", "atom", "cancel", "dataset", "pack", "select"];
             assert.deepEqual(Object.keys(observation.labels).sort(), expectedLabels);
             assert.ok(Object.values(observation.labels).every((value) => value === true));
-            if (observation.select_bounds) {
-              const bounds = observation.select_bounds;
+            for (const key of ["select_bounds", "caption_bounds"]) if (observation[key]) {
+              const bounds = observation[key];
               assert.ok(Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isSafeInteger));
               assert.ok(0 <= bounds[0] && bounds[0] < bounds[2] && bounds[2] <= 1600);
               assert.ok(0 <= bounds[1] && bounds[1] < bounds[3] && bounds[3] <= 1200);
             }
+            if (observation.caption_mode !== undefined) assert.equal(observation.caption_mode, 7);
             locationObservation = observation;
             return acknowledgment;
           });

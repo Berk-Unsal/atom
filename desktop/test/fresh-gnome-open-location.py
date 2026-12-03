@@ -76,6 +76,7 @@ def wait_for_location(qmp, capture, title, localizer=None):
             receipt = observe_and_send_location(qmp, capture(frames), title, last_observations, deadline, localizer)
             return {**receipt, "observation": {"frames": frames, "layout": last_observations[-1]["mode"],
                                                 "labels": last_observations[-1]["labels"],
+                                                **({"caption_bounds": last_observations[-1]["caption_bounds"], "caption_mode": last_observations[-1]["caption_mode"]} if "caption_bounds" in last_observations[-1] else {}),
                                                 **({"select_bounds": last_observations[-1]["select_bounds"]} if "select_bounds" in last_observations[-1] else {})}}
         except LocationLabelsMissing:
             # Read-only paint/recognition observations are repeatable; QMP

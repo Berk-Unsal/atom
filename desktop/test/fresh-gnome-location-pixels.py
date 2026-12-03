@@ -57,6 +57,20 @@ def header_band(words, title, size):
     return (left, top, size[0], bottom) if 0 <= top < bottom <= size[1] else None
 
 
+def title_band(words, title, header, select):
+    required = {normalized(word) for word in title.split()} - {"atom"}
+    anchors = []
+    for label in required:
+        matches = [word for word in words if normalized(word["text"]) == label and header[0] < word["left"] < header[2]
+                   and header[1] <= word["top"] < word["top"] + word["height"] <= header[3]]
+        if len(matches) != 1: return None
+        anchors.extend(matches)
+    return [max(header[0], min(word["left"] for word in anchors) - 6),
+            max(header[1], select[1] + 4),
+            min(header[2], max(word["left"] + word["width"] for word in anchors) + 6),
+            min(header[3], select[3] - 4)]
+
+
 def observe_header(png, title, deadline, labeler):
     def ocr(file, mode, tsv=False):
         remaining = deadline - time.monotonic()
@@ -70,7 +84,10 @@ def observe_header(png, title, deadline, labeler):
                  for row in csv.DictReader(io.StringIO(raw), delimiter="\t") if row.get("level") == "5" and row.get("text", "").strip()]
         labels = labeler(" ".join(word["text"] for word in words), title)
         observation = {"mode": 11, "labels": labels, "localized_header": True}
-        if not all(value for name, value in labels.items() if name != "select"):
+        # The full-frame model can omit the dotted brand in the actual title.
+        # Use the other exact title words and unique Cancel only to locate
+        # the header, then require the complete title from its own pixels.
+        if not all(value for name, value in labels.items() if name not in ("select", "atom")):
             return observation
         from PIL import Image
         image = Image.open(png).convert("RGB")
@@ -87,6 +104,16 @@ def observe_header(png, title, deadline, labeler):
             crop.resize((crop.width * 4, crop.height * 4)).save(target)
             labels["select"] = normalized(ocr(target, 7)) == "select"
             observation["select_bounds"] = bounds
+            labels["atom"] = False
+            caption_bounds = title_band(words, title, band, bounds)
+            if caption_bounds is None: return observation
+            caption = image.crop(caption_bounds)
+            caption_target = Path(png).with_name("open-location-header.png")
+            caption.resize((caption.width * 6, caption.height * 6)).save(caption_target)
+            caption_labels = labeler(ocr(caption_target, 7), title)
+            caption_labels["select"] = labels["select"]
+            caption_labels["cancel"] = labels["cancel"]
+            observation.update(labels=caption_labels, caption_bounds=caption_bounds, caption_mode=7)
         return observation
     except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
         return {"mode": 11, "ocr_error": type(error).__name__, "localized_header": True}

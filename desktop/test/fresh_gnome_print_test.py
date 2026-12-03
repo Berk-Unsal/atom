@@ -87,6 +87,37 @@ class PrintPixelsTest(unittest.TestCase):
 
 
 class TabletInputTest(unittest.TestCase):
+    def test_header_recovers_brand_from_actual_caption_without_dropping_required_labels(self):
+        tsv = "level\tleft\ttop\twidth\theight\ttext\n" + "\n".join(
+            "5\t%s\t300\t%s\t14\t%s" % (left, width, text)
+            for left, width, text in [(100, 45, "Cancel"), (400, 25, "Add"), (500, 55, "dataset"), (600, 30, "pack")])
+        class Image:
+            size = (1600, 1200); width = 1600
+            def convert(self, _mode): return self
+            def crop(self, _bounds): return Crop()
+        class Crop:
+            width = 100; height = 50
+            def resize(self, _size): return self
+            def save(self, _target): pass
+        caption = ["Add A.T.O.M dataset pack"]
+        full_frame = [tsv]
+        def ocr(args, **_kwargs):
+            file = Path(args[1]).name
+            return SimpleNamespace(stdout=full_frame[0] if file == "owned-frame.png" else "Select" if file == "open-location-select.png" else caption[0])
+        with mock.patch.dict("sys.modules", {"PIL": SimpleNamespace(Image=SimpleNamespace(open=lambda _file: Image()))}), mock.patch.object(pixels.subprocess, "run", side_effect=ocr), mock.patch.object(pixels.time, "monotonic", return_value=0), mock.patch.object(pixels, "orange_regions", return_value=[(900, 10, 980, 40)]):
+            row = pixels.observe_header(Path("owned-frame.png"), "Add A.T.O.M dataset pack", 12, location.location_labels)
+            self.assertTrue(all(row["labels"].values()))
+            self.assertEqual(row["caption_bounds"], [394, 294, 636, 316])
+            full_frame[0] += "\n5\t50\t50\t35\t14\tA.T.O.M"
+            for missing in ["Add dataset pack", "Add A.T.O.M pack", "A.T.O.M dataset pack", "Add A.T.0.M dataset pack", "Add A.T.X.M dataset pack"]:
+                caption[0] = missing
+                row = pixels.observe_header(Path("owned-frame.png"), "Add A.T.O.M dataset pack", 12, location.location_labels)
+                self.assertFalse(all(row["labels"].values()))
+            caption[0] = "Add A.T.O.M dataset pack"
+            full_frame[0] += "\n5\t700\t300\t30\t14\tAdd"
+            row = pixels.observe_header(Path("owned-frame.png"), "Add A.T.O.M dataset pack", 12, location.location_labels)
+            self.assertFalse(all(row["labels"].values()))
+
     def test_same_header_caption_geometry_rejects_other_rows_and_ambiguous_cancel(self):
         words = [{"text": "Cancel", "left": 100, "top": 300, "width": 45, "height": 14},
                  {"text": "Open", "left": 400, "top": 300, "width": 35, "height": 14},
@@ -127,6 +158,13 @@ class TabletInputTest(unittest.TestCase):
         self.assertEqual(captures, [1, 2]); self.assertEqual(len(calls), 1)
         self.assertEqual(receipt["observation"]["frames"], 2)
         self.assertTrue(all(receipt["observation"]["labels"].values()))
+        calls, qmp = self.fixture()
+        labels = {label: True for label in location.location_labels("", "Open A.T.O.M project")}
+        localized = {"mode": 11, "labels": labels, "caption_mode": 7, "caption_bounds": [300, 100, 500, 130], "select_bounds": [600, 100, 680, 134]}
+        receipt = location.wait_for_location(qmp, lambda _number: Path("frame.png"), "Open A.T.O.M project", localizer=lambda *_args: localized)
+        self.assertEqual(receipt["observation"]["caption_mode"], 7)
+        self.assertEqual(receipt["observation"]["caption_bounds"], localized["caption_bounds"])
+        self.assertEqual(len(calls), 1)
 
     def test_qmp_input_failure_is_fatal_without_another_frame_or_input(self):
         calls = []; captures = []

@@ -1,0 +1,392 @@
+{
+  "scope": "Offline original-frame native header observation only. No app, input, import or native acceptance.",
+  "tesseract": "tesseract 5.3.4",
+  "packages": [
+    "python3-pil:amd64\t10.2.0-1ubuntu1.5",
+    "tesseract-ocr\t5.3.4-1build5",
+    "tesseract-ocr-eng\t1:4.1.0-2"
+  ],
+  "helper_sha256": {
+    "/location.py": "2b9e98e50613ad6bc2122cb862e2418d84980326dbcbf0cd884a353a9f12b3ef",
+    "/original.py": "08940f59335a9b2152553250f03a3062c86e039b12fa78793f858503afdfbe11",
+    "/candidate.py": "d75def8bc9387b4386e2c0c5052c991f19dbc7169baacf64fd37513056173514",
+    "/probe.py": "767eec44e720408a9b7102f070bbbcb96829c61919a05b41bd631944c670105e"
+  },
+  "input_requests": 0,
+  "frames": [
+    {
+      "frame": "dataset-wayland",
+      "sha256": "e6ecf61c1a6ceb846f3b263fb50832743d2ece10c044c3001e950c147f704355",
+      "expected_complete": true,
+      "original": {
+        "mode": 11,
+        "labels": {
+          "add": true,
+          "atom": false,
+          "cancel": true,
+          "dataset": true,
+          "pack": true,
+          "select": false
+        },
+        "localized_header": true
+      },
+      "candidate": {
+        "mode": 11,
+        "labels": {
+          "add": true,
+          "atom": true,
+          "cancel": true,
+          "dataset": true,
+          "pack": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1161,
+          352,
+          1240,
+          386
+        ],
+        "caption_bounds": [
+          744,
+          356,
+          929,
+          382
+        ],
+        "caption_mode": 7
+      },
+      "complete": true
+    },
+    {
+      "frame": "dataset-x11",
+      "sha256": "c361a161055fe7a53c1b6b4b74369eec9b0814db311ba94744663f4fe215b8cd",
+      "expected_complete": true,
+      "original": {
+        "mode": 11,
+        "labels": {
+          "add": true,
+          "atom": true,
+          "cancel": true,
+          "dataset": true,
+          "pack": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1158,
+          417,
+          1237,
+          451
+        ]
+      },
+      "candidate": {
+        "mode": 11,
+        "labels": {
+          "add": true,
+          "atom": true,
+          "cancel": true,
+          "dataset": true,
+          "pack": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1158,
+          417,
+          1237,
+          451
+        ],
+        "caption_bounds": [
+          741,
+          421,
+          926,
+          447
+        ],
+        "caption_mode": 7
+      },
+      "complete": true
+    },
+    {
+      "frame": "project-wayland",
+      "sha256": "d9d4f65c6edee27e6e69b94c091af8328ff64aad19206e6080ec48018abe333f",
+      "expected_complete": true,
+      "original": {
+        "mode": 11,
+        "labels": {
+          "atom": true,
+          "cancel": true,
+          "open": true,
+          "project": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1161,
+          352,
+          1240,
+          386
+        ]
+      },
+      "candidate": {
+        "mode": 11,
+        "labels": {
+          "atom": true,
+          "cancel": true,
+          "open": true,
+          "project": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1161,
+          352,
+          1240,
+          386
+        ],
+        "caption_bounds": [
+          759,
+          356,
+          914,
+          382
+        ],
+        "caption_mode": 7
+      },
+      "complete": true
+    },
+    {
+      "frame": "project-x11",
+      "sha256": "210b231d3b5c2dadbb39939981ba563e9fd8015096d3014673c14a9121599d93",
+      "expected_complete": true,
+      "original": {
+        "mode": 11,
+        "labels": {
+          "atom": true,
+          "cancel": true,
+          "open": true,
+          "project": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1158,
+          417,
+          1237,
+          451
+        ]
+      },
+      "candidate": {
+        "mode": 11,
+        "labels": {
+          "atom": true,
+          "cancel": true,
+          "open": true,
+          "project": true,
+          "select": true
+        },
+        "localized_header": true,
+        "header_candidates": 1,
+        "select_bounds": [
+          1158,
+          417,
+          1237,
+          451
+        ],
+        "caption_bounds": [
+          756,
+          421,
+          912,
+          447
+        ],
+        "caption_mode": 7
+      },
+      "complete": true
+    },
+    {
+      "frame": "no-dialog",
+      "sha256": "50a2ead2d20a2b740cab78ba7e9e9382d241819c55c3f2e0719beaf625e39bde",
+      "expected_complete": false,
+      "original": {
+        "mode": 11,
+        "labels": {
+          "add": false,
+          "atom": true,
+          "cancel": false,
+          "dataset": false,
+          "pack": false,
+          "select": true
+        },
+        "localized_header": true
+      },
+      "candidate": {
+        "mode": 11,
+        "labels": {
+          "add": false,
+          "atom": true,
+          "cancel": false,
+          "dataset": false,
+          "pack": false,
+          "select": true
+        },
+        "localized_header": true
+      },
+      "complete": false
+    }
+  ],
+  "expected_classifications_passed": true,
+  "container_image_id": "sha256:8e80b4eeabf790e816bf1d1078c3335b543bd8daeb92852ff57d51f4738b4593",
+  "network": "none",
+  "cpus": 2,
+  "memory_MiB": 768,
+  "earlier_pilots": [
+    {
+      "scope": "Whole-width four-times header crop with block OCR; literal brand still missing in both dataset frames.",
+      "helper_sha256": {
+        "/location.py": "2b9e98e50613ad6bc2122cb862e2418d84980326dbcbf0cd884a353a9f12b3ef",
+        "/original.py": "08940f59335a9b2152553250f03a3062c86e039b12fa78793f858503afdfbe11",
+        "/candidate.py": "63bf9760ec763490c64bb301f5bf5ae6a230bb7c3de0697e433a45256fdb991d",
+        "/probe.py": "767eec44e720408a9b7102f070bbbcb96829c61919a05b41bd631944c670105e"
+      },
+      "expected_classifications_passed": false,
+      "dataset_candidate_observations": [
+        {
+          "frame": "dataset-wayland",
+          "candidate": {
+            "mode": 11,
+            "labels": {
+              "add": true,
+              "atom": false,
+              "cancel": true,
+              "dataset": true,
+              "pack": true,
+              "select": true
+            },
+            "localized_header": true,
+            "header_candidates": 1,
+            "select_bounds": [
+              1161,
+              352,
+              1240,
+              386
+            ],
+            "caption_bounds": [
+              431,
+              342,
+              1260,
+              394
+            ],
+            "caption_mode": 6
+          },
+          "complete": false
+        },
+        {
+          "frame": "dataset-x11",
+          "candidate": {
+            "mode": 11,
+            "labels": {
+              "add": true,
+              "atom": false,
+              "cancel": true,
+              "dataset": true,
+              "pack": true,
+              "select": true
+            },
+            "localized_header": true,
+            "header_candidates": 1,
+            "select_bounds": [
+              1158,
+              417,
+              1237,
+              451
+            ],
+            "caption_bounds": [
+              428,
+              407,
+              1257,
+              459
+            ],
+            "caption_mode": 6
+          },
+          "complete": false
+        }
+      ]
+    },
+    {
+      "scope": "Anchor-derived title crop with excessive vertical whitespace; literal brand still missing in both dataset frames.",
+      "helper_sha256": {
+        "/location.py": "2b9e98e50613ad6bc2122cb862e2418d84980326dbcbf0cd884a353a9f12b3ef",
+        "/original.py": "08940f59335a9b2152553250f03a3062c86e039b12fa78793f858503afdfbe11",
+        "/candidate.py": "ccc330a61d012f4f0ee3f27c9b4856debf17ce475e56515043c47e9047d4a196",
+        "/probe.py": "767eec44e720408a9b7102f070bbbcb96829c61919a05b41bd631944c670105e"
+      },
+      "expected_classifications_passed": false,
+      "dataset_candidate_observations": [
+        {
+          "frame": "dataset-wayland",
+          "candidate": {
+            "mode": 11,
+            "labels": {
+              "add": true,
+              "atom": false,
+              "cancel": true,
+              "dataset": true,
+              "pack": true,
+              "select": true
+            },
+            "localized_header": true,
+            "header_candidates": 1,
+            "select_bounds": [
+              1161,
+              352,
+              1240,
+              386
+            ],
+            "caption_bounds": [
+              744,
+              349,
+              929,
+              389
+            ],
+            "caption_mode": 7
+          },
+          "complete": false
+        },
+        {
+          "frame": "dataset-x11",
+          "candidate": {
+            "mode": 11,
+            "labels": {
+              "add": true,
+              "atom": false,
+              "cancel": true,
+              "dataset": true,
+              "pack": true,
+              "select": true
+            },
+            "localized_header": true,
+            "header_candidates": 1,
+            "select_bounds": [
+              1158,
+              417,
+              1237,
+              451
+            ],
+            "caption_bounds": [
+              741,
+              414,
+              926,
+              454
+            ],
+            "caption_mode": 7
+          },
+          "complete": false
+        }
+      ]
+    }
+  ]
+}

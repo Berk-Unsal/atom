@@ -1,0 +1,596 @@
+{
+  "source_commit": "6e01c3429285ac91e191b9747c5eaec46fd4155a",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/46935621206",
+  "scope": "Exact-source unsuccessful graphical authentication attempt. The actual GTK4 Install action and OS postponement action occur once; authentication submissions remain zero and no installed/default-launch/D11 pass is inferred.",
+  "baseline": {
+    "source_commit": "6e01c3429285ac91e191b9747c5eaec46fd4155a",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "actual GNOME Software local package installation",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "baseline": {
+      "gnome_session": {
+        "seat": "seat0",
+        "type": "wayland",
+        "active": true,
+        "class": "user"
+      },
+      "kernel": "6.8.0-151-generic",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "packages": [
+        "gdm3\t46.2-1ubuntu1~24.04.9",
+        "gnome-shell\t46.0-0ubuntu6~24.04.18",
+        "gnome-software\t46.0-1ubuntu2",
+        "ubuntu-session\t46.0-1ubuntu4"
+      ],
+      "developer_tools_found": [],
+      "display_pixels": {
+        "width": 1600,
+        "height": 1200
+      },
+      "fixture_share_fs": "9p",
+      "app_preinstalled": false,
+      "reboot_after_vendor_updates": true
+    },
+    "result": "FAIL",
+    "failure": "Actual GNOME Software installation did not pass; see scoped receipt",
+    "kvm_at_launch": {
+      "uid": 1001,
+      "effective_uid": 1001,
+      "gid": 993,
+      "supplementary_gids": [
+        4,
+        100,
+        117,
+        993,
+        999,
+        1001
+      ],
+      "device_owner": 0,
+      "device_group": 993,
+      "device_mode": "0o660",
+      "accessible": true
+    },
+    "boot_observation": {
+      "serial_output_present": true,
+      "kernel_banner_observed": true,
+      "cloud_init_observed": true,
+      "kernel_panic_observed": false,
+      "no_bootable_device_observed": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "graphical_install": {
+    "result": "FAIL",
+    "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+    "install_button_activations": 1,
+    "authentication_submissions": 0,
+    "native_widgets_only": true,
+    "terminal_package_install": false,
+    "button_state_observations": [
+      {
+        "showing": true,
+        "visible": true,
+        "enabled": false,
+        "sensitive": true
+      }
+    ],
+    "ready_install_counts": [
+      0,
+      1
+    ],
+    "software_gtk4_verified": true,
+    "release_offer_postponements": 1,
+    "failure": "GNOME Software did not complete a single graphical installation within 480 seconds",
+    "pre_auth_widget_labels": [
+      {
+        "name": "gnome-software",
+        "role": "application"
+      },
+      {
+        "name": "Software",
+        "role": "frame"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "list"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Go back",
+        "role": "push button"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "A.T.O.M telecom planning (internal unsigned candidate)",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "list item"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Minimize",
+        "role": "push button"
+      },
+      {
+        "name": "Maximize",
+        "role": "push button"
+      },
+      {
+        "name": "Close",
+        "role": "push button"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "0\u00a0bytes Download Size Needs no additional system downloads",
+        "role": "push button"
+      },
+      {
+        "name": "Potentially Unsafe Provided by a third party",
+        "role": "push button"
+      },
+      {
+        "name": "Desktop Only Works on desktops and laptops",
+        "role": "push button"
+      },
+      {
+        "name": "? Age Rating No age rating information available",
+        "role": "push button"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "list"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "atom-planner",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "No Screenshots",
+        "role": "label"
+      },
+      {
+        "name": "Shared React/Go planning product with an Electron desktop host. Public distribution and supported-environment qualification remain gated.",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "list item"
+      },
+      {
+        "name": "",
+        "role": "list item"
+      },
+      {
+        "name": "",
+        "role": "list"
+      },
+      {
+        "name": "Local file",
+        "role": "push button"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Download Size",
+        "role": "label"
+      },
+      {
+        "name": "Needs no additional system downloads",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Potentially Unsafe",
+        "role": "label"
+      },
+      {
+        "name": "Provided by a third party",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Desktop Only",
+        "role": "label"
+      },
+      {
+        "name": "Works on desktops and laptops",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Age Rating",
+        "role": "label"
+      },
+      {
+        "name": "No age rating information available",
+        "role": "label"
+      },
+      {
+        "name": "Version 0.13.1",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Project Website",
+        "role": "list item"
+      },
+      {
+        "name": "Local file",
+        "role": "toggle button"
+      },
+      {
+        "name": "0\u00a0bytes",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "?",
+        "role": "label"
+      },
+      {
+        "name": "No details for this release",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Unknown License",
+        "role": "label"
+      },
+      {
+        "name": "This app does not specify what license it is developed under, and may be proprietary. It may be insecure in ways that are hard to detect, and it may change without oversight.\n\nYou may or may not be able to contribute to this app.",
+        "role": "label"
+      },
+      {
+        "name": "Learn More",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "Project Website",
+        "role": "label"
+      },
+      {
+        "name": "https://github.com/Berk-Unsal/atom",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "Local file",
+        "role": "label"
+      }
+    ],
+    "passive_first_minute_observation": {
+      "captured": true
+    },
+    "unattended_session_idle_inhibitor": true,
+    "package": {
+      "commit": "6e01c3429285ac91e191b9747c5eaec46fd4155a",
+      "version": "0.13.1",
+      "artifact": {
+        "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+        "bytes": 116206412,
+        "sha256": "9d4977ab2571664ee207e77ac5c20bdf8852689aa3956112e3dccb7e0ed0b704"
+      }
+    }
+  },
+  "screenshot_observations": {
+    "first_minute": "Inspected actual frame: GNOME Authentication Required for installing untrusted software, fixture user atom-ci, empty focused Password entry and disabled Authenticate button.",
+    "final": "Inspected actual frame: same empty authentication entry/disabled Authenticate remains. No fixture password was submitted."
+  }
+}

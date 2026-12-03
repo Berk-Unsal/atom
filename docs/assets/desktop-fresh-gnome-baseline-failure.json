@@ -1,0 +1,85 @@
+{
+  "recorded": "2026-12-02",
+  "run": 46858727282,
+  "scope": "First exact 5a0f280 full-guest attempt failed at host KVM open before boot. No guest/app acceptance is inferred; private image/key cleanup succeeded.",
+  "receipt": {
+    "source_commit": "5a0f2800ca23c53a5909e3daba7840493c0f06e3",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME baseline preparation only. No graphical A.T.O.M installation, D11, physical input/presentation, performance or distribution acceptance.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "boot",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "result": "FAIL",
+    "failure": "Owned QEMU exited: Could not access KVM kernel module: Permission denied\nqemu-system-x86_64: failed to initialize kvm: Permission denied\n",
+    "boot_observation": {
+      "serial_output_present": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "group_launch_control_failure": {
+    "head_commit": "1c2fc1958cb3f5acb2bb20ca768ce4b1ca08e15e",
+    "run": 46862226577,
+    "phase": "host user/group launch before Python fixture",
+    "failure": "sudo run-as user/group policy required a password; the guest fixture did not start and produced no VM receipt. No guest/image/app acceptance is inferred."
+  },
+  "transient_session_observation_failure": {
+    "head_commit": "bc479f99426ddf41df3e31c8b004d21052a53fe5",
+    "run": 46863232813,
+    "scope": "KVM normal-UID group access succeeds and guest boots/updates/reboots; later readiness observation selected an expired SSH login session. No completed GNOME/app acceptance is inferred.",
+    "receipt": {
+      "source_commit": "bc479f99426ddf41df3e31c8b004d21052a53fe5",
+      "source_dirty": false,
+      "scope": "Fresh full Ubuntu GNOME baseline preparation only. No graphical A.T.O.M installation, D11, physical input/presentation, performance or distribution acceptance.",
+      "guest_resources": {
+        "vcpus": 4,
+        "memory_MiB": 9216
+      },
+      "application_qualified": false,
+      "phase": "GNOME and current vendor updates",
+      "official_image": {
+        "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+        "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+        "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+        "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+        "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+      },
+      "result": "FAIL",
+      "failure": "ssh exited 1: Failed to get path for session '4': No session '4' known\n",
+      "kvm_at_launch": {
+        "uid": 1001,
+        "effective_uid": 1001,
+        "gid": 993,
+        "supplementary_gids": [
+          4,
+          100,
+          116,
+          993,
+          999,
+          1001
+        ],
+        "device_owner": 0,
+        "device_group": 993,
+        "device_mode": "0o660",
+        "accessible": true
+      },
+      "boot_observation": {
+        "serial_output_present": true,
+        "kernel_banner_observed": true,
+        "cloud_init_observed": true,
+        "kernel_panic_observed": false,
+        "no_bootable_device_observed": false
+      },
+      "owned_guest_and_private_image_key_cleanup": true
+    }
+  }
+}

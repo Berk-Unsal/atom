@@ -2653,6 +2653,146 @@
     "docs/desktop-go127-qualification.md": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Scoped Go toolchain follow-up and pending exact-candidate qualification; not a release or performance-guidance approval."
+    },
+    "docs/desktop-fresh-gnome-qualification.md": {
+      "classification": "INTERNAL DESIGN",
+      "reason": "Isolated fresh GNOME graphical-install investigation and guarded hosted-runner KVM feasibility step; no guest OS, graphical-manager/D11, performance or release acceptance is inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-host.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen exact d72ae73 hosted KVM probe with paused no-disk QEMU and owned exit; no guest OS, GNOME manager, app, D11, performance or release acceptance is inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-baseline-failure.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen original 5a0f280 host KVM permission failure before guest boot, with owned image/key cleanup and no app/D11 acceptance; later access changes require distinct qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-baseline.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source full GNOME baseline only; no application or distribution acceptance inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-install-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Unsuccessful exact-source graphical installation attempt; original failure and evidence limits preserved."
+    },
+    "docs/assets/desktop-fresh-gnome-inhibitor-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source failed idle-fixture setup after a passing full GNOME baseline; no application acceptance inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-cli-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source unsupported GNOME CLI invocation after a passing baseline; original failure and cleanup retained."
+    },
+    "docs/assets/desktop-fresh-gnome-gtk4-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source visible native Install/readiness mismatch with preserved zero actions and inspected frames; no app pass inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-auth-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source real Install action followed by an unsubmitted native authentication prompt; original unsuccessful scope preserved."
+    },
+    "docs/assets/desktop-fresh-gnome-auth-tree-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source failed fresh GNOME graphical authentication observation; no installed-app or release acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-auth-action-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source native password write and authentication action request without an installed-app result; original failure retained."
+    },
+    "docs/assets/desktop-fresh-gnome-auth-no-actions-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source real authentication control with zero accessible actions and failed installation; no pass inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-auth-frame-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source native focus followed by a host guard failure before keyboard input; no app acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-installed-launch-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source verified graphical package installation followed by failed desktop-entry workspace observation; no full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-visible-launch-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source graphical install and visible default-launch workspace, with failed AT-SPI observation; not complete D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-menu-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source graphical installation and ready normal workspace, followed by failed native File-menu activation; not complete default-launch or D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-quit-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source verified graphical installation, ready workspace and actual File-menu opening followed by failed Quit observation; no ordinary-exit or D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-quit-action-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source real ready Quit command exposes doDefault, unsupported by the old fixture; no delivered Quit/owned-exit or D11 qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-functional-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source real graphical install/default launch/native Quit and full eight-Cell functional passes, with failed actual native Save and explicit SSH-argument redactions; not full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-preparation-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source requested full GNOME X11 preparation fails before app installation; no native qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-gtk4-text-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source Wayland app/functional passes and one native Save write with empty GTK4 text read, plus inspected passive frame; not full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-navigation-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source full GNOME X11 preparation succeeds but local-package Software navigation fails before any Install action; no app qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-gtk4-open-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source GTK4 native Save and Save/Open cancellations pass before real Open selection fails; overall fresh case remains failed."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-stale-tree-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh GNOME X11 baseline passes, but a transient negative accessibility length fails before any Install action; no app qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-print-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh Wayland installation/default launch/Open/Unicode PDF pass followed by failed Print before native input; command/control arguments redacted, no full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-open-observation-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh X11 installation/default launch/full supporting network/Save/cancellation pass followed by a native Open OCR guard failure; no full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-location-guard-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source repeated fresh Wayland passes followed by a host Location guard failure whose early frame/cause is missing; no Print diagnostic acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-software-revisit.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh X11 Software Explore-only failure before Install; previous source installation passes remain separate, no deterministic acceptance inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-print-precall-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh Wayland native Open/PDF passes and failed Print observation with actual GTK3/runtime facts; no completed Print inference."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-header-ocr-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh X11 graphical/default-launch/supporting passes followed by observed native-header OCR rejection with zero input; no Open/Print acceptance."
+    },
+    "docs/assets/desktop-native-header-ocr-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Offline Ubuntu 5.3.4 saved-frame OCR reproduction and exact candidate-helper fingerprints with mocked input; not native application acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-wayland-report-load-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen f2c1ef6 actual fresh GNOME partial pass and real pre-Print report-load timeout; source, session, cleanup and failed overall acceptance remain explicit."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-report-load-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen f2c1ef6 actual fresh GNOME partial pass and real pre-Print report-load timeout; source, session, cleanup and failed overall acceptance remain explicit."
+    },
+    "docs/assets/desktop-fresh-gnome-wayland-report-load-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen 5893597 failed real report load and separately labeled same-HTML hidden probe; host-loop and background-throttling confound, original failure and partial passes remain explicit."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-report-load-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen 5893597 failed real report load and separately labeled same-HTML hidden probe; host-loop and background-throttling confound, original failure and partial passes remain explicit."
     }
   }
 }

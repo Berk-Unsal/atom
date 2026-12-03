@@ -1,0 +1,169 @@
+{
+  "scope": "Offline saved-frame OCR diagnostic only. No guest app runs, no native response is supplied, and keyboard input is mocked; fresh live qualification is separate.",
+  "source_frame_commit": "3ee53a20f601c35d7eb54b79e28aa7aa26715a7c",
+  "ubuntu_base_image_digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+  "probe": {
+    "source_png_sha256": "0f2b16b589adca8d749d9111157c61a0be8c0582aed2d977b6682579db3fb944",
+    "tesseract": "tesseract 5.3.4",
+    "packages": [
+      "python3-pil 10.2.0-1ubuntu1.5",
+      "tesseract-ocr 5.3.4-1build5",
+      "tesseract-ocr-eng 1:4.1.0-2"
+    ],
+    "full_frame": {
+      "3": {
+        "atom": true,
+        "open": true,
+        "project": true,
+        "cancel": true,
+        "select": false
+      },
+      "11": {
+        "atom": true,
+        "open": true,
+        "project": true,
+        "cancel": true,
+        "select": false
+      },
+      "12": {
+        "atom": true,
+        "open": true,
+        "project": true,
+        "cancel": true,
+        "select": false
+      }
+    },
+    "control_rgb_counts": [
+      [
+        [
+          233,
+          84,
+          32
+        ],
+        2357
+      ],
+      [
+        [
+          255,
+          255,
+          255
+        ],
+        260
+      ],
+      [
+        [
+          237,
+          117,
+          75
+        ],
+        16
+      ],
+      [
+        [
+          253,
+          242,
+          238
+        ],
+        15
+      ],
+      [
+        [
+          233,
+          85,
+          33
+        ],
+        11
+      ],
+      [
+        [
+          245,
+          177,
+          153
+        ],
+        8
+      ],
+      [
+        [
+          255,
+          253,
+          252
+        ],
+        8
+      ]
+    ],
+    "derived_control_analysis": {
+      "original": {
+        "recognized_control": "Select"
+      },
+      "gray": {
+        "recognized_control": "Select"
+      },
+      "inverted": {
+        "recognized_control": "Select"
+      },
+      "letters": {
+        "recognized_control": "Select"
+      }
+    }
+  },
+  "candidate_helper_probe": {
+    "scope": "Offline Ubuntu amd64 Tesseract 5.3.4 analysis of saved actual native frames; mocked input only, no app or native acceptance result.",
+    "code_sha256": {
+      "fresh-gnome-location-pixels.py": "08940f59335a9b2152553250f03a3062c86e039b12fa78793f858503afdfbe11",
+      "fresh-gnome-open-location.py": "eb2eb9acb59fbc97f135bd6aaeea560cf2c2355ec676cd5e7ba9da3068e3cba7"
+    },
+    "results": [
+      {
+        "session_frame": "x11",
+        "source_png_sha256": "0f2b16b589adca8d749d9111157c61a0be8c0582aed2d977b6682579db3fb944",
+        "observation": {
+          "mode": 11,
+          "labels": {
+            "atom": true,
+            "cancel": true,
+            "open": true,
+            "project": true,
+            "select": true
+          },
+          "localized_header": true,
+          "header_candidates": 1,
+          "select_bounds": [
+            1158,
+            417,
+            1237,
+            451
+          ]
+        },
+        "mock_input_requests": 1
+      },
+      {
+        "session_frame": "wayland",
+        "source_png_sha256": "80c7c0254e999ef95b8cf99acf40485b00bd95687d04370b5f5e133acbf91db5",
+        "observation": {
+          "mode": 11,
+          "labels": {
+            "atom": true,
+            "cancel": true,
+            "open": true,
+            "project": true,
+            "select": true
+          },
+          "localized_header": true,
+          "header_candidates": 1,
+          "select_bounds": [
+            1161,
+            352,
+            1240,
+            386
+          ]
+        },
+        "mock_input_requests": 1
+      }
+    ]
+  },
+  "owned_analysis_image": {
+    "Id": "sha256:8e80b4eeabf790e816bf1d1078c3335b543bd8daeb92852ff57d51f4738b4593",
+    "Architecture": "amd64",
+    "Os": "linux"
+  }
+}

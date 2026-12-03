@@ -1,0 +1,335 @@
+{
+  "source_commit": "54316526bfc552b144a1fcc708ca318bea6d0124",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/46999989333",
+  "scope": "Graphical installation and normally launched visible enabled plannable workspace verified. Overall stage fails at native File-menu activation, before ordinary Quit and any functional/native/Print/dataset/full D11 acceptance.",
+  "host": {
+    "source_commit": "54316526bfc552b144a1fcc708ca318bea6d0124",
+    "source_dirty": false,
+    "scope": "Disposable runner KVM feasibility only: paused 128 MiB QEMU machine, no guest disk/OS/application. Does not qualify a fresh GNOME graphical installation, D11, performance or distribution.",
+    "reference": {
+      "kernel": "7.0.0-1018-aws",
+      "architecture": "x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 16464277504
+    },
+    "kvm_device_present": true,
+    "kvm_device_accessible": true,
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "exit_code": 0,
+    "stderr": "",
+    "kvm": {
+      "enabled": true,
+      "present": true
+    },
+    "owned_paused_process_exited": true,
+    "result": "PASS"
+  },
+  "baseline": {
+    "source_commit": "54316526bfc552b144a1fcc708ca318bea6d0124",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "actual GNOME Software local package installation",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "baseline": {
+      "gnome_session": {
+        "seat": "seat0",
+        "type": "wayland",
+        "active": true,
+        "class": "user"
+      },
+      "kernel": "6.8.0-151-generic",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "packages": [
+        "gdm3\t46.2-1ubuntu1~24.04.9",
+        "gnome-shell\t46.0-0ubuntu6~24.04.18",
+        "gnome-software\t46.0-1ubuntu2",
+        "ubuntu-session\t46.0-1ubuntu4"
+      ],
+      "developer_tools_found": [],
+      "display_pixels": {
+        "width": 1600,
+        "height": 1200
+      },
+      "fixture_share_fs": "9p",
+      "app_preinstalled": false,
+      "reboot_after_vendor_updates": true
+    },
+    "result": "FAIL",
+    "failure": "Fresh graphical install/default-launch stage did not pass; see scoped receipt",
+    "kvm_at_launch": {
+      "uid": 1001,
+      "effective_uid": 1001,
+      "gid": 993,
+      "supplementary_gids": [
+        4,
+        100,
+        116,
+        993,
+        999,
+        1001
+      ],
+      "device_owner": 0,
+      "device_group": 993,
+      "device_mode": "0o660",
+      "accessible": true
+    },
+    "boot_observation": {
+      "serial_output_present": true,
+      "kernel_banner_observed": true,
+      "cloud_init_observed": true,
+      "kernel_panic_observed": false,
+      "no_bootable_device_observed": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "graphical_install": {
+    "result": "FAIL",
+    "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+    "install_button_activations": 1,
+    "authentication_submissions": 1,
+    "native_widgets_only": true,
+    "terminal_package_install": false,
+    "button_state_observations": [
+      {
+        "showing": true,
+        "visible": true,
+        "enabled": false,
+        "sensitive": true
+      }
+    ],
+    "ready_install_counts": [
+      0,
+      1
+    ],
+    "software_gtk4_verified": true,
+    "release_offer_postponements": 0,
+    "password_entry_write_requests": 1,
+    "password_entry_updated": true,
+    "ready_password_entry_counts": [
+      1,
+      0
+    ],
+    "ready_authenticate_counts": [
+      1,
+      0
+    ],
+    "owned_accessible_applications": [
+      {
+        "pid": 1341,
+        "application": "gnome-shell",
+        "executable": "/usr/bin/gnome-shell"
+      },
+      {
+        "pid": 1435,
+        "application": "gsd-color",
+        "executable": "/usr/libexec/gsd-color"
+      },
+      {
+        "pid": 1459,
+        "application": "gsd-power",
+        "executable": "/usr/libexec/gsd-power"
+      },
+      {
+        "pid": 1673,
+        "application": "ibus-extension-gtk3",
+        "executable": "/usr/libexec/ibus-extension-gtk3"
+      },
+      {
+        "pid": 1491,
+        "application": "evolution-alarm-notify",
+        "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+      },
+      {
+        "pid": 1444,
+        "application": "gsd-keyboard",
+        "executable": "/usr/libexec/gsd-keyboard"
+      },
+      {
+        "pid": 1447,
+        "application": "gsd-media-keys",
+        "executable": "/usr/libexec/gsd-media-keys"
+      },
+      {
+        "pid": 1478,
+        "application": "gsd-wacom",
+        "executable": "/usr/libexec/gsd-wacom"
+      },
+      {
+        "pid": 1827,
+        "application": "gjs",
+        "executable": "/usr/bin/gjs-console"
+      },
+      {
+        "pid": 1942,
+        "application": "xdg-desktop-portal-gtk",
+        "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+      },
+      {
+        "pid": 3665,
+        "application": "gsd-xsettings",
+        "executable": "/usr/libexec/gsd-xsettings"
+      },
+      {
+        "pid": 3685,
+        "application": "ibus-x11",
+        "executable": "/usr/libexec/ibus-x11"
+      },
+      {
+        "pid": 1499,
+        "application": "gnome-software",
+        "executable": "/usr/bin/gnome-software"
+      }
+    ],
+    "pre_write_auth_summaries": [
+      {
+        "tree_limit": 8192,
+        "nodes_observed": 1819,
+        "password_entries": 1,
+        "password_states": [
+          {
+            "showing": true,
+            "enabled": true,
+            "sensitive": true
+          }
+        ]
+      }
+    ],
+    "authentication_action_names": [],
+    "authentication_action_preference": [
+      "click",
+      "activate",
+      "press"
+    ],
+    "password_focus_requests": 1,
+    "authentication_submission_method": "one owned VM USB keyboard Enter on focused native password entry",
+    "installed_version": "0.13.1",
+    "graphical_installation_verified": true,
+    "root_owned_executable": true,
+    "developer_tools_found": [],
+    "dependency_audit_empty": true,
+    "default_launch_observations": {
+      "session_type": "wayland",
+      "display": ":0",
+      "wayland_display": "wayland-0",
+      "xauthority_supplied": true,
+      "accessible_app_pids": [
+        4004
+      ],
+      "workspace_observations": [
+        {
+          "nodes_observed": 23,
+          "run_sector_controls": 0,
+          "ready_run_sector_controls": 0,
+          "control_states": []
+        },
+        {
+          "nodes_observed": 194,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 0,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": false,
+              "sensitive": false
+            }
+          ]
+        },
+        {
+          "nodes_observed": 196,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 0,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            }
+          ]
+        },
+        {
+          "nodes_observed": 196,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 1,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            }
+          ]
+        }
+      ],
+      "accessibility_attribute_reads": {
+        "4004": 8
+      },
+      "launcher_returned": true,
+      "private_child_log_bytes": 0,
+      "private_child_log_flags": {
+        "display_error": false,
+        "sandbox_error": false,
+        "missing_library": false,
+        "permission_error": false
+      },
+      "owned_installed_processes": [
+        4004,
+        4009,
+        4010,
+        4012,
+        4044,
+        4047,
+        4051
+      ]
+    },
+    "failure": "Native File menu could not be opened",
+    "pre_auth_widget_labels": [],
+    "passive_first_minute_observation": {},
+    "authentication_keyboard": {
+      "input_requests": 1,
+      "input_sent": true,
+      "stage": "native Enter acknowledged",
+      "native_label_presence": {
+        "atomci": true,
+        "authenticate": true,
+        "authentication": true,
+        "cancel": true,
+        "required": true,
+        "software": true,
+        "untrusted": true
+      },
+      "native_authentication_prompt_observed": true
+    },
+    "desktop_session_environment": {
+      "source": "owned Shell unit plus user manager Environment and active seat0 type",
+      "type": "wayland",
+      "display": ":0",
+      "wayland_display": "wayland-0",
+      "xauthority_supplied": true
+    },
+    "unattended_session_idle_inhibitor": true,
+    "package": {
+      "commit": "54316526bfc552b144a1fcc708ca318bea6d0124",
+      "version": "0.13.1",
+      "artifact": {
+        "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+        "bytes": 116205362,
+        "sha256": "4432f312fef529d7d4584191444f0b6d3423826f242f2f561cc09a321a343865"
+      }
+    }
+  },
+  "hosted_fixture_regressions": 40,
+  "inspected_frames": {
+    "final": "Rendered A.T.O.M workspace, full map/tower cells, visible File/Edit/Data/View/Window/Help menubar and enabled Run Sector. No File submenu is open."
+  },
+  "cause": "File-menu candidates/action names were not recorded. Chromium menu buttons advertise open, which the old generic helper did not accept; this is a source-supported next correction, not established runtime causality."
+}

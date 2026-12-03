@@ -1,0 +1,71 @@
+{
+  "source_commit": "3f281e190fd71aa0e0e94f40ce67dd2c111d0bfb",
+  "source_dirty": false,
+  "scope": "Fresh full Ubuntu GNOME preparation and actual graphical package-manager installation only. D11, physical input/presentation, performance and distribution acceptance remain separate.",
+  "guest_resources": {
+    "vcpus": 4,
+    "memory_MiB": 9216
+  },
+  "application_qualified": false,
+  "phase": "actual GNOME Software local package installation",
+  "official_image": {
+    "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+    "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+    "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+    "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+    "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+  },
+  "baseline": {
+    "gnome_session": {
+      "seat": "seat0",
+      "type": "wayland",
+      "active": true,
+      "class": "user"
+    },
+    "kernel": "6.8.0-151-generic",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "packages": [
+      "gdm3\t46.2-1ubuntu1~24.04.9",
+      "gnome-shell\t46.0-0ubuntu6~24.04.18",
+      "gnome-software\t46.0-1ubuntu2",
+      "ubuntu-session\t46.0-1ubuntu4"
+    ],
+    "developer_tools_found": [],
+    "display_pixels": {
+      "width": 1600,
+      "height": 1200
+    },
+    "fixture_share_fs": "9p",
+    "app_preinstalled": false,
+    "reboot_after_vendor_updates": true
+  },
+  "result": "FAIL",
+  "failure": "ssh exited 4: ",
+  "kvm_at_launch": {
+    "uid": 1001,
+    "effective_uid": 1001,
+    "gid": 993,
+    "supplementary_gids": [
+      4,
+      100,
+      116,
+      993,
+      999,
+      1001
+    ],
+    "device_owner": 0,
+    "device_group": 993,
+    "device_mode": "0o660",
+    "accessible": true
+  },
+  "boot_observation": {
+    "serial_output_present": true,
+    "kernel_banner_observed": true,
+    "cloud_init_observed": true,
+    "kernel_panic_observed": false,
+    "no_bootable_device_observed": false
+  },
+  "owned_guest_and_private_image_key_cleanup": true,
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/46932263225",
+  "observation": "Fresh GNOME baseline passes again. Foreground code stops at the transient idle-unit status step with ssh exit 4 and no captured service diagnostic, before the graphical helper or app runs. No graphical installation/default launch/D11 pass is established."
+}

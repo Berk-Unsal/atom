@@ -1,0 +1,890 @@
+{
+  "source_commit": "a2d87e571c6e0f4fb4ccc0bb7c756410710d7585",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47064081370",
+  "scope": "Actual fresh GNOME graphical installation and normal ext4-profile desktop-entry/native Quit/owned exit pass. Supporting Sector/report/Project and complete eight-Cell network pass. Separate actual native Save fails before acceptance; native files/Print/datasets and other full D11 criteria remain unqualified.",
+  "hosted_fixture_regressions": 48,
+  "host": {
+    "source_commit": "a2d87e571c6e0f4fb4ccc0bb7c756410710d7585",
+    "source_dirty": false,
+    "scope": "Disposable runner KVM feasibility only: paused 128 MiB QEMU machine, no guest disk/OS/application. Does not qualify a fresh GNOME graphical installation, D11, performance or distribution.",
+    "reference": {
+      "kernel": "7.0.0-1020-azure",
+      "architecture": "x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 16760320000
+    },
+    "kvm_device_present": true,
+    "kvm_device_accessible": true,
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "exit_code": 0,
+    "stderr": "",
+    "kvm": {
+      "enabled": true,
+      "present": true
+    },
+    "owned_paused_process_exited": true,
+    "result": "PASS"
+  },
+  "baseline": {
+    "source_commit": "a2d87e571c6e0f4fb4ccc0bb7c756410710d7585",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "actual installed Sector/report/Project/eight-Cell functional smoke",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "baseline": {
+      "gnome_session": {
+        "seat": "seat0",
+        "type": "wayland",
+        "active": true,
+        "class": "user"
+      },
+      "kernel": "6.8.0-151-generic",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "packages": [
+        "gdm3\t46.2-1ubuntu1~24.04.9",
+        "gnome-shell\t46.0-0ubuntu6~24.04.18",
+        "gnome-software\t46.0-1ubuntu2",
+        "ubuntu-session\t46.0-1ubuntu4"
+      ],
+      "developer_tools_found": [],
+      "display_pixels": {
+        "width": 1600,
+        "height": 1200
+      },
+      "fixture_share_fs": "9p",
+      "app_preinstalled": false,
+      "reboot_after_vendor_updates": true
+    },
+    "graphical_install": {
+      "result": "GRAPHICAL_INSTALL_PASS",
+      "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+      "install_button_activations": 1,
+      "authentication_submissions": 1,
+      "native_widgets_only": true,
+      "terminal_package_install": false,
+      "button_state_observations": [
+        {
+          "showing": true,
+          "visible": true,
+          "enabled": false,
+          "sensitive": true
+        }
+      ],
+      "ready_install_counts": [
+        0,
+        1
+      ],
+      "software_gtk4_verified": true,
+      "release_offer_postponements": 0,
+      "password_entry_write_requests": 1,
+      "password_entry_updated": true,
+      "ready_password_entry_counts": [
+        1,
+        0
+      ],
+      "ready_authenticate_counts": [
+        1,
+        0
+      ],
+      "owned_accessible_applications": [
+        {
+          "pid": 1336,
+          "application": "gnome-shell",
+          "executable": "/usr/bin/gnome-shell"
+        },
+        {
+          "pid": 1474,
+          "application": "gsd-keyboard",
+          "executable": "/usr/libexec/gsd-keyboard"
+        },
+        {
+          "pid": 1463,
+          "application": "gsd-color",
+          "executable": "/usr/libexec/gsd-color"
+        },
+        {
+          "pid": 1477,
+          "application": "gsd-power",
+          "executable": "/usr/libexec/gsd-power"
+        },
+        {
+          "pid": 1489,
+          "application": "gsd-wacom",
+          "executable": "/usr/libexec/gsd-wacom"
+        },
+        {
+          "pid": 1476,
+          "application": "gsd-media-keys",
+          "executable": "/usr/libexec/gsd-media-keys"
+        },
+        {
+          "pid": 1709,
+          "application": "ibus-extension-gtk3",
+          "executable": "/usr/libexec/ibus-extension-gtk3"
+        },
+        {
+          "pid": 1508,
+          "application": "evolution-alarm-notify",
+          "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+        },
+        {
+          "pid": 1998,
+          "application": "gjs",
+          "executable": "/usr/bin/gjs-console"
+        },
+        {
+          "pid": 2240,
+          "application": "xdg-desktop-portal-gtk",
+          "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+        },
+        {
+          "pid": 3552,
+          "application": "gsd-xsettings",
+          "executable": "/usr/libexec/gsd-xsettings"
+        },
+        {
+          "pid": 3573,
+          "application": "ibus-x11",
+          "executable": "/usr/libexec/ibus-x11"
+        },
+        {
+          "pid": 1533,
+          "application": "gnome-software",
+          "executable": "/usr/bin/gnome-software"
+        }
+      ],
+      "pre_write_auth_summaries": [
+        {
+          "tree_limit": 8192,
+          "nodes_observed": 1838,
+          "password_entries": 1,
+          "password_states": [
+            {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            }
+          ]
+        }
+      ],
+      "authentication_action_names": [],
+      "authentication_action_preference": [
+        "click",
+        "activate",
+        "press"
+      ],
+      "password_focus_requests": 1,
+      "authentication_submission_method": "one owned VM USB keyboard Enter on focused native password entry",
+      "installed_version": "0.13.1",
+      "graphical_installation_verified": true,
+      "root_owned_executable": true,
+      "developer_tools_found": [],
+      "dependency_audit_empty": true,
+      "default_launch_observations": {
+        "session_type": "wayland",
+        "display": ":0",
+        "wayland_display": "wayland-0",
+        "xauthority_supplied": true,
+        "accessible_app_pids": [
+          3879
+        ],
+        "workspace_observations": [
+          {
+            "nodes_observed": 23,
+            "run_sector_controls": 0,
+            "ready_run_sector_controls": 0,
+            "control_states": []
+          },
+          {
+            "nodes_observed": 194,
+            "run_sector_controls": 1,
+            "ready_run_sector_controls": 0,
+            "control_states": [
+              {
+                "showing": true,
+                "enabled": false,
+                "sensitive": false
+              }
+            ]
+          },
+          {
+            "nodes_observed": 196,
+            "run_sector_controls": 1,
+            "ready_run_sector_controls": 1,
+            "control_states": [
+              {
+                "showing": true,
+                "enabled": true,
+                "sensitive": true
+              }
+            ]
+          }
+        ],
+        "accessibility_attribute_reads": {
+          "3879": 8
+        },
+        "launcher_returned": true,
+        "private_child_log_bytes": 0,
+        "private_child_log_flags": {
+          "display_error": false,
+          "sandbox_error": false,
+          "missing_library": false,
+          "permission_error": false
+        },
+        "owned_installed_processes": [
+          3879,
+          3884,
+          3885,
+          3887,
+          3917,
+          3923,
+          3927
+        ],
+        "file_menu": {
+          "controls": 1,
+          "ready_controls": 1,
+          "candidates": [
+            {
+              "role": "push button",
+              "states": {
+                "showing": true,
+                "enabled": true,
+                "sensitive": true
+              },
+              "action_names": [
+                "open",
+                "showContextMenu"
+              ]
+            }
+          ],
+          "activation_requests": 1
+        },
+        "quit_menu_observations": [
+          {
+            "menu_items_observed": 8,
+            "exact_quit_candidates": 1,
+            "ready_quit_controls": 1,
+            "quit_labels": [
+              "Quit Ctrl+Q"
+            ]
+          }
+        ],
+        "quit_action_names": [
+          "doDefault",
+          "showContextMenu"
+        ],
+        "quit_action_requested": "doDefault",
+        "quit_activation_requests": 1
+      },
+      "default_launch": {
+        "result": "PASS",
+        "desktop_entry": "io.github.berk-unsal.atom.desktop",
+        "inspection_flags": false,
+        "visible_enabled_run_sector": true,
+        "normal_profile_fs": "ext4",
+        "processes": [
+          {
+            "pid": 3879,
+            "parent_pid": 1,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3884,
+            "parent_pid": 3879,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3885,
+            "parent_pid": 3879,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3887,
+            "parent_pid": 3885,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3917,
+            "parent_pid": 3884,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3923,
+            "parent_pid": 3879,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3927,
+            "parent_pid": 3887,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 3966,
+            "parent_pid": 3879,
+            "executable": "atom-api"
+          }
+        ],
+        "native_menu_quit_and_owned_exit": true
+      },
+      "passive_first_minute_observation": {},
+      "authentication_keyboard": {
+        "input_requests": 1,
+        "input_sent": true,
+        "stage": "native Enter acknowledged",
+        "native_label_presence": {
+          "atomci": true,
+          "authenticate": true,
+          "authentication": true,
+          "cancel": true,
+          "required": true,
+          "software": true,
+          "untrusted": true
+        },
+        "native_authentication_prompt_observed": true
+      },
+      "desktop_session_environment": {
+        "source": "owned Shell unit plus user manager Environment and active seat0 type",
+        "type": "wayland",
+        "display": ":0",
+        "wayland_display": "wayland-0",
+        "xauthority_supplied": true
+      },
+      "unattended_session_idle_inhibitor": true,
+      "package": {
+        "commit": "a2d87e571c6e0f4fb4ccc0bb7c756410710d7585",
+        "version": "0.13.1",
+        "artifact": {
+          "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+          "bytes": 116206120,
+          "sha256": "adf7368f2444605ec1acff73105bdd82378da1d08df4e3eda5d5777ca906ed3b"
+        }
+      }
+    },
+    "result": "FAIL",
+    "failure": "Fresh installed functional smoke failed; see scoped receipt",
+    "kvm_at_launch": {
+      "uid": 1001,
+      "effective_uid": 1001,
+      "gid": 993,
+      "supplementary_gids": [
+        4,
+        100,
+        117,
+        993,
+        999,
+        1001
+      ],
+      "device_owner": 0,
+      "device_group": 993,
+      "device_mode": "0o660",
+      "accessible": true
+    },
+    "boot_observation": {
+      "serial_output_present": true,
+      "kernel_banner_observed": true,
+      "cloud_init_observed": true,
+      "kernel_panic_observed": false,
+      "no_bootable_device_observed": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "graphical_install": {
+    "result": "GRAPHICAL_INSTALL_PASS",
+    "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+    "install_button_activations": 1,
+    "authentication_submissions": 1,
+    "native_widgets_only": true,
+    "terminal_package_install": false,
+    "button_state_observations": [
+      {
+        "showing": true,
+        "visible": true,
+        "enabled": false,
+        "sensitive": true
+      }
+    ],
+    "ready_install_counts": [
+      0,
+      1
+    ],
+    "software_gtk4_verified": true,
+    "release_offer_postponements": 0,
+    "password_entry_write_requests": 1,
+    "password_entry_updated": true,
+    "ready_password_entry_counts": [
+      1,
+      0
+    ],
+    "ready_authenticate_counts": [
+      1,
+      0
+    ],
+    "owned_accessible_applications": [
+      {
+        "pid": 1336,
+        "application": "gnome-shell",
+        "executable": "/usr/bin/gnome-shell"
+      },
+      {
+        "pid": 1474,
+        "application": "gsd-keyboard",
+        "executable": "/usr/libexec/gsd-keyboard"
+      },
+      {
+        "pid": 1463,
+        "application": "gsd-color",
+        "executable": "/usr/libexec/gsd-color"
+      },
+      {
+        "pid": 1477,
+        "application": "gsd-power",
+        "executable": "/usr/libexec/gsd-power"
+      },
+      {
+        "pid": 1489,
+        "application": "gsd-wacom",
+        "executable": "/usr/libexec/gsd-wacom"
+      },
+      {
+        "pid": 1476,
+        "application": "gsd-media-keys",
+        "executable": "/usr/libexec/gsd-media-keys"
+      },
+      {
+        "pid": 1709,
+        "application": "ibus-extension-gtk3",
+        "executable": "/usr/libexec/ibus-extension-gtk3"
+      },
+      {
+        "pid": 1508,
+        "application": "evolution-alarm-notify",
+        "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+      },
+      {
+        "pid": 1998,
+        "application": "gjs",
+        "executable": "/usr/bin/gjs-console"
+      },
+      {
+        "pid": 2240,
+        "application": "xdg-desktop-portal-gtk",
+        "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+      },
+      {
+        "pid": 3552,
+        "application": "gsd-xsettings",
+        "executable": "/usr/libexec/gsd-xsettings"
+      },
+      {
+        "pid": 3573,
+        "application": "ibus-x11",
+        "executable": "/usr/libexec/ibus-x11"
+      },
+      {
+        "pid": 1533,
+        "application": "gnome-software",
+        "executable": "/usr/bin/gnome-software"
+      }
+    ],
+    "pre_write_auth_summaries": [
+      {
+        "tree_limit": 8192,
+        "nodes_observed": 1838,
+        "password_entries": 1,
+        "password_states": [
+          {
+            "showing": true,
+            "enabled": true,
+            "sensitive": true
+          }
+        ]
+      }
+    ],
+    "authentication_action_names": [],
+    "authentication_action_preference": [
+      "click",
+      "activate",
+      "press"
+    ],
+    "password_focus_requests": 1,
+    "authentication_submission_method": "one owned VM USB keyboard Enter on focused native password entry",
+    "installed_version": "0.13.1",
+    "graphical_installation_verified": true,
+    "root_owned_executable": true,
+    "developer_tools_found": [],
+    "dependency_audit_empty": true,
+    "default_launch_observations": {
+      "session_type": "wayland",
+      "display": ":0",
+      "wayland_display": "wayland-0",
+      "xauthority_supplied": true,
+      "accessible_app_pids": [
+        3879
+      ],
+      "workspace_observations": [
+        {
+          "nodes_observed": 23,
+          "run_sector_controls": 0,
+          "ready_run_sector_controls": 0,
+          "control_states": []
+        },
+        {
+          "nodes_observed": 194,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 0,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": false,
+              "sensitive": false
+            }
+          ]
+        },
+        {
+          "nodes_observed": 196,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 1,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            }
+          ]
+        }
+      ],
+      "accessibility_attribute_reads": {
+        "3879": 8
+      },
+      "launcher_returned": true,
+      "private_child_log_bytes": 0,
+      "private_child_log_flags": {
+        "display_error": false,
+        "sandbox_error": false,
+        "missing_library": false,
+        "permission_error": false
+      },
+      "owned_installed_processes": [
+        3879,
+        3884,
+        3885,
+        3887,
+        3917,
+        3923,
+        3927
+      ],
+      "file_menu": {
+        "controls": 1,
+        "ready_controls": 1,
+        "candidates": [
+          {
+            "role": "push button",
+            "states": {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            },
+            "action_names": [
+              "open",
+              "showContextMenu"
+            ]
+          }
+        ],
+        "activation_requests": 1
+      },
+      "quit_menu_observations": [
+        {
+          "menu_items_observed": 8,
+          "exact_quit_candidates": 1,
+          "ready_quit_controls": 1,
+          "quit_labels": [
+            "Quit Ctrl+Q"
+          ]
+        }
+      ],
+      "quit_action_names": [
+        "doDefault",
+        "showContextMenu"
+      ],
+      "quit_action_requested": "doDefault",
+      "quit_activation_requests": 1
+    },
+    "default_launch": {
+      "result": "PASS",
+      "desktop_entry": "io.github.berk-unsal.atom.desktop",
+      "inspection_flags": false,
+      "visible_enabled_run_sector": true,
+      "normal_profile_fs": "ext4",
+      "processes": [
+        {
+          "pid": 3879,
+          "parent_pid": 1,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3884,
+          "parent_pid": 3879,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3885,
+          "parent_pid": 3879,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3887,
+          "parent_pid": 3885,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3917,
+          "parent_pid": 3884,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3923,
+          "parent_pid": 3879,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3927,
+          "parent_pid": 3887,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 3966,
+          "parent_pid": 3879,
+          "executable": "atom-api"
+        }
+      ],
+      "native_menu_quit_and_owned_exit": true
+    },
+    "passive_first_minute_observation": {},
+    "authentication_keyboard": {
+      "input_requests": 1,
+      "input_sent": true,
+      "stage": "native Enter acknowledged",
+      "native_label_presence": {
+        "atomci": true,
+        "authenticate": true,
+        "authentication": true,
+        "cancel": true,
+        "required": true,
+        "software": true,
+        "untrusted": true
+      },
+      "native_authentication_prompt_observed": true
+    },
+    "desktop_session_environment": {
+      "source": "owned Shell unit plus user manager Environment and active seat0 type",
+      "type": "wayland",
+      "display": ":0",
+      "wayland_display": "wayland-0",
+      "xauthority_supplied": true
+    },
+    "unattended_session_idle_inhibitor": true,
+    "package": {
+      "commit": "a2d87e571c6e0f4fb4ccc0bb7c756410710d7585",
+      "version": "0.13.1",
+      "artifact": {
+        "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+        "bytes": 116206120,
+        "sha256": "adf7368f2444605ec1acff73105bdd82378da1d08df4e3eda5d5777ca906ed3b"
+      }
+    }
+  },
+  "functional_smoke": {
+    "source_commit": "a2d87e571c6e0f4fb4ccc0bb7c756410710d7585",
+    "source_dirty": false,
+    "automation_host": {
+      "platform": "linux",
+      "architecture": "x64",
+      "kernel": "7.0.0-1020-azure",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "logical_cpus": 4,
+      "memory_bytes": 16760320000,
+      "node": "v24.22.3"
+    },
+    "scope": "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel/completed-local-print and full-layer dataset cases use actual OS controls. Other faults/parity/performance and full D11 acceptance remain separate.",
+    "result": "FAIL",
+    "rf_posts": [
+      "/api/analyze-sector"
+    ],
+    "phase": "actual native file portals",
+    "guest_processes": [
+      {
+        "pid": 4630,
+        "parent_pid": 4629,
+        "rss_bytes": 262496256,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4633,
+        "parent_pid": 4630,
+        "rss_bytes": 55599104,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4634,
+        "parent_pid": 4630,
+        "rss_bytes": 55742464,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4636,
+        "parent_pid": 4634,
+        "rss_bytes": 14413824,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4713,
+        "parent_pid": 4633,
+        "rss_bytes": 185266176,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4720,
+        "parent_pid": 4630,
+        "rss_bytes": 81108992,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4744,
+        "parent_pid": 4636,
+        "rss_bytes": 270151680,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 4801,
+        "parent_pid": 4630,
+        "rss_bytes": 391667712,
+        "executable": "atom-api",
+        "pss_bytes": null
+      }
+    ],
+    "pdf": {
+      "bytes": 361523,
+      "sha256": "21a10f8cae6543e64a7420ce4aeca39a193fc9dcaacfca018fac744272a2e204"
+    },
+    "project": {
+      "bytes": 831195,
+      "sha256": "00451cb030129342609a32c11619956702b7228c38ad2988235c107761f7aed5"
+    },
+    "network": {
+      "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+      "phase": "relaunch",
+      "rf_posts": [
+        "/api/evaluate-network",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/optimize-network",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate"
+      ],
+      "endpoints": {
+        "/api/evaluate-network": {
+          "status": 200,
+          "map_simulations": 8,
+          "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+        },
+        "/api/optimize-network": {
+          "status": 200,
+          "map_simulations": 8,
+          "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+        }
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "cell_ids": [
+        "LTE-35877",
+        "LTE-1221413",
+        "LTE-1221389",
+        "LTE-1221409",
+        "LTE-322850",
+        "LTE-322848",
+        "LTE-748049",
+        "LTE-322828"
+      ],
+      "import_created_independent_project_with_same_cell_inputs": true,
+      "rays_on_canvas": [
+        {
+          "width": 1622,
+          "height": 1008,
+          "painted_pixels": 41811,
+          "sha256": "4adcfbc5da699b0e27d2bf38c1d35447bc93624faa82c9493ff6c18a43d74f89"
+        }
+      ],
+      "rays_off_canvas": [
+        {
+          "width": 1622,
+          "height": 1008,
+          "painted_pixels": 3621,
+          "sha256": "5f00a5a1815a6b076feda53244d746b4eff51d98d45f42bad1418697d5593605"
+        }
+      ],
+      "same_runtime_generation": true,
+      "saved_version_retains_network_result": true,
+      "saved_project": {
+        "bytes": 4446126,
+        "sha256": "7dbf06df3fa3a50e246fb65f7729a0e95e6ccbcd6a8bd8b162cf5b6c80bf9512"
+      },
+      "relaunch_preserved_project_and_file_without_rf": true,
+      "ordinary_quit_and_owned_cleanup": true,
+      "result": "PASS"
+    },
+    "native_files": {
+      "result": "FAIL",
+      "scope": "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation, Unicode Save PDF, actual Print cancellation and completed local virtual-printer report output. No supplied chooser or Print response. Physical paper and full D11 acceptance remain separate.",
+      "dialogs": [],
+      "rf_posts": [],
+      "phase": "actual native Save",
+      "failure": "RuntimeError: Native filename entry did not retain the requested path"
+    },
+    "failure": "RuntimeError: Native filename entry did not retain the requested path"
+  },
+  "receipt_redactions": {
+    "fields": [
+      "functional_smoke.native_files.failure",
+      "functional_smoke.failure"
+    ],
+    "reason": "Omit SSH invocation/session/control arguments; retain the exact native RuntimeError. Other metadata is unchanged.",
+    "original_json_sha256": {
+      "fresh-gnome-host.json": "4ce205456fd742de4fa3b2be7b04cee65bf4d81cefb72f70140c4a868b4e2e22",
+      "fresh-gnome-baseline.json": "f6bd7f12e9eef55e6d96437fdfd39684c4e9105ff5a80ac15b10fed23c50460c",
+      "fresh-gnome-install.json": "5a242942135f05aa3b3196ad46517466ff75103faf66448963b7c32cbdb988d3",
+      "fresh-gnome-smoke.json": "2034734913a39311742cd5d053f9977b488eefbbeb159612f55d08fd00f5ac2b"
+    }
+  }
+}

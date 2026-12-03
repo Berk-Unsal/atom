@@ -30,7 +30,7 @@ async function until(predicate, message) {
   throw new Error(message);
 }
 
-export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, version, installedSession, evidence }) {
+export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, version, installedSession, evidence, launchApplication = launchNative, observeProcesses = processTree, verifyExited = assertExited }) {
   const workspace = await fs.mkdtemp(path.join(scratch, "packaged-network-"));
   const home = path.join(workspace, "Network home — çığ spaces"), file = path.join(workspace, "Eight Cells — çığ.atom-project.json");
   const env = { ...process.env, HOME: home, PATH: "/usr/bin:/bin", XDG_DATA_HOME: path.join(home, "data"), XDG_CONFIG_HOME: path.join(home, "config"),
@@ -42,7 +42,7 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
   let app, page, owned = [], initialGeneration;
   Object.assign(evidence, { scope: "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.", phase: "startup", rf_posts: [], endpoints: {} });
   async function launch() {
-    app = await launchNative({ executablePath: executable, cwd: home, args: installedSession === "wayland" ? ["--ozone-platform=wayland"] : [], env, chromiumSandbox: true, timeout: 60_000 });
+    app = await launchApplication({ executablePath: executable, cwd: home, args: installedSession === "wayland" ? ["--ozone-platform=wayland"] : [], env, chromiumSandbox: true, timeout: 60_000 });
     page = await app.firstWindow();
     page.setDefaultTimeout(30_000);
     page.on("request", (request) => {
@@ -56,7 +56,7 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
     await page.waitForURL("app://atom/"); await page.waitForLoadState("domcontentloaded");
     await page.getByRole("button", { name: "Simulate workspace", exact: true }).waitFor();
     const runtime = await waitForRuntime(page, (state) => state.state === "ready");
-    owned = (await processTree(app.process().pid)).processes.map((row) => row.pid);
+    owned = (await observeProcesses(app.process().pid)).processes.map((row) => row.pid);
     // Wayland configures native decorations asynchronously when the initially
     // hidden window is shown. Request client geometry after actual visibility,
     // then observe its renderer acknowledgement before accepting the viewport.
@@ -85,7 +85,7 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
     return false;
   }
   async function quit() {
-    const child = app.process(), tree = await processTree(child.pid);
+    const child = app.process(), tree = await observeProcesses(child.pid);
     assert.equal(tree.processes.filter((row) => row.executable === "atom-api").length, 1);
     owned = [...new Set([...owned, ...tree.processes.map((row) => row.pid)])];
     let prompt = false, stderr = "";
@@ -97,7 +97,7 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
       await Promise.race([app.close(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(prompt ? "Clean network Quit asked about unsaved files" : "Network ordinary Quit did not exit")), 15_000); })]);
       assert.equal(prompt, false);
     } finally { clearTimeout(timer); child.stderr.off("data", observe); }
-    app = null; await assertExited(owned); owned = [];
+    app = null; await verifyExited(owned); owned = [];
   }
   try {
     await fs.mkdir(home, { recursive: true, mode: 0o700 });
@@ -220,7 +220,7 @@ export async function packagedNetworkSmoke({ executable, scratch, sourceCommit, 
     evidence.run_state = await page?.locator(".run-state").allTextContents().catch(() => null);
     throw error;
   } finally {
-    if (app) { const tree = await processTree(app.process().pid); owned = [...new Set([...owned, ...tree.processes.map((row) => row.pid)])]; await app.evaluate(({ app }) => app.exit()).catch(() => {}); await app.close().catch(() => {}); await assertExited(owned); }
+    if (app) { const tree = await observeProcesses(app.process().pid); owned = [...new Set([...owned, ...tree.processes.map((row) => row.pid)])]; await app.evaluate(({ app }) => app.exit()).catch(() => {}); await app.close().catch(() => {}); await verifyExited(owned); }
     await fs.rm(workspace, { recursive: true, force: true });
   }
 }

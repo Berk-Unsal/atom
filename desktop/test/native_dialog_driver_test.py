@@ -8,7 +8,7 @@ spec.loader.exec_module(driver)
 
 
 class API:
-    STATE_SHOWING, STATE_ENABLED, STATE_SENSITIVE, STATE_EDITABLE = range(4)
+    STATE_SHOWING, STATE_ENABLED, STATE_SENSITIVE, STATE_EDITABLE, STATE_VISIBLE, STATE_DEFUNCT = range(6)
     ROLE_TEXT, ROLE_PUSH_BUTTON = "text", "button"
     ROLE_TABLE, ROLE_TREE_TABLE = "table", "tree table"
 
@@ -28,6 +28,8 @@ class Node:
     def getRoleName(self): return self.role
     def queryEditableText(self): return self
     def queryText(self): return self
+    @property
+    def characterCount(self): return len(self.text)
     def setTextContents(self, text):
         if self.refused: return False
         self.text = text
@@ -41,6 +43,105 @@ class Node:
 
 
 class NativeDriverTest(unittest.TestCase):
+    def test_transient_negative_child_count_does_not_break_accessibility_traversal(self):
+        class ChangingTree(Node):
+            def __len__(self): return -1
+        current = Node("current row")
+        root = ChangingTree("chooser", [current])
+        with self.assertRaisesRegex(ValueError, "__len__"):
+            list(root)
+        self.assertEqual(list(driver.descendants(root)), [root, current])
+        self.assertEqual(driver.snapshot(root), [{"name": "chooser", "role": "dialog"},
+                                                 {"name": "current row", "role": "dialog"}])
+
+    def test_negative_count_sequence_matches_actual_pyatspi_getitem_semantics(self):
+        class StaleSequence:
+            def __len__(self): return -1
+            def __getitem__(self, index):
+                if index >= -1: raise IndexError
+                raise AssertionError("Stale children must not be requested")
+        root = StaleSequence()
+        with self.assertRaises(ValueError): list(root)
+        self.assertEqual(list(driver.descendants(root)), [root])
+
+    def test_gtk4_editable_full_text_uses_its_explicit_unicode_character_range(self):
+        class GTK4Entry(Node):
+            def __init__(self):
+                super().__init__("Name:", role="text")
+                self.reads = []
+            def getText(self, start, end):
+                self.reads.append((start, end))
+                return self.text[max(0, start):max(0, end)]
+        entry = GTK4Entry(); target = Path("/tmp/Çankaya Ağ Planı — çığ.json")
+        entry.text = str(target)
+        self.assertEqual(entry.getText(0, -1), "")
+        self.assertTrue(driver.set_save_path(Node("Save", [entry]), target, API))
+        self.assertEqual(entry.reads[-1], (0, len(str(target))))
+        self.assertTrue(driver.select_open_path(Node("Open", [entry]), target, API))
+        self.assertEqual(entry.reads[-1], (0, len(str(target))))
+
+    def test_invalid_native_text_lengths_never_trigger_an_unbounded_read(self):
+        for count in [-1, 16_385, "foreign"]:
+            with self.subTest(count=count):
+                node = Node("Name:")
+                node.queryText = lambda count=count: type("Text", (), {"characterCount": count,
+                    "getText": lambda *_args: self.fail("Invalid character count must not be read")})()
+                with self.assertRaisesRegex(RuntimeError, "invalid character count"):
+                    driver.entry_text(node)
+
+    def test_explicit_menu_open_action_keeps_chooser_defaults_and_never_retries(self):
+        control = Node("File")
+        control.getName = lambda _index: "open"
+        self.assertFalse(driver.activate(control))
+        self.assertFalse(control.clicked)
+        self.assertTrue(driver.activate(control, action_names=("open", "click", "activate", "press")))
+        requests = []
+        control.nActions = 2
+        control.getName = lambda index: ["open", "click"][index]
+        control.doAction = lambda index: requests.append(index) or False
+        with self.assertRaisesRegex(RuntimeError, "refused activation"):
+            driver.activate(control, action_names=("open", "click", "activate", "press"))
+        self.assertEqual(requests, [0])
+
+    def test_complete_click_precedes_an_enumerated_press_and_is_not_retried(self):
+        class Actions(Node):
+            nActions = 3
+            def __init__(self, accepted=True):
+                self.requests, self.accepted = [], accepted
+            def getName(self, index): return ["press", "release", "click"][index]
+            def doAction(self, index):
+                self.requests.append(self.getName(index))
+                return self.accepted
+        control = Actions()
+        self.assertTrue(driver.activate(control)); self.assertEqual(control.requests, ["click"])
+        control = Actions(accepted=False)
+        with self.assertRaisesRegex(RuntimeError, "refused activation"): driver.activate(control)
+        self.assertEqual(control.requests, ["click"])
+
+    def test_gtk4_sensitive_visible_controls_work_without_the_unpublished_enabled_flag(self):
+        class GTK4Node(Node):
+            def __init__(self, *args, flags=None, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.flags = ({API.STATE_SHOWING, API.STATE_VISIBLE, API.STATE_SENSITIVE, API.STATE_EDITABLE}
+                              if flags is None else flags)
+            def contains(self, flag): return flag in self.flags
+        entry = GTK4Node("Name:", role="text")
+        cancel = GTK4Node("Cancel", role="button")
+        dialog = GTK4Node("Save A.T.O.M project", [entry, cancel])
+        application = GTK4Node("portal", [dialog], pid=42)
+        self.assertFalse(driver.ready(entry, API))
+        self.assertTrue(driver.gtk4_ready(entry, API))
+        self.assertIsNone(driver.find_dialog([application], 42, dialog.name, API))
+        self.assertIs(driver.find_dialog([application], 42, dialog.name, API, is_ready=driver.gtk4_ready), dialog)
+        self.assertTrue(driver.set_save_path(dialog, Path("/tmp/Türkçe.pdf"), API, is_ready=driver.gtk4_ready))
+        self.assertEqual(entry.text, "/tmp/Türkçe.pdf")
+        self.assertEqual(driver.accept(dialog, "cancel", API, is_ready=driver.gtk4_ready), "Cancel")
+        self.assertTrue(cancel.clicked)
+        for absent in [API.STATE_SHOWING, API.STATE_VISIBLE, API.STATE_SENSITIVE]:
+            flags = entry.flags - {absent}
+            self.assertFalse(driver.gtk4_ready(GTK4Node("disabled", flags=flags), API))
+        self.assertFalse(driver.gtk4_ready(GTK4Node("expired", flags=entry.flags | {API.STATE_DEFUNCT}), API))
+
     def test_open_navigates_the_visible_parent_folder_before_selecting_the_file(self):
         class FolderRow(Node):
             def doAction(self, _index):

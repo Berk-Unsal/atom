@@ -17,13 +17,15 @@ def descendants(root, limit=768):
             continue
         yield node
         try:
-            queue.extend(node)
+            # PyAT-SPI aliases __len__ to get_child_count, which may briefly
+            # return -1. A generator avoids Python's failing length hint.
+            queue.extend(child for child in node)
         except READ_ERRORS:
             continue
 
 
-def matching(root, predicate):
-    for node in descendants(root):
+def matching(root, predicate, limit=768):
+    for node in descendants(root, limit=limit):
         try:
             if predicate(node):
                 yield node
@@ -33,9 +35,9 @@ def matching(root, predicate):
             continue
 
 
-def snapshot(root):
+def snapshot(root, limit=768):
     rows = []
-    for node in descendants(root):
+    for node in descendants(root, limit=limit):
         try:
             rows.append({"name": node.name, "role": node.getRoleName()})
         except READ_ERRORS:
@@ -48,7 +50,15 @@ def ready(node, api):
     return all(state.contains(flag) for flag in (api.STATE_SHOWING, api.STATE_ENABLED, api.STATE_SENSITIVE))
 
 
-def find_dialog(applications, pid, title, api):
+def gtk4_ready(node, api):
+    # GTK 4.14's collect_states publishes SENSITIVE from its disabled state,
+    # but never sets ATSPI_STATE_ENABLED. Keep GTK3's readiness rule separate.
+    state = node.getState()
+    return (all(state.contains(flag) for flag in (api.STATE_SHOWING, api.STATE_VISIBLE, api.STATE_SENSITIVE))
+            and not state.contains(api.STATE_DEFUNCT))
+
+
+def find_dialog(applications, pid, title, api, is_ready=ready):
     for application in applications:
         try:
             owned = application.get_process_id() == pid
@@ -57,27 +67,42 @@ def find_dialog(applications, pid, title, api):
         if not owned:
             continue
         application.clear_cache()
-        for node in matching(application, lambda node: node.name == title and ready(node, api)):
+        for node in matching(application, lambda node: node.name == title and is_ready(node, api)):
             return node
     return None
 
 
-def activate(node):
+def activate(node, action_names=("click", "activate", "press")):
     try:
         action = node.queryAction()
     except NotImplementedError:
         return False
-    for index in range(action.nActions):
-        if action.getName(index) in ("click", "press", "activate"):
+    # A low-level press may only hold a control down. Prefer a complete
+    # activation regardless of the toolkit's enumeration order. Never try
+    # another action after a request has already been made.
+    for name in action_names:
+        for index in range(action.nActions):
+            if action.getName(index) != name:
+                continue
             if not action.doAction(index):
                 raise RuntimeError("Native widget refused activation")
             return True
     return False
 
 
-def set_save_path(dialog, target, api):
+def entry_text(node):
+    # GTK 4.14 editable GetText clamps a negative end offset to zero. Its
+    # CharacterCount property supplies the complete Unicode character range.
+    text = node.queryText()
+    count = text.characterCount
+    if not isinstance(count, int) or not 0 <= count <= 16_384:
+        raise RuntimeError("Native filename entry reported an invalid character count")
+    return text.getText(0, count)
+
+
+def set_save_path(dialog, target, api, is_ready=ready):
     entries = list(matching(dialog, lambda node: node.getRole() == api.ROLE_TEXT
-                            and ready(node, api) and node.getState().contains(api.STATE_EDITABLE)))
+                            and is_ready(node, api) and node.getState().contains(api.STATE_EDITABLE)))
     named = [node for node in entries if node.name.replace("_", "").strip(" :").casefold() in ("name", "file name", "filename", "save as")]
     candidates = named or (entries if len(entries) == 1 else [])
     if len(candidates) != 1:
@@ -85,12 +110,12 @@ def set_save_path(dialog, target, api):
     entry = candidates[0]
     if not entry.queryEditableText().setTextContents(str(target)):
         raise RuntimeError("Native filename entry refused text")
-    if entry.queryText().getText(0, -1) != str(target):
+    if entry_text(entry) != str(target):
         raise RuntimeError("Native filename entry did not retain the requested path")
     return True
 
 
-def select_open_path(dialog, target, api, visited=None):
+def select_open_path(dialog, target, api, visited=None, is_ready=ready):
     visited = set() if visited is None else visited
     for node in matching(dialog, lambda node: node.name == "Files" and node.getRole() in (api.ROLE_TABLE, api.ROLE_TREE_TABLE)):
         try:
@@ -119,23 +144,23 @@ def select_open_path(dialog, target, api, visited=None):
                     continue
                 if parent_visible:
                     for child in descendants(cell):
-                        if ready(child, api) and activate(child):
+                        if is_ready(child, api) and activate(child):
                             visited.add(str(target.parent))
                             return False
     # GTK's location entry is a real chooser widget, not a supplied response.
-    for node in matching(dialog, lambda node: node.getRole() == api.ROLE_TEXT and ready(node, api) and node.name.strip(" :").casefold() in ("location", "file name", "name")):
+    for node in matching(dialog, lambda node: node.getRole() == api.ROLE_TEXT and is_ready(node, api) and node.name.strip(" :").casefold() in ("location", "file name", "name")):
         if not node.queryEditableText().setTextContents(str(target)):
             raise RuntimeError("Native location entry refused text")
-        return node.queryText().getText(0, -1) == str(target)
-    for node in matching(dialog, lambda node: ready(node, api) and node.name.replace("_", "").casefold() in ("type a file name", "enter location")):
+        return entry_text(node) == str(target)
+    for node in matching(dialog, lambda node: is_ready(node, api) and node.name.replace("_", "").casefold() in ("type a file name", "enter location")):
         activate(node)
         break
     return False
 
 
-def accept(dialog, operation, api):
+def accept(dialog, operation, api, is_ready=ready):
     names = {"save": {"save"}, "open": {"open", "select"}, "cancel": {"cancel"}}[operation]
-    for node in matching(dialog, lambda node: node.getRole() == api.ROLE_PUSH_BUTTON and node.name.replace("_", "").casefold() in names and ready(node, api)):
+    for node in matching(dialog, lambda node: node.getRole() == api.ROLE_PUSH_BUTTON and node.name.replace("_", "").casefold() in names and is_ready(node, api)):
         # The native action can immediately destroy this accessible object.
         label = node.name
         if activate(node):

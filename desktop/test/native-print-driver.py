@@ -84,15 +84,15 @@ def identify_print_widgets(words):
     return {"cancel": cancel, "print": max(buttons, key=lambda word: center(word)[0]), "queue": queue}
 
 
-def inspect_pixels(file, scratch):
+def inspect_pixels(file, scratch, expected_size=(1440, 900)):
     from PIL import Image, ImageOps
     def ocr(image_file, mode):
         completed = subprocess.run(["tesseract", str(image_file), "stdout", "--psm", str(mode), "tsv"],
                                    capture_output=True, text=True, timeout=10, check=True)
         return completed.stdout
     image = Image.open(file).convert("RGB")
-    if image.size != (1440, 900):
-        raise RuntimeError("Print pointer coordinates require the owned single 1440x900 compositor")
+    if image.size != expected_size:
+        raise RuntimeError(f"Print pointer coordinates require the owned single {expected_size[0]}x{expected_size[1]} compositor")
     words = parse_words(ocr(file, 11))
     # Tesseract misses white text on GTK's blue selection/accept background.
     # Analyze those connected pixel regions separately; retain their original

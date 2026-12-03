@@ -93,12 +93,16 @@ test("passive load events exclude private URLs and release only their own listen
     for (let i = 0; i < 32; i++) contents.emit("did-start-loading");
     contents.emit("did-fail-load", {}, -20, "private error", "atom-report://private/report.html", true);
     hooks.onErrorOccurred({ url: "atom-report://private/report.html", resourceType: "mainFrame", error: "net::ERR_BLOCKED_BY_CLIENT" });
+    hooks.onCompleted({ url: "atom-report://private/report.html", resourceType: "mainFrame", statusCode: 200, error: "net::OK" });
     throw error;
   } });
   await assert.rejects(files.output(request()), (value) => value === error);
   const observed = globalThis.__atomFreshPrintObservations[0];
   assert.equal(observed.load.events.length, 24);
-  assert.deepEqual(observed.load.network, [{ event: "onErrorOccurred", type: "mainFrame", report_scheme: true, error: "net::ERR_BLOCKED_BY_CLIENT" }]);
+  assert.deepEqual(observed.load.network, [
+    { event: "onErrorOccurred", type: "mainFrame", report_scheme: true, error: "net::ERR_BLOCKED_BY_CLIENT" },
+    { event: "onCompleted", type: "mainFrame", report_scheme: true, status: 200, error: "net::OK" },
+  ]);
   assert.ok(!JSON.stringify(observed).includes("private"));
   assert.deepEqual(app.listeners("web-contents-created"), [unrelated]);
   assert.equal(app.listenerCount("session-created"), 0); assert.equal(contents.eventNames().length, 0);

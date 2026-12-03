@@ -3,7 +3,7 @@
   "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47118621705",
   "requested_session": "wayland",
   "hosted_fixture_regressions": {
-    "python": 79,
+    "python": 77,
     "node": 14
   },
   "scope": "Exact-source partial fresh functional evidence; overall FAIL, no completed Print/dataset/full D11 or release acceptance.",
@@ -3353,5 +3353,6 @@
     "fresh-gnome-location-first-frame.png": "80c7c0254e999ef95b8cf99acf40485b00bd95687d04370b5f5e133acbf91db5",
     "fresh-gnome-location-last-frame.png": "80c7c0254e999ef95b8cf99acf40485b00bd95687d04370b5f5e133acbf91db5"
   },
-  "inspected_frame_observation": "Actual native Project Open and Unicode PDF pass. The later Print frame has the preserved-file error and no Print dialog. Root-process GTK3 libraries and both GTK CUPS backends are recorded; the old observer sees no native call, which does not distinguish earlier surface/request failures from observer limits."
+  "inspected_frame_observation": "Actual native Project Open and Unicode PDF pass. The later Print frame has the preserved-file error and no Print dialog. Root-process GTK3 libraries and both GTK CUPS backends are recorded; the old observer sees no native call, which does not distinguish earlier surface/request failures from observer limits.",
+  "hosted_fixture_count_basis": "Sum of the six explicit Python invocations in the linked workflow log; two local release-extraction tests are outside this fresh workflow. Earlier derived metadata incorrectly included those two."
 }

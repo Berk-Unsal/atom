@@ -2777,6 +2777,14 @@
     "docs/assets/desktop-fresh-gnome-x11-report-load-attempt.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Frozen f2c1ef6 actual fresh GNOME partial pass and real pre-Print report-load timeout; source, session, cleanup and failed overall acceptance remain explicit."
+    },
+    "docs/assets/desktop-fresh-gnome-wayland-report-load-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen 5893597 failed real report load and separately labeled same-HTML hidden probe; host-loop and background-throttling confound, original failure and partial passes remain explicit."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-report-load-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Frozen 5893597 failed real report load and separately labeled same-HTML hidden probe; host-loop and background-throttling confound, original failure and partial passes remain explicit."
     }
   }
 }

@@ -3,7 +3,7 @@
   "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47126666374",
   "requested_session": "x11",
   "hosted_fixture_regressions": {
-    "python": 82,
+    "python": 80,
     "node": 16
   },
   "scope": "Exact-source partial fresh functional evidence; overall FAIL at real report-surface load before native Print. No completed Print/dataset/full D11 or release acceptance.",
@@ -3423,5 +3423,6 @@
     "fresh-gnome-location-last-frame.png": "210b231d3b5c2dadbb39939981ba563e9fd8015096d3014673c14a9121599d93",
     "fresh-gnome-print-cancel-dialog.png": "50a2ead2d20a2b740cab78ba7e9e9382d241819c55c3f2e0719beaf625e39bde"
   },
-  "observed_failure": "Actual ReportFiles output and surface factory were invoked. The real surface promise rejected with Report surface did not load before any native Print call/callback. Both real Open and Unicode selectable Save PDF passed; underlying load cause remains unproven."
+  "observed_failure": "Actual ReportFiles output and surface factory were invoked. The real surface promise rejected with Report surface did not load before any native Print call/callback. Both real Open and Unicode selectable Save PDF passed; underlying load cause remains unproven.",
+  "hosted_fixture_count_basis": "Sum of the six explicit Python invocations in the linked workflow log; two local release-extraction tests are outside this fresh workflow. Earlier derived metadata incorrectly included those two."
 }

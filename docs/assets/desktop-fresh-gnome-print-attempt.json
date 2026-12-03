@@ -3,7 +3,7 @@
   "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47079132238",
   "requested_session": "wayland",
   "hosted_fixture_regressions": {
-    "python": 71,
+    "python": 69,
     "node": 9
   },
   "scope": "Exact-source partial fresh functional progress; overall case FAIL, no full D11 or distribution acceptance. Host command/control arguments are omitted from the two Wayland Print failure fields; raw JSON hashes are retained.",
@@ -3289,5 +3289,6 @@
       "height": 1200
     },
     "observation": "The inspected actual display shows the main report workspace and a generic preserved-file error, without a native Print dialog. Print cause remains unestablished; no Print input is delivered."
-  }
+  },
+  "hosted_fixture_count_basis": "Sum of the six explicit Python invocations in the linked workflow log; two local release-extraction tests are outside this fresh workflow. Earlier derived metadata incorrectly included those two."
 }

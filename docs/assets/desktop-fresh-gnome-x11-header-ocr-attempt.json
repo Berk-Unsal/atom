@@ -3,7 +3,7 @@
   "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47118627559",
   "requested_session": "x11",
   "hosted_fixture_regressions": {
-    "python": 79,
+    "python": 77,
     "node": 14
   },
   "scope": "Exact-source partial fresh functional evidence; overall FAIL, no completed Print/dataset/full D11 or release acceptance.",
@@ -2271,5 +2271,6 @@
     "fresh-gnome-location-first-frame.png": "0f2b16b589adca8d749d9111157c61a0be8c0582aed2d977b6682579db3fb944",
     "fresh-gnome-location-last-frame.png": "0f2b16b589adca8d749d9111157c61a0be8c0582aed2d977b6682579db3fb944"
   },
-  "inspected_frame_observation": "Actual first/last Open frames show native Select/Cancel. The original Ubuntu host guard records Select missing in all full-frame OCR layouts, with no keyboard input."
+  "inspected_frame_observation": "Actual first/last Open frames show native Select/Cancel. The original Ubuntu host guard records Select missing in all full-frame OCR layouts, with no keyboard input.",
+  "hosted_fixture_count_basis": "Sum of the six explicit Python invocations in the linked workflow log; two local release-extraction tests are outside this fresh workflow. Earlier derived metadata incorrectly included those two."
 }

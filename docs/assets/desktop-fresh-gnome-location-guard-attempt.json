@@ -3,7 +3,7 @@
   "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47083447559",
   "requested_session": "wayland",
   "hosted_fixture_regressions": {
-    "python": 72,
+    "python": 70,
     "node": 13
   },
   "scope": "Exact-source failed fresh execution; prior source passes are retained separately. No Print diagnostic, full D11 or release acceptance follows.",
@@ -2229,5 +2229,6 @@
       "height": 1200
     },
     "observation": "The later passive failure frame visibly contains the correct Open title and Select/Cancel. Local Mac OCR reads every label, but the actual earlier host guard frame/failure facts were not retained, so its cause remains unestablished."
-  }
+  },
+  "hosted_fixture_count_basis": "Sum of the six explicit Python invocations in the linked workflow log; two local release-extraction tests are outside this fresh workflow. Earlier derived metadata incorrectly included those two."
 }

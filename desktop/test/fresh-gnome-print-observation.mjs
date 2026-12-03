@@ -44,7 +44,7 @@ export function observeNativePrint({ app }) {
             const row = { event: method, type: ["mainFrame", "image", "font", "stylesheet"].includes(details.resourceType) ? details.resourceType : "other",
               report_scheme: details.url?.startsWith("atom-report://") === true };
             if (Number.isInteger(details.statusCode)) row.status = details.statusCode;
-            if (details.error) row.error = ["net::ERR_ABORTED", "net::ERR_BLOCKED_BY_CLIENT", "net::ERR_FAILED", "net::ERR_UNKNOWN_URL_SCHEME"].includes(details.error) ? details.error : "other";
+            if (details.error) row.error = ["net::OK", "net::ERR_ABORTED", "net::ERR_BLOCKED_BY_CLIENT", "net::ERR_FAILED", "net::ERR_UNKNOWN_URL_SCHEME"].includes(details.error) ? details.error : "other";
             bounded(observation.load.network, row);
           });
           removers.push(() => isolated.webRequest[method](null));

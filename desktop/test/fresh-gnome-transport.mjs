@@ -7,8 +7,9 @@ import net from "node:net";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launchNative } from "./native-launch.mjs";
-import { nativeChooserFailure, nativePrintFailure } from "./qualification-support.mjs";
+import { nativeChooserFailure } from "./qualification-support.mjs";
 import { runNativeChooser } from "./fresh-gnome-chooser-transport.mjs";
+import { runNativePrint } from "./fresh-gnome-print-transport.mjs";
 
 import { guestDisplayArguments, ozoneArgument, validateGuestArguments } from "./fresh-gnome-session.mjs";
 
@@ -233,9 +234,7 @@ assert process.stat().st_uid==os.getuid()
 executable=(process/'exe').resolve(strict=True)
 assert str(executable)=='${guestExecutable}' and executable.stat().st_uid==0`, appPID);
       const driver = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-print-cancel.py");
-      try {
-        return JSON.parse(execFileSync("python3", [driver, "--control", file, "--action", action], { encoding: "utf8", timeout: 90_000, maxBuffer: 128 * 1024 }));
-      } catch (error) { throw new Error(nativePrintFailure(error)); }
+      return runNativePrint("python3", [driver, "--control", file, "--action", action]);
     },
     async printerState(destination = null) {
       const root = path.join(config.share, "native-surfaces");

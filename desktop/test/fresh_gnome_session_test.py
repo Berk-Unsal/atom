@@ -50,6 +50,30 @@ class DesktopSessionTest(unittest.TestCase):
 
 
 class DesktopLaunchTest(unittest.TestCase):
+    def test_actual_quit_default_action_is_requested_once_without_context_menu(self):
+        requests = []
+        control = fixtures.Node("Quit Ctrl+Q", "menu item")
+        control.nActions = 2
+        control.getName = lambda index: ["doDefault", "showContextMenu"][index]
+        control.doAction = lambda index: requests.append(index) or True
+        self.assertFalse(widgets.activate(control))
+        self.assertEqual(requests, [])
+        evidence = {}
+        gui.activate_quit_menu(control, widgets, evidence)
+        self.assertEqual(requests, [0])
+        self.assertEqual(evidence["quit_action_requested"], "doDefault")
+        self.assertEqual(evidence["quit_activation_requests"], 1)
+
+    def test_refused_quit_default_action_is_never_retried(self):
+        requests = []
+        control = fixtures.Node("Quit Ctrl+Q", "menu item")
+        control.nActions = 2
+        control.getName = lambda index: ["doDefault", "click"][index]
+        control.doAction = lambda index: requests.append(index) or False
+        with self.assertRaisesRegex(RuntimeError, "refused activation"):
+            gui.activate_quit_menu(control, widgets, {})
+        self.assertEqual(requests, [0])
+
     def test_quit_menu_accepts_exact_command_with_or_without_its_accelerator(self):
         class API(fixtures.API): ROLE_MENU_ITEM = "menu item"
         for label in ["Quit", "Quit Ctrl+Q", "Quit\tCtrl+Q"]:

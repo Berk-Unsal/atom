@@ -156,6 +156,18 @@ def quit_menu_control(application, widgets, api, observations):
     return ready[0] if len(ready) == 1 else None
 
 
+def activate_quit_menu(button, widgets, observations):
+    action = button.queryAction()
+    names = [action.getName(index)[:48] for index in range(min(action.nActions, 8))]
+    observations["quit_action_names"] = names
+    supported = ("doDefault", "click", "activate", "press")
+    verb = next((name for name in supported if name in names), None)
+    assert verb is not None, "Ordinary native Quit exposes no supported action"
+    observations["quit_action_requested"] = verb
+    observations["quit_activation_requests"] = 1
+    assert widgets.activate(button, action_names=supported), "Ordinary native Quit refused activation"
+
+
 def default_launch(widgets, api, context, observations):
     """Use the installed desktop entry with no inspection/automation flags."""
     from gi.repository import Gio
@@ -248,11 +260,8 @@ def default_launch(widgets, api, context, observations):
         application.clear_cache()
         button = quit_menu_control(application, widgets, api, observations)
         if button is not None:
+            activate_quit_menu(button, widgets, observations)
             quit_invoked = True
-            action = button.queryAction()
-            observations["quit_action_names"] = [action.getName(index)[:48] for index in range(min(action.nActions, 8))]
-            observations["quit_activation_requests"] = 1
-            assert widgets.activate(button), "Ordinary native Quit refused activation"
             break
         time.sleep(0.1)
     assert quit_invoked, "Native Quit menu item was not available"

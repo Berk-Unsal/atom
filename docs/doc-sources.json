@@ -2713,6 +2713,10 @@
     "docs/assets/desktop-fresh-gnome-quit-attempt.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact-source verified graphical installation, ready workspace and actual File-menu opening followed by failed Quit observation; no ordinary-exit or D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-quit-action-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source real ready Quit command exposes doDefault, unsupported by the old fixture; no delivered Quit/owned-exit or D11 qualification."
     }
   }
 }

@@ -23,6 +23,13 @@ OUTPUT = ROOT / "desktop/test-results"
 DESKTOP_VARIABLES = ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE", "GDMSESSION", "DESKTOP_SESSION")
 
 
+def gdm_configuration(user, session_type):
+    assert user == "atom-ci", "Unexpected fresh-guest account"
+    assert session_type in ("wayland", "x11"), "Unexpected requested GNOME display session"
+    wayland = "true" if session_type == "wayland" else "false"
+    return f"[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin={user}\nWaylandEnable={wayland}\n"
+
+
 def desktop_environment(exported, uid, session_type):
     """Use only the owned graphical session, never SSH's display guesses."""
     assert session_type in ("wayland", "x11")
@@ -69,6 +76,8 @@ def free_port():
 
 class Guest:
     def __init__(self):
+        self.expected_session = os.environ.get("ATOM_FRESH_GNOME_SESSION", "wayland")
+        gdm_configuration("atom-ci", self.expected_session)
         parent = Path(os.environ["RUNNER_TEMP"]).resolve()
         self.workspace = Path(tempfile.mkdtemp(prefix="atom-fresh-gnome-", dir=parent))
         self.transport = self.workspace / "transport"
@@ -133,7 +142,7 @@ class Guest:
         password_file.write_text(password)
         password_file.chmod(0o600)
         home = f"/home/{self.user}"
-        gdm_config = f"[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin={self.user}\nWaylandEnable=true\n"
+        gdm_config = gdm_configuration(self.user, self.expected_session)
         blocked_hosts = "\n0.0.0.0 tile.openstreetmap.org a.tile.openstreetmap.org b.tile.openstreetmap.org c.tile.openstreetmap.org\n"
         configure = (
             "from pathlib import Path\nimport os, json\n"
@@ -223,14 +232,14 @@ class Guest:
                 details = self.ssh("loginctl", "show-session", active.stdout.strip(), "-p", "Active", "-p", "Type", "-p", "Class", "-p", "Name", check=False)
                 values = dict(line.split("=", 1) for line in details.stdout.splitlines() if "=" in line)
                 if (details.returncode == 0 and values.get("Name") == self.user and values.get("Active") == "yes"
-                        and values.get("Class") == "user" and values.get("Type") in ["wayland", "x11"]):
+                        and values.get("Class") == "user" and values.get("Type") == self.expected_session):
                     session = {"seat": "seat0", "type": values["Type"], "active": True, "class": "user"}
             shell = self.ssh("pgrep", "-u", str(self.uid), "-x", "gnome-shell", check=False)
             if session and shell.returncode == 0:
                 break
             time.sleep(1)
         if not session or shell.returncode:
-            raise RuntimeError("A logged-in full GNOME session did not become ready")
+            raise RuntimeError(f"The requested logged-in full GNOME {self.expected_session} session did not become ready")
         installed = self.ssh("dpkg-query", "-W", "-f=${Package}\t${Version}\n", "gnome-shell", "gnome-software", "gdm3", "ubuntu-session").stdout
         tools = self.ssh("sh", "-c", "for tool in node npm go git docker cc gcc; do command -v \"$tool\" && true; done; true").stdout.splitlines()
         assert not tools, "Developer tool unexpectedly present in fresh guest: " + ", ".join(tools)
@@ -414,9 +423,9 @@ print(json.dumps(selected))""" % (DESKTOP_VARIABLES, int(shell_ids[0]))
 
     def functional_smoke(self):
         control = self.transport / "automation.json"
-        assert self.session_type == "wayland", "This explicitly native-Wayland functional case requires the actual Wayland session"
+        assert self.session_type == self.expected_session, "Actual GNOME display session differs from the requested qualification"
         control.write_text(json.dumps({"uid": self.uid, "user": self.user, "port": self.port, "nonce": self.marker,
-                                       "desktop_environment": self.desktop_environment}))
+                                       "desktop_environment": self.desktop_environment, "requested_session": self.expected_session}))
         control.chmod(0o600)
         response = run("node", "desktop/test/fresh-gnome-smoke.mjs", str(control), str(self.share), timeout=900, check=False)
         receipt = json.loads((OUTPUT / "fresh-gnome-smoke.json").read_text())
@@ -480,6 +489,7 @@ def main():
               "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
               "guest_resources": {"vcpus": 4, "memory_MiB": 9216}, "application_qualified": False, "phase": "prepare"}
     guest = Guest()
+    result["requested_session"] = guest.expected_session
     try:
         assert not result["source_dirty"]
         result["official_image"] = guest.identity

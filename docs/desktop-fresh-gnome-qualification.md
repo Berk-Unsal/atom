@@ -95,3 +95,18 @@ Chromium's [menu-item implementation](https://github.com/chromium/chromium/blob/
 The [clean `fd26fcc` receipt](assets/desktop-fresh-gnome-quit-action-attempt.json), [run 47004429210](https://github.com/Berk-Unsal/atom/actions/runs/47004429210), passes forty-six hosted fixture regressions, full baseline and owned cleanup. Actual graphical install, ready default workspace and File opening pass again. The real menu exposes exactly one ready `Quit Ctrl+Q`, confirming the accessible-name correction. Its actions are `doDefault` and `showContextMenu`. The old helper accepts only click/activate/press and returns false before any native action; its old request counter records an attempted helper call, not a delivered Quit. The final frame retains the workspace with faint File-submenu labels. Ordinary Quit/owned exit and all subsequent functional/native/Print/dataset/full D11 acceptance remain pending.
 
 The next helper permits `doDefault` only for the already validated unique ready Quit menu item and records the selected verb. Chooser defaults and File's menu-specific vocabulary remain unchanged. A regression reproduces the old no-action result with the observed verb list, then requires one default action with no context menu; a refused default action must not fall back to click. Original fifteen-second native-menu/exit bounds and real owned-process cleanup remain mandatory. No inspector Quit, shortcut substitution or forced exit can qualify this default-launch case.
+
+
+## Selectable fresh GNOME display sessions
+
+Issue #161 requires both display sessions. The manual fresh-guest workflow now accepts `fresh_session=wayland|x11`, defaulting to Wayland. The isolated guest's GDM configuration uses the [GNOME 46.2 WaylandEnable setting](https://github.com/GNOME/gdm/blob/46.2/data/gdm.schemas.in); X11 selection disables Wayland inside that disposable VM only. Baseline readiness requires the actual active seat0 session to match the requested type after vendor updates and reboot, rather than accepting a fallback. Ordinary default launch still uses the real session environment with no inspection flags. Later host automation selects only the actual session's Ozone argument and rejects cross-session flags, missing endpoints, sandbox bypasses and injected loaders. The guest transport also supplies that argument when the shared X11 network fixture uses its normal empty argument list; the shared fixture's defaults remain unchanged. The request and observed session are retained in receipts.
+
+The original installed X11/Wayland matrix, viewport, RF admission, native file/Print actions and observation/owned-exit bounds remain. Fresh GNOME X11 must complete its own actual graphical-manager/default-launch/functional/native checks; earlier Wayland or SDK-runner results do not qualify it. New local configuration and argument-boundary regressions are supporting evidence only. Per-ref workflow concurrency remains unchanged: never dispatch a second run on the same branch while its native measurement is live.
+
+To run the separate X11 case after committing/pushing this fixture branch:
+
+```sh
+gh workflow run desktop-deb.yml --repo Berk-Unsal/atom --ref codex/atom-fresh-gnome-x11 -F fresh_guest=true -F fresh_session=x11
+```
+
+Only bounded metadata/screenshots are uploaded. Default-data/provider/license/signing/release gates and the other full D11 requirements remain separate; no new support or public-distribution acceptance follows from preparing the selector.

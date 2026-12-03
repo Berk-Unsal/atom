@@ -17,6 +17,7 @@ const transport = await guestTransport(control);
 assert.equal(await fs.realpath(scratch), path.join(path.dirname(path.dirname(control)), "share"));
 const identity = sourceIdentity(root);
 const result = { source_commit: identity.source_commit, source_dirty: identity.source_dirty, automation_host: identity.reference, scope: "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel/completed-local-print and full-layer dataset cases use actual OS controls. Other faults/parity/performance and full D11 acceptance remain separate.", result: "FAIL", rf_posts: [] };
+result.guest_session = transport.session;
 assert.equal(result.source_dirty, false);
 const version = (await fs.readFile(path.join(root, "VERSION"), "utf8")).trim();
 const home = path.join(scratch, "Guest native home — çığ spaces"), file = path.join(scratch, "Türkçe guest.atom-project.json"), pdf = path.join(scratch, "Guest report — çığ.pdf");
@@ -43,7 +44,7 @@ async function activeProject() {
   }));
 }
 async function launch() {
-  app = await transport.launch({ cwd: home, args: ["--ozone-platform=wayland"], env, chromiumSandbox: true, timeout: 60_000 });
+  app = await transport.launch({ cwd: home, args: [transport.ozoneArgument], env, chromiumSandbox: true, timeout: 60_000 });
   page = await app.firstWindow(); page.setDefaultTimeout(30_000);
   page.on("request", (request) => { if (request.method() === "POST" && request.url().startsWith("app://atom/api/")) result.rf_posts.push(new URL(request.url()).pathname); });
   await page.waitForURL("app://atom/"); await page.getByRole("button", { name: "Run Sector", exact: true }).waitFor();
@@ -89,7 +90,7 @@ try {
   assert.deepEqual(JSON.parse(exportProjectFile(await activeProject())), JSON.parse(saved)); assert.equal(sha256(await fs.readFile(file)), result.project.sha256);
   await quit(); assert.deepEqual(result.rf_posts, ["/api/analyze-sector"]);
   result.network = {}; result.phase = "eight-Cell network";
-  await packagedNetworkSmoke({ executable: "/opt/atom-planner/atom-desktop", scratch, sourceCommit: result.source_commit, version, installedSession: "wayland", evidence: result.network,
+  await packagedNetworkSmoke({ executable: "/opt/atom-planner/atom-desktop", scratch, sourceCommit: result.source_commit, version, installedSession: transport.session, evidence: result.network,
     launchApplication: transport.launch, observeProcesses: transport.processTree, verifyExited: transport.assertExited });
   assert.equal(sha256(await fs.readFile(file)), result.project.sha256);
   result.native_files = {}; result.phase = "actual native file portals";

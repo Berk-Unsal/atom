@@ -61,7 +61,7 @@ export function observeNativePrint({ app }) {
     return () => { clearTimeout(timer); for (const remove of removers) { try { remove(); } catch { observation.load.observer_error = true; } } };
   };
   ReportFiles.prototype.output = function (...args) {
-    const observation = { output_invoked: true, mode: ["print", "pdf"].includes(args[0]?.mode) ? args[0].mode : "other", invoked: false, callbacks: 0 };
+    const observation = { output_invoked: true, mode: ["print", "pdf"].includes(args[0]?.mode) ? args[0].mode : "other", invoked: false, calls: 0, callbacks: 0 };
     if (observations.length < 8) observations.push(observation);
     const originalSurface = this.createSurface;
     const observedSurface = function (...values) {
@@ -100,6 +100,7 @@ export function observeNativePrint({ app }) {
         const contents = surface.webContents, originalPrint = contents.print;
         const observedPrint = function (...printArgs) {
           observation.invoked = true;
+          observation.calls++;
           const forwarded = [...printArgs];
           if (typeof printArgs[1] === "function") {
             const callback = printArgs[1];

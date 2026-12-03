@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import platform
 import stat
-import subprocess
 import sys
 import time
 from types import SimpleNamespace
@@ -60,43 +59,26 @@ def main():
     args = parser.parse_args()
     transport, qmp = owned_display(args.control)
     widgets = module("print_pixel_labels", "native-print-driver.py")
+    native = module("fresh_native_print_pixels", "fresh-gnome-print-pixels.py")
     from PIL import Image
     output = Path(__file__).resolve().parents[1] / f"test-results/fresh-gnome-print-{args.action}-dialog.png"
     deadline = time.monotonic() + 35
     labels = None
+    last_error = "Native Print has not appeared"
     while time.monotonic() < deadline:
         frame = transport / "print-dialog.ppm"
         qmp("screendump", {"filename": str(frame)})
         image = Image.open(frame)
         assert image.size == (1600, 1200), "Unexpected owned guest display geometry"
         image.save(output)
-        if args.action == "print":
-            try:
-                selected = widgets.inspect_pixels(output, transport, expected_size=(1600, 1200))
-                labels = {"selected_local_queue": "AtomQualification", "widgets": selected}
-                break
-            except RuntimeError:
-                time.sleep(0.2)
-                continue
-        observed = subprocess.run(["tesseract", str(output), "stdout", "--psm", "11", "tsv"],
-                                  capture_output=True, text=True, timeout=10, check=True)
-        words = widgets.parse_words(observed.stdout)
-        counts = {label: len([word for word in words if widgets.normalized(word["text"]) == label])
-                  for label in ["print", "cancel", "general", "printer"]}
-        if counts["print"] >= 2 and counts["cancel"] == 1 and counts["general"] and counts["printer"]:
-            cancel = next(word for word in words if widgets.normalized(word["text"]) == "cancel")
-            cancel_x, cancel_y = widgets.center(cancel)
-            print_words = [word for word in words if widgets.normalized(word["text"]) == "print"]
-            accepts = [word for word in print_words if widgets.center(word)[0] > cancel_x + 50
-                       and abs(widgets.center(word)[1] - cancel_y) <= max(12, cancel["height"])]
-            general = [word for word in words if widgets.normalized(word["text"]) == "general"]
-            printer = [word for word in words if widgets.normalized(word["text"]) == "printer"]
-            if (accepts and any(tab["top"] < header["top"] for tab in general for header in printer)
-                    and any(title["top"] < min(tab["top"] for tab in general) for title in print_words)):
-                labels = counts
-                break
+        try:
+            selected = native.inspect_pixels(output, transport, deadline, widgets)
+            labels = {"selected_local_queue": "AtomQualification", "widgets": selected}
+            break
+        except RuntimeError as error:
+            last_error = str(error)
         time.sleep(0.2)
-    assert labels is not None, "The actual native Print title, Cancel, General tab and Printer table were not identified"
+    if labels is None: raise RuntimeError("Native Print observation failed: " + last_error)
     # No blind input/replay: the actual virtual display was observed first.
     if args.action == "cancel":
         qmp("send-key", {"keys": [{"type": "qcode", "data": "esc"}], "hold-time": 100})

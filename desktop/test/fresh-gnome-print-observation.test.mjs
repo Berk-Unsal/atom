@@ -37,6 +37,7 @@ test("real ReportFiles calls native Print once with unchanged options and comple
   assert.ok(observed.output_invoked && observed.surface_requested && observed.surface_loaded && observed.shown && observed.closed);
   assert.ok(observed.invoked && observed.print_observer_installed && observed.output_resolved && observed.printed);
   assert.equal(observed.callbacks, 1);
+  assert.equal(observed.calls, 1);
 });
 
 test("failed report load is distinguished before native Print and private text is excluded", async (t) => {

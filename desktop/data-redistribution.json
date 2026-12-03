@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "pending-maintainer-review",
+  "dataset_id": "ankara-open-planning",
+  "version": "2026.07",
+  "manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+  "layer_sha256": {
+    "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+    "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+  },
+  "review_document": "docs/desktop-data-redistribution-review.md",
+  "approval": null,
+  "remaining_evidence": [
+    "OpenCellID acquisition record and applicable terms for the exact source snapshot",
+    "Exact OSM acquisition/source-notice trail and adaptation/licensing review",
+    "Maintainer approval of the exact bundled hashes and complete attribution/notices for app, reports and distributable data"
+  ],
+  "repository_provenance": {
+    "opencellid_source": {
+      "commit": "d8af09cea0b3d5467da7bc6e9fd21c1d74f4f0a2",
+      "path": "286.csv",
+      "blob": "3f39cc6113be121b77afc58ef482ab1c896bc92f",
+      "sha256": "bd3335e3bcc451038a0979c0e1efeddeef879fb51455398444d75b62033cae9d",
+      "bytes": 1195019
+    },
+    "first_manifest_commit": "4cb0efa2038072e2d4fd8b9f922c27aa48662bff",
+    "building_pointer_commit": "e9446dcb341f08400151ad5d1677db12f0a165ab",
+    "scope": "Repository provenance; no upstream acquisition record or redistribution approval established"
+  }
+}

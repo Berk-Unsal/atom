@@ -1,0 +1,220 @@
+{
+  "source_commit": "6f33bad070c6220da0125fc49637136418b17a0d",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/46947502802",
+  "scope": "Exact-source failed graphical installation. Thirteen hosted fixture regressions pass. One password write and one native authentication action request occur, but both inspected frames retain the filled prompt. Counters do not prove authentication, installation or D11 acceptance. The earlier 768-node observation issue is resolved: 1838 nodes expose one password entry.",
+  "baseline": {
+    "source_commit": "6f33bad070c6220da0125fc49637136418b17a0d",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "actual GNOME Software local package installation",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "baseline": {
+      "gnome_session": {
+        "seat": "seat0",
+        "type": "wayland",
+        "active": true,
+        "class": "user"
+      },
+      "kernel": "6.8.0-151-generic",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "packages": [
+        "gdm3\t46.2-1ubuntu1~24.04.9",
+        "gnome-shell\t46.0-0ubuntu6~24.04.18",
+        "gnome-software\t46.0-1ubuntu2",
+        "ubuntu-session\t46.0-1ubuntu4"
+      ],
+      "developer_tools_found": [],
+      "display_pixels": {
+        "width": 1600,
+        "height": 1200
+      },
+      "fixture_share_fs": "9p",
+      "app_preinstalled": false,
+      "reboot_after_vendor_updates": true
+    },
+    "result": "FAIL",
+    "failure": "Actual GNOME Software installation did not pass; see scoped receipt",
+    "kvm_at_launch": {
+      "uid": 1001,
+      "effective_uid": 1001,
+      "gid": 993,
+      "supplementary_gids": [
+        4,
+        100,
+        116,
+        993,
+        999,
+        1001
+      ],
+      "device_owner": 0,
+      "device_group": 993,
+      "device_mode": "0o660",
+      "accessible": true
+    },
+    "boot_observation": {
+      "serial_output_present": true,
+      "kernel_banner_observed": true,
+      "cloud_init_observed": true,
+      "kernel_panic_observed": false,
+      "no_bootable_device_observed": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "graphical_install": {
+    "result": "FAIL",
+    "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+    "install_button_activations": 1,
+    "authentication_submissions": 1,
+    "native_widgets_only": true,
+    "terminal_package_install": false,
+    "button_state_observations": [
+      {
+        "showing": true,
+        "visible": true,
+        "enabled": false,
+        "sensitive": true
+      }
+    ],
+    "ready_install_counts": [
+      0,
+      1
+    ],
+    "software_gtk4_verified": true,
+    "release_offer_postponements": 1,
+    "password_entry_write_requests": 1,
+    "password_entry_updated": true,
+    "ready_password_entry_counts": [
+      1
+    ],
+    "ready_authenticate_counts": [
+      1
+    ],
+    "owned_accessible_applications": [
+      {
+        "pid": 1326,
+        "application": "gnome-shell",
+        "executable": "/usr/bin/gnome-shell"
+      },
+      {
+        "pid": 1459,
+        "application": "gsd-keyboard",
+        "executable": "/usr/libexec/gsd-keyboard"
+      },
+      {
+        "pid": 1453,
+        "application": "gsd-color",
+        "executable": "/usr/libexec/gsd-color"
+      },
+      {
+        "pid": 1461,
+        "application": "gsd-media-keys",
+        "executable": "/usr/libexec/gsd-media-keys"
+      },
+      {
+        "pid": 1462,
+        "application": "gsd-power",
+        "executable": "/usr/libexec/gsd-power"
+      },
+      {
+        "pid": 1476,
+        "application": "gsd-wacom",
+        "executable": "/usr/libexec/gsd-wacom"
+      },
+      {
+        "pid": 1694,
+        "application": "ibus-extension-gtk3",
+        "executable": "/usr/libexec/ibus-extension-gtk3"
+      },
+      {
+        "pid": 1478,
+        "application": "evolution-alarm-notify",
+        "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+      },
+      {
+        "pid": 1961,
+        "application": "gjs",
+        "executable": "/usr/bin/gjs-console"
+      },
+      {
+        "pid": 2113,
+        "application": "xdg-desktop-portal-gtk",
+        "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+      },
+      {
+        "pid": 3538,
+        "application": "gsd-xsettings",
+        "executable": "/usr/libexec/gsd-xsettings"
+      },
+      {
+        "pid": 3558,
+        "application": "ibus-x11",
+        "executable": "/usr/libexec/ibus-x11"
+      },
+      {
+        "pid": 1488,
+        "application": "gnome-software",
+        "executable": "/usr/bin/gnome-software"
+      },
+      {
+        "pid": 3730,
+        "application": "update-notifier",
+        "executable": "/usr/bin/update-notifier"
+      },
+      {
+        "pid": 3757,
+        "application": "check-new-release-gtk",
+        "executable": "/usr/bin/python3.12"
+      },
+      {
+        "pid": 3730,
+        "application": "",
+        "executable": "/usr/bin/update-notifier"
+      }
+    ],
+    "pre_write_auth_summaries": [
+      {
+        "tree_limit": 8192,
+        "nodes_observed": 1838,
+        "password_entries": 1,
+        "password_states": [
+          {
+            "showing": true,
+            "enabled": true,
+            "sensitive": true
+          }
+        ]
+      }
+    ],
+    "failure": "GNOME Software did not complete a single graphical installation within 480 seconds",
+    "pre_auth_widget_labels": [],
+    "passive_first_minute_observation": {
+      "captured": true
+    },
+    "unattended_session_idle_inhibitor": true,
+    "package": {
+      "commit": "6f33bad070c6220da0125fc49637136418b17a0d",
+      "version": "0.13.1",
+      "artifact": {
+        "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+        "bytes": 116158456,
+        "sha256": "7201441a984838c655955842bf76f9516168a43552a8ee1ea58180e85e9596cf"
+      }
+    }
+  },
+  "inspected_frames": {
+    "first_minute": "Actual Authentication Required prompt with masked password and visible Authenticate control remains.",
+    "final": "Same filled native prompt remains; no installed-app observation."
+  },
+  "cause": "Not established; the prior helper could prefer a lower-level press before a complete click depending on enumeration. Exact authentication action names were not recorded."
+}

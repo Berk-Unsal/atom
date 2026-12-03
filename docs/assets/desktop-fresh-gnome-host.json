@@ -1,0 +1,27 @@
+{
+  "recorded": "2026-12-02",
+  "run": 46855265489,
+  "scope": "Exact clean d72ae73 disposable KVM capability probe only; no guest OS, graphical package-manager installation, app/D11 or performance acceptance.",
+  "receipt": {
+    "source_commit": "d72ae73ccf367744d5946afad8016def56e00913",
+    "source_dirty": false,
+    "scope": "Disposable runner KVM feasibility only: paused 128 MiB QEMU machine, no guest disk/OS/application. Does not qualify a fresh GNOME graphical installation, D11, performance or distribution.",
+    "reference": {
+      "kernel": "7.0.0-1020-azure",
+      "architecture": "x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 16760324096
+    },
+    "kvm_device_present": true,
+    "kvm_device_accessible": true,
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "exit_code": 0,
+    "stderr": "",
+    "kvm": {
+      "enabled": true,
+      "present": true
+    },
+    "owned_paused_process_exited": true,
+    "result": "PASS"
+  }
+}

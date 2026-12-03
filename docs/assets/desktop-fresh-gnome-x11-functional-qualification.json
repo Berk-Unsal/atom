@@ -1,0 +1,5056 @@
+{
+  "source_commit": "d272276b4c1ba8667b42a9a022146ca36921afba",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47144720432",
+  "requested_session": "x11",
+  "hosted_fixture_regressions": {
+    "python": 86,
+    "node": 21
+  },
+  "workflow_log_sha256": "9b4ba6b2995cd11e7a6ed8b07cc20d967289b3fe4175562774119c421abe129f",
+  "scope": "Complete scoped fresh GNOME functional workflow PASS, including actual graphical installation/default launch, native files/Print, full original layer copy/reference/integrity/persistence. Full D11/performance/reference-machine/data/provider/signing/release acceptance remain separate.",
+  "raw_json_sha256": {
+    "fresh-gnome-host.json": "d4f0d960ff82d8a72d96fb1effbc747bde4dfce461f12e3da7267561ce0a52ca",
+    "fresh-gnome-baseline.json": "05ba6a1c68226f5cc3b8be171222f2f37d3d3b465eab9c7e4abf486ad13508b8",
+    "fresh-gnome-install.json": "06d06b66ca0f6b16b1bc700786926a7b9c498e7210e49f5af4f5415ba014d577",
+    "fresh-gnome-smoke.json": "771d24574c984ecafad21b99caba784dd2dd186056c408fca6dabff739bf1bb7"
+  },
+  "host": {
+    "source_commit": "d272276b4c1ba8667b42a9a022146ca36921afba",
+    "source_dirty": false,
+    "scope": "Disposable runner KVM feasibility only: paused 128 MiB QEMU machine, no guest disk/OS/application. Does not qualify a fresh GNOME graphical installation, D11, performance or distribution.",
+    "reference": {
+      "kernel": "7.0.0-1018-aws",
+      "architecture": "x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 16464269312
+    },
+    "kvm_device_present": true,
+    "kvm_device_accessible": true,
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "exit_code": 0,
+    "stderr": "",
+    "kvm": {
+      "enabled": true,
+      "present": true
+    },
+    "owned_paused_process_exited": true,
+    "result": "PASS"
+  },
+  "baseline": {
+    "source_commit": "d272276b4c1ba8667b42a9a022146ca36921afba",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "actual installed Sector/report/Project/eight-Cell functional smoke",
+    "requested_session": "x11",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "baseline": {
+      "gnome_session": {
+        "seat": "seat0",
+        "type": "x11",
+        "active": true,
+        "class": "user"
+      },
+      "kernel": "6.8.0-151-generic",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "packages": [
+        "gdm3\t46.2-1ubuntu1~24.04.9",
+        "gnome-shell\t46.0-0ubuntu6~24.04.18",
+        "gnome-software\t46.0-1ubuntu2",
+        "ubuntu-session\t46.0-1ubuntu4"
+      ],
+      "developer_tools_found": [],
+      "display_pixels": {
+        "width": 1600,
+        "height": 1200
+      },
+      "fixture_share_fs": "9p",
+      "app_preinstalled": false,
+      "reboot_after_vendor_updates": true
+    },
+    "graphical_install": {
+      "result": "GRAPHICAL_INSTALL_PASS",
+      "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+      "install_button_activations": 1,
+      "authentication_submissions": 1,
+      "native_widgets_only": true,
+      "terminal_package_install": false,
+      "button_state_observations": [
+        {
+          "showing": true,
+          "visible": true,
+          "enabled": false,
+          "sensitive": true
+        }
+      ],
+      "ready_install_counts": [
+        0,
+        1
+      ],
+      "software_observations": [
+        {
+          "nodes_observed": 295,
+          "install_controls": 0,
+          "ready_install_controls": 0,
+          "package_label_present": false
+        },
+        {
+          "nodes_observed": 42,
+          "install_controls": 0,
+          "ready_install_controls": 0,
+          "package_label_present": false
+        },
+        {
+          "nodes_observed": 151,
+          "install_controls": 1,
+          "ready_install_controls": 1,
+          "package_label_present": true
+        }
+      ],
+      "package_open_requests": 1,
+      "software_warmup_observations": [
+        {
+          "ready_software_frames": 1,
+          "ready_explore_panels": 0
+        },
+        {
+          "ready_software_frames": 1,
+          "ready_explore_panels": 1
+        }
+      ],
+      "software_gtk4_verified": true,
+      "release_offer_postponements": 1,
+      "password_entry_write_requests": 1,
+      "password_entry_updated": true,
+      "ready_password_entry_counts": [
+        1,
+        0
+      ],
+      "ready_authenticate_counts": [
+        1,
+        0
+      ],
+      "owned_accessible_applications": [
+        {
+          "pid": 1431,
+          "application": "gnome-shell",
+          "executable": "/usr/bin/gnome-shell"
+        },
+        {
+          "pid": 1558,
+          "application": "gsd-color",
+          "executable": "/usr/libexec/gsd-color"
+        },
+        {
+          "pid": 1598,
+          "application": "gsd-wacom",
+          "executable": "/usr/libexec/gsd-wacom"
+        },
+        {
+          "pid": 1580,
+          "application": "gsd-power",
+          "executable": "/usr/libexec/gsd-power"
+        },
+        {
+          "pid": 1574,
+          "application": "gsd-keyboard",
+          "executable": "/usr/libexec/gsd-keyboard"
+        },
+        {
+          "pid": 1578,
+          "application": "gsd-media-keys",
+          "executable": "/usr/libexec/gsd-media-keys"
+        },
+        {
+          "pid": 1597,
+          "application": "evolution-alarm-notify",
+          "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+        },
+        {
+          "pid": 1828,
+          "application": "ibus-x11",
+          "executable": "/usr/libexec/ibus-x11"
+        },
+        {
+          "pid": 1603,
+          "application": "gsd-xsettings",
+          "executable": "/usr/libexec/gsd-xsettings"
+        },
+        {
+          "pid": 1823,
+          "application": "ibus-extension-gtk3",
+          "executable": "/usr/libexec/ibus-extension-gtk3"
+        },
+        {
+          "pid": 2018,
+          "application": "xdg-desktop-portal-gtk",
+          "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+        },
+        {
+          "pid": 2192,
+          "application": "gjs",
+          "executable": "/usr/bin/gjs-console"
+        },
+        {
+          "pid": 1611,
+          "application": "gnome-software",
+          "executable": "/usr/bin/gnome-software"
+        },
+        {
+          "pid": 3962,
+          "application": "update-notifier",
+          "executable": "/usr/bin/update-notifier"
+        },
+        {
+          "pid": 3980,
+          "application": "check-new-release-gtk",
+          "executable": "/usr/bin/python3.12"
+        },
+        {
+          "pid": 1463,
+          "application": "mutter-x11-frames",
+          "executable": "/usr/libexec/mutter-x11-frames"
+        }
+      ],
+      "pre_write_auth_summaries": [
+        {
+          "tree_limit": 8192,
+          "nodes_observed": 1836,
+          "password_entries": 1,
+          "password_states": [
+            {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            }
+          ]
+        }
+      ],
+      "authentication_action_names": [],
+      "authentication_action_preference": [
+        "click",
+        "activate",
+        "press"
+      ],
+      "password_focus_requests": 1,
+      "authentication_submission_method": "one owned VM USB keyboard Enter on focused native password entry",
+      "installed_version": "0.13.1",
+      "graphical_installation_verified": true,
+      "root_owned_executable": true,
+      "developer_tools_found": [],
+      "dependency_audit_empty": true,
+      "installed_dependencies": [
+        "apparmor (>= 4.0)",
+        "libasound2t64",
+        "libasound2t64 (>= 1.2.11-1ubuntu0.6)",
+        "libatk-bridge2.0-0t64",
+        "libatk-bridge2.0-0t64 (>= 2.52.0-1build1)",
+        "libatk1.0-0t64 (>= 2.52.0-1build1)",
+        "libatspi2.0-0t64 (>= 2.52.0-1build1)",
+        "libavahi-client3 (>= 0.8-13ubuntu6.2)",
+        "libavahi-common3 (>= 0.8-13ubuntu6.2)",
+        "libblkid1 (>= 2.39.3-9ubuntu6.6)",
+        "libbrotli1 (>= 1.1.0-2ubuntu0.1)",
+        "libbsd0 (>= 0.12.1-1build1.1)",
+        "libbz2-1.0 (>= 1.0.8-5.1ubuntu0.1)",
+        "libc6 (>= 2.39-0ubuntu8.12)",
+        "libcairo-gobject2 (>= 1.18.0-3build1)",
+        "libcairo2 (>= 1.18.0-3build1)",
+        "libcap2 (>= 1:2.66-5ubuntu2.4)",
+        "libcom-err2 (>= 1.47.0-2.4~exp1ubuntu4.1)",
+        "libcups2t64",
+        "libcups2t64 (>= 2.4.7-1.2ubuntu7.14)",
+        "libdatrie1 (>= 0.2.13-3build1)",
+        "libdbus-1-3 (>= 1.14.10-4ubuntu4.1)",
+        "libdrm2 (>= 2.4.125-1ubuntu0.1~24.04.2)",
+        "libepoxy0 (>= 1.5.10-1build1)",
+        "libexpat1 (>= 2.6.1-2ubuntu0.7)",
+        "libffi8 (>= 3.4.6-1build1)",
+        "libfontconfig1 (>= 2.15.0-1.1ubuntu2)",
+        "libfreetype6 (>= 2.13.2+dfsg-1ubuntu0.2)",
+        "libfribidi0 (>= 1.0.13-3build1)",
+        "libgbm1",
+        "libgbm1 (>= 25.2.8-0ubuntu0.24.04.5)",
+        "libgcc-s1 (>= 14.2.0-4ubuntu2~24.04.1)",
+        "libgcrypt20 (>= 1.10.3-2ubuntu0.2)",
+        "libgdk-pixbuf-2.0-0 (>= 2.42.10+dfsg-3ubuntu3.3)",
+        "libglib2.0-0t64 (>= 2.80.0-6ubuntu3.10)",
+        "libgmp10 (>= 2:6.3.0+dfsg-2ubuntu6.1)",
+        "libgnutls30t64 (>= 3.8.3-1.1ubuntu3.6)",
+        "libgpg-error0 (>= 1.47-3build2.1)",
+        "libgraphite2-3 (>= 1.3.14-2ubuntu0.24.04.1)",
+        "libgssapi-krb5-2 (>= 1.20.1-6ubuntu2.12)",
+        "libgtk-3-0t64",
+        "libgtk-3-0t64 (>= 3.24.41-4ubuntu1.3)",
+        "libharfbuzz0b (>= 8.3.0-2build2)",
+        "libhogweed6t64 (>= 3.9.1-2.2build1.1)",
+        "libidn2-0 (>= 2.3.7-2build1.1)",
+        "libjpeg-turbo8 (>= 2.1.5-2ubuntu2)",
+        "libk5crypto3 (>= 1.20.1-6ubuntu2.12)",
+        "libkeyutils1 (>= 1.6.3-3build1)",
+        "libkrb5-3 (>= 1.20.1-6ubuntu2.12)",
+        "libkrb5support0 (>= 1.20.1-6ubuntu2.12)",
+        "liblz4-1 (>= 1.9.4-1build1.1)",
+        "liblzma5 (>= 5.6.1+really5.4.5-1ubuntu0.4)",
+        "libmd0 (>= 1.1.0-2build1.1)",
+        "libmount1 (>= 2.39.3-9ubuntu6.6)",
+        "libnettle8t64 (>= 3.9.1-2.2build1.1)",
+        "libnspr4 (>= 2:4.35-1.1build1)",
+        "libnss3",
+        "libnss3 (>= 2:3.98-1ubuntu0.3)",
+        "libp11-kit0 (>= 0.25.3-4ubuntu2.2)",
+        "libpango-1.0-0 (>= 1.52.1+ds-1build1)",
+        "libpangocairo-1.0-0 (>= 1.52.1+ds-1build1)",
+        "libpangoft2-1.0-0 (>= 1.52.1+ds-1build1)",
+        "libpcre2-8-0 (>= 10.42-4ubuntu2.2)",
+        "libpixman-1-0 (>= 0.42.2-1build1)",
+        "libpng16-16t64 (>= 1.6.43-5ubuntu0.7)",
+        "libselinux1 (>= 3.5-2ubuntu2.1)",
+        "libsystemd0 (>= 255.4-1ubuntu8.19)",
+        "libtasn1-6 (>= 4.19.0-3ubuntu0.24.04.2)",
+        "libthai0 (>= 0.1.29-2build1)",
+        "libudev1 (>= 255.4-1ubuntu8.19)",
+        "libunistring5 (>= 1.1-2build1.1)",
+        "libwayland-client0 (>= 1.22.0-2.1build1)",
+        "libwayland-cursor0 (>= 1.22.0-2.1build1)",
+        "libwayland-egl1 (>= 1.22.0-2.1build1)",
+        "libx11-6 (>= 2:1.8.7-1ubuntu0.1)",
+        "libxau6 (>= 1:1.0.9-1build6)",
+        "libxcb-render0 (>= 1.15-1ubuntu2)",
+        "libxcb-shm0 (>= 1.15-1ubuntu2)",
+        "libxcb1 (>= 1.15-1ubuntu2)",
+        "libxcomposite1 (>= 1:0.4.5-1build3)",
+        "libxcursor1 (>= 1:1.2.1-1build1)",
+        "libxdamage1 (>= 1:1.1.6-1build1)",
+        "libxdmcp6 (>= 1:1.1.3-0ubuntu6)",
+        "libxext6 (>= 2:1.3.4-1build2)",
+        "libxfixes3 (>= 1:6.0.0-2build1)",
+        "libxi6 (>= 2:1.8.1-1ubuntu0.1)",
+        "libxinerama1 (>= 2:1.1.4-3build1)",
+        "libxkbcommon0",
+        "libxkbcommon0 (>= 1.6.0-1build1)",
+        "libxrandr2 (>= 2:1.5.2-2build1)",
+        "libxrender1 (>= 1:0.9.10-1.1ubuntu0.1)",
+        "libxshmfence1",
+        "libxss1",
+        "libzstd1 (>= 1.5.5+dfsg2-2build1.1)",
+        "xdg-desktop-portal",
+        "xdg-desktop-portal-gnome",
+        "xdg-utils",
+        "zlib1g (>= 1:1.3.dfsg-3.1ubuntu2.3)"
+      ],
+      "runtime_packages": [
+        "cups\t2.4.7-1.2ubuntu7.14",
+        "libgtk-3-0t64\t3.24.41-4ubuntu1.3",
+        "libgtk-4-1\t4.14.5+ds-0ubuntu0.10",
+        "printer-driver-cups-pdf\t3.0.1-14ubuntu0.24.04.1",
+        "xdg-desktop-portal\t1.18.4-1ubuntu2.24.04.3",
+        "xdg-desktop-portal-gnome\t46.2-0ubuntu1",
+        "xdg-desktop-portal-gtk\t1.15.1-1build2"
+      ],
+      "default_launch_observations": {
+        "session_type": "x11",
+        "display": ":0",
+        "wayland_display": null,
+        "xauthority_supplied": true,
+        "accessible_app_pids": [
+          4409
+        ],
+        "workspace_observations": [
+          {
+            "nodes_observed": 19,
+            "run_sector_controls": 0,
+            "ready_run_sector_controls": 0,
+            "control_states": []
+          },
+          {
+            "nodes_observed": 190,
+            "run_sector_controls": 1,
+            "ready_run_sector_controls": 0,
+            "control_states": [
+              {
+                "showing": true,
+                "enabled": false,
+                "sensitive": false
+              }
+            ]
+          },
+          {
+            "nodes_observed": 192,
+            "run_sector_controls": 1,
+            "ready_run_sector_controls": 1,
+            "control_states": [
+              {
+                "showing": true,
+                "enabled": true,
+                "sensitive": true
+              }
+            ]
+          }
+        ],
+        "accessibility_attribute_reads": {
+          "4409": 8
+        },
+        "launcher_returned": true,
+        "private_child_log_bytes": 0,
+        "private_child_log_flags": {
+          "display_error": false,
+          "sandbox_error": false,
+          "missing_library": false,
+          "permission_error": false
+        },
+        "owned_installed_processes": [
+          4409,
+          4414,
+          4415,
+          4417,
+          4446,
+          4449,
+          4454
+        ],
+        "file_menu": {
+          "controls": 1,
+          "ready_controls": 1,
+          "candidates": [
+            {
+              "role": "push button",
+              "states": {
+                "showing": true,
+                "enabled": true,
+                "sensitive": true
+              },
+              "action_names": [
+                "open",
+                "showContextMenu"
+              ]
+            }
+          ],
+          "activation_requests": 1
+        },
+        "quit_menu_observations": [
+          {
+            "menu_items_observed": 8,
+            "exact_quit_candidates": 1,
+            "ready_quit_controls": 1,
+            "quit_labels": [
+              "Quit Ctrl+Q"
+            ]
+          }
+        ],
+        "quit_action_names": [
+          "doDefault",
+          "showContextMenu"
+        ],
+        "quit_action_requested": "doDefault",
+        "quit_activation_requests": 1
+      },
+      "default_launch": {
+        "result": "PASS",
+        "desktop_entry": "io.github.berk-unsal.atom.desktop",
+        "inspection_flags": false,
+        "visible_enabled_run_sector": true,
+        "normal_profile_fs": "ext4",
+        "processes": [
+          {
+            "pid": 4409,
+            "parent_pid": 1,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4414,
+            "parent_pid": 4409,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4415,
+            "parent_pid": 4409,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4417,
+            "parent_pid": 4415,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4446,
+            "parent_pid": 4414,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4449,
+            "parent_pid": 4409,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4454,
+            "parent_pid": 4417,
+            "executable": "atom-desktop"
+          },
+          {
+            "pid": 4474,
+            "parent_pid": 4409,
+            "executable": "atom-api"
+          }
+        ],
+        "native_menu_quit_and_owned_exit": true
+      },
+      "software_client": {
+        "launcher_exit_code": 0,
+        "log_bytes": 0,
+        "flags": {
+          "missing_file": false,
+          "unsupported_file": false,
+          "packagekit_mentioned": false,
+          "error_mentioned": false,
+          "bus_failure": false,
+          "permission_denied": false
+        }
+      },
+      "software_warmup_client_exit_code": 0,
+      "passive_first_minute_observation": {
+        "captured": true
+      },
+      "authentication_keyboard": {
+        "input_requests": 1,
+        "input_sent": true,
+        "stage": "native Enter acknowledged",
+        "native_label_presence": {
+          "atomci": true,
+          "authenticate": true,
+          "authentication": true,
+          "cancel": true,
+          "required": true,
+          "software": true,
+          "untrusted": true
+        },
+        "native_authentication_prompt_observed": true
+      },
+      "desktop_session_environment": {
+        "source": "owned Shell unit plus user manager Environment and active seat0 type",
+        "type": "x11",
+        "display": ":0",
+        "wayland_display": null,
+        "xauthority_supplied": true
+      },
+      "unattended_session_idle_inhibitor": true,
+      "package": {
+        "commit": "d272276b4c1ba8667b42a9a022146ca36921afba",
+        "version": "0.13.1",
+        "artifact": {
+          "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+          "bytes": 116902510,
+          "sha256": "b20b4af3f395bdc70f38b20ac09bb72e9c56878f1be6d05368f56a4226ff17a8"
+        }
+      }
+    },
+    "functional_smoke": {
+      "result": "PASS",
+      "scope": "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel/completed-local-print and full-layer dataset cases use actual OS controls. Other faults/parity/performance and full D11 acceptance remain separate.",
+      "source_commit": "d272276b4c1ba8667b42a9a022146ca36921afba"
+    },
+    "result": "GNOME_FUNCTIONAL_SMOKE_READY",
+    "preparation_observations": {
+      "exit_code": 0,
+      "json_status_parsed": true,
+      "package_stage_mentioned": false,
+      "user_scripts_mentioned": false,
+      "gdm_service": {}
+    },
+    "kvm_at_launch": {
+      "uid": 1001,
+      "effective_uid": 1001,
+      "gid": 993,
+      "supplementary_gids": [
+        4,
+        100,
+        116,
+        993,
+        999,
+        1001
+      ],
+      "device_owner": 0,
+      "device_group": 993,
+      "device_mode": "0o660",
+      "accessible": true
+    },
+    "boot_observation": {
+      "serial_output_present": true,
+      "kernel_banner_observed": true,
+      "cloud_init_observed": true,
+      "kernel_panic_observed": false,
+      "no_bootable_device_observed": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "graphical_install": {
+    "result": "GRAPHICAL_INSTALL_PASS",
+    "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+    "install_button_activations": 1,
+    "authentication_submissions": 1,
+    "native_widgets_only": true,
+    "terminal_package_install": false,
+    "button_state_observations": [
+      {
+        "showing": true,
+        "visible": true,
+        "enabled": false,
+        "sensitive": true
+      }
+    ],
+    "ready_install_counts": [
+      0,
+      1
+    ],
+    "software_observations": [
+      {
+        "nodes_observed": 295,
+        "install_controls": 0,
+        "ready_install_controls": 0,
+        "package_label_present": false
+      },
+      {
+        "nodes_observed": 42,
+        "install_controls": 0,
+        "ready_install_controls": 0,
+        "package_label_present": false
+      },
+      {
+        "nodes_observed": 151,
+        "install_controls": 1,
+        "ready_install_controls": 1,
+        "package_label_present": true
+      }
+    ],
+    "package_open_requests": 1,
+    "software_warmup_observations": [
+      {
+        "ready_software_frames": 1,
+        "ready_explore_panels": 0
+      },
+      {
+        "ready_software_frames": 1,
+        "ready_explore_panels": 1
+      }
+    ],
+    "software_gtk4_verified": true,
+    "release_offer_postponements": 1,
+    "password_entry_write_requests": 1,
+    "password_entry_updated": true,
+    "ready_password_entry_counts": [
+      1,
+      0
+    ],
+    "ready_authenticate_counts": [
+      1,
+      0
+    ],
+    "owned_accessible_applications": [
+      {
+        "pid": 1431,
+        "application": "gnome-shell",
+        "executable": "/usr/bin/gnome-shell"
+      },
+      {
+        "pid": 1558,
+        "application": "gsd-color",
+        "executable": "/usr/libexec/gsd-color"
+      },
+      {
+        "pid": 1598,
+        "application": "gsd-wacom",
+        "executable": "/usr/libexec/gsd-wacom"
+      },
+      {
+        "pid": 1580,
+        "application": "gsd-power",
+        "executable": "/usr/libexec/gsd-power"
+      },
+      {
+        "pid": 1574,
+        "application": "gsd-keyboard",
+        "executable": "/usr/libexec/gsd-keyboard"
+      },
+      {
+        "pid": 1578,
+        "application": "gsd-media-keys",
+        "executable": "/usr/libexec/gsd-media-keys"
+      },
+      {
+        "pid": 1597,
+        "application": "evolution-alarm-notify",
+        "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+      },
+      {
+        "pid": 1828,
+        "application": "ibus-x11",
+        "executable": "/usr/libexec/ibus-x11"
+      },
+      {
+        "pid": 1603,
+        "application": "gsd-xsettings",
+        "executable": "/usr/libexec/gsd-xsettings"
+      },
+      {
+        "pid": 1823,
+        "application": "ibus-extension-gtk3",
+        "executable": "/usr/libexec/ibus-extension-gtk3"
+      },
+      {
+        "pid": 2018,
+        "application": "xdg-desktop-portal-gtk",
+        "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+      },
+      {
+        "pid": 2192,
+        "application": "gjs",
+        "executable": "/usr/bin/gjs-console"
+      },
+      {
+        "pid": 1611,
+        "application": "gnome-software",
+        "executable": "/usr/bin/gnome-software"
+      },
+      {
+        "pid": 3962,
+        "application": "update-notifier",
+        "executable": "/usr/bin/update-notifier"
+      },
+      {
+        "pid": 3980,
+        "application": "check-new-release-gtk",
+        "executable": "/usr/bin/python3.12"
+      },
+      {
+        "pid": 1463,
+        "application": "mutter-x11-frames",
+        "executable": "/usr/libexec/mutter-x11-frames"
+      }
+    ],
+    "pre_write_auth_summaries": [
+      {
+        "tree_limit": 8192,
+        "nodes_observed": 1836,
+        "password_entries": 1,
+        "password_states": [
+          {
+            "showing": true,
+            "enabled": true,
+            "sensitive": true
+          }
+        ]
+      }
+    ],
+    "authentication_action_names": [],
+    "authentication_action_preference": [
+      "click",
+      "activate",
+      "press"
+    ],
+    "password_focus_requests": 1,
+    "authentication_submission_method": "one owned VM USB keyboard Enter on focused native password entry",
+    "installed_version": "0.13.1",
+    "graphical_installation_verified": true,
+    "root_owned_executable": true,
+    "developer_tools_found": [],
+    "dependency_audit_empty": true,
+    "installed_dependencies": [
+      "apparmor (>= 4.0)",
+      "libasound2t64",
+      "libasound2t64 (>= 1.2.11-1ubuntu0.6)",
+      "libatk-bridge2.0-0t64",
+      "libatk-bridge2.0-0t64 (>= 2.52.0-1build1)",
+      "libatk1.0-0t64 (>= 2.52.0-1build1)",
+      "libatspi2.0-0t64 (>= 2.52.0-1build1)",
+      "libavahi-client3 (>= 0.8-13ubuntu6.2)",
+      "libavahi-common3 (>= 0.8-13ubuntu6.2)",
+      "libblkid1 (>= 2.39.3-9ubuntu6.6)",
+      "libbrotli1 (>= 1.1.0-2ubuntu0.1)",
+      "libbsd0 (>= 0.12.1-1build1.1)",
+      "libbz2-1.0 (>= 1.0.8-5.1ubuntu0.1)",
+      "libc6 (>= 2.39-0ubuntu8.12)",
+      "libcairo-gobject2 (>= 1.18.0-3build1)",
+      "libcairo2 (>= 1.18.0-3build1)",
+      "libcap2 (>= 1:2.66-5ubuntu2.4)",
+      "libcom-err2 (>= 1.47.0-2.4~exp1ubuntu4.1)",
+      "libcups2t64",
+      "libcups2t64 (>= 2.4.7-1.2ubuntu7.14)",
+      "libdatrie1 (>= 0.2.13-3build1)",
+      "libdbus-1-3 (>= 1.14.10-4ubuntu4.1)",
+      "libdrm2 (>= 2.4.125-1ubuntu0.1~24.04.2)",
+      "libepoxy0 (>= 1.5.10-1build1)",
+      "libexpat1 (>= 2.6.1-2ubuntu0.7)",
+      "libffi8 (>= 3.4.6-1build1)",
+      "libfontconfig1 (>= 2.15.0-1.1ubuntu2)",
+      "libfreetype6 (>= 2.13.2+dfsg-1ubuntu0.2)",
+      "libfribidi0 (>= 1.0.13-3build1)",
+      "libgbm1",
+      "libgbm1 (>= 25.2.8-0ubuntu0.24.04.5)",
+      "libgcc-s1 (>= 14.2.0-4ubuntu2~24.04.1)",
+      "libgcrypt20 (>= 1.10.3-2ubuntu0.2)",
+      "libgdk-pixbuf-2.0-0 (>= 2.42.10+dfsg-3ubuntu3.3)",
+      "libglib2.0-0t64 (>= 2.80.0-6ubuntu3.10)",
+      "libgmp10 (>= 2:6.3.0+dfsg-2ubuntu6.1)",
+      "libgnutls30t64 (>= 3.8.3-1.1ubuntu3.6)",
+      "libgpg-error0 (>= 1.47-3build2.1)",
+      "libgraphite2-3 (>= 1.3.14-2ubuntu0.24.04.1)",
+      "libgssapi-krb5-2 (>= 1.20.1-6ubuntu2.12)",
+      "libgtk-3-0t64",
+      "libgtk-3-0t64 (>= 3.24.41-4ubuntu1.3)",
+      "libharfbuzz0b (>= 8.3.0-2build2)",
+      "libhogweed6t64 (>= 3.9.1-2.2build1.1)",
+      "libidn2-0 (>= 2.3.7-2build1.1)",
+      "libjpeg-turbo8 (>= 2.1.5-2ubuntu2)",
+      "libk5crypto3 (>= 1.20.1-6ubuntu2.12)",
+      "libkeyutils1 (>= 1.6.3-3build1)",
+      "libkrb5-3 (>= 1.20.1-6ubuntu2.12)",
+      "libkrb5support0 (>= 1.20.1-6ubuntu2.12)",
+      "liblz4-1 (>= 1.9.4-1build1.1)",
+      "liblzma5 (>= 5.6.1+really5.4.5-1ubuntu0.4)",
+      "libmd0 (>= 1.1.0-2build1.1)",
+      "libmount1 (>= 2.39.3-9ubuntu6.6)",
+      "libnettle8t64 (>= 3.9.1-2.2build1.1)",
+      "libnspr4 (>= 2:4.35-1.1build1)",
+      "libnss3",
+      "libnss3 (>= 2:3.98-1ubuntu0.3)",
+      "libp11-kit0 (>= 0.25.3-4ubuntu2.2)",
+      "libpango-1.0-0 (>= 1.52.1+ds-1build1)",
+      "libpangocairo-1.0-0 (>= 1.52.1+ds-1build1)",
+      "libpangoft2-1.0-0 (>= 1.52.1+ds-1build1)",
+      "libpcre2-8-0 (>= 10.42-4ubuntu2.2)",
+      "libpixman-1-0 (>= 0.42.2-1build1)",
+      "libpng16-16t64 (>= 1.6.43-5ubuntu0.7)",
+      "libselinux1 (>= 3.5-2ubuntu2.1)",
+      "libsystemd0 (>= 255.4-1ubuntu8.19)",
+      "libtasn1-6 (>= 4.19.0-3ubuntu0.24.04.2)",
+      "libthai0 (>= 0.1.29-2build1)",
+      "libudev1 (>= 255.4-1ubuntu8.19)",
+      "libunistring5 (>= 1.1-2build1.1)",
+      "libwayland-client0 (>= 1.22.0-2.1build1)",
+      "libwayland-cursor0 (>= 1.22.0-2.1build1)",
+      "libwayland-egl1 (>= 1.22.0-2.1build1)",
+      "libx11-6 (>= 2:1.8.7-1ubuntu0.1)",
+      "libxau6 (>= 1:1.0.9-1build6)",
+      "libxcb-render0 (>= 1.15-1ubuntu2)",
+      "libxcb-shm0 (>= 1.15-1ubuntu2)",
+      "libxcb1 (>= 1.15-1ubuntu2)",
+      "libxcomposite1 (>= 1:0.4.5-1build3)",
+      "libxcursor1 (>= 1:1.2.1-1build1)",
+      "libxdamage1 (>= 1:1.1.6-1build1)",
+      "libxdmcp6 (>= 1:1.1.3-0ubuntu6)",
+      "libxext6 (>= 2:1.3.4-1build2)",
+      "libxfixes3 (>= 1:6.0.0-2build1)",
+      "libxi6 (>= 2:1.8.1-1ubuntu0.1)",
+      "libxinerama1 (>= 2:1.1.4-3build1)",
+      "libxkbcommon0",
+      "libxkbcommon0 (>= 1.6.0-1build1)",
+      "libxrandr2 (>= 2:1.5.2-2build1)",
+      "libxrender1 (>= 1:0.9.10-1.1ubuntu0.1)",
+      "libxshmfence1",
+      "libxss1",
+      "libzstd1 (>= 1.5.5+dfsg2-2build1.1)",
+      "xdg-desktop-portal",
+      "xdg-desktop-portal-gnome",
+      "xdg-utils",
+      "zlib1g (>= 1:1.3.dfsg-3.1ubuntu2.3)"
+    ],
+    "runtime_packages": [
+      "cups\t2.4.7-1.2ubuntu7.14",
+      "libgtk-3-0t64\t3.24.41-4ubuntu1.3",
+      "libgtk-4-1\t4.14.5+ds-0ubuntu0.10",
+      "printer-driver-cups-pdf\t3.0.1-14ubuntu0.24.04.1",
+      "xdg-desktop-portal\t1.18.4-1ubuntu2.24.04.3",
+      "xdg-desktop-portal-gnome\t46.2-0ubuntu1",
+      "xdg-desktop-portal-gtk\t1.15.1-1build2"
+    ],
+    "default_launch_observations": {
+      "session_type": "x11",
+      "display": ":0",
+      "wayland_display": null,
+      "xauthority_supplied": true,
+      "accessible_app_pids": [
+        4409
+      ],
+      "workspace_observations": [
+        {
+          "nodes_observed": 19,
+          "run_sector_controls": 0,
+          "ready_run_sector_controls": 0,
+          "control_states": []
+        },
+        {
+          "nodes_observed": 190,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 0,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": false,
+              "sensitive": false
+            }
+          ]
+        },
+        {
+          "nodes_observed": 192,
+          "run_sector_controls": 1,
+          "ready_run_sector_controls": 1,
+          "control_states": [
+            {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            }
+          ]
+        }
+      ],
+      "accessibility_attribute_reads": {
+        "4409": 8
+      },
+      "launcher_returned": true,
+      "private_child_log_bytes": 0,
+      "private_child_log_flags": {
+        "display_error": false,
+        "sandbox_error": false,
+        "missing_library": false,
+        "permission_error": false
+      },
+      "owned_installed_processes": [
+        4409,
+        4414,
+        4415,
+        4417,
+        4446,
+        4449,
+        4454
+      ],
+      "file_menu": {
+        "controls": 1,
+        "ready_controls": 1,
+        "candidates": [
+          {
+            "role": "push button",
+            "states": {
+              "showing": true,
+              "enabled": true,
+              "sensitive": true
+            },
+            "action_names": [
+              "open",
+              "showContextMenu"
+            ]
+          }
+        ],
+        "activation_requests": 1
+      },
+      "quit_menu_observations": [
+        {
+          "menu_items_observed": 8,
+          "exact_quit_candidates": 1,
+          "ready_quit_controls": 1,
+          "quit_labels": [
+            "Quit Ctrl+Q"
+          ]
+        }
+      ],
+      "quit_action_names": [
+        "doDefault",
+        "showContextMenu"
+      ],
+      "quit_action_requested": "doDefault",
+      "quit_activation_requests": 1
+    },
+    "default_launch": {
+      "result": "PASS",
+      "desktop_entry": "io.github.berk-unsal.atom.desktop",
+      "inspection_flags": false,
+      "visible_enabled_run_sector": true,
+      "normal_profile_fs": "ext4",
+      "processes": [
+        {
+          "pid": 4409,
+          "parent_pid": 1,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4414,
+          "parent_pid": 4409,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4415,
+          "parent_pid": 4409,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4417,
+          "parent_pid": 4415,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4446,
+          "parent_pid": 4414,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4449,
+          "parent_pid": 4409,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4454,
+          "parent_pid": 4417,
+          "executable": "atom-desktop"
+        },
+        {
+          "pid": 4474,
+          "parent_pid": 4409,
+          "executable": "atom-api"
+        }
+      ],
+      "native_menu_quit_and_owned_exit": true
+    },
+    "software_client": {
+      "launcher_exit_code": 0,
+      "log_bytes": 0,
+      "flags": {
+        "missing_file": false,
+        "unsupported_file": false,
+        "packagekit_mentioned": false,
+        "error_mentioned": false,
+        "bus_failure": false,
+        "permission_denied": false
+      }
+    },
+    "software_warmup_client_exit_code": 0,
+    "passive_first_minute_observation": {
+      "captured": true
+    },
+    "authentication_keyboard": {
+      "input_requests": 1,
+      "input_sent": true,
+      "stage": "native Enter acknowledged",
+      "native_label_presence": {
+        "atomci": true,
+        "authenticate": true,
+        "authentication": true,
+        "cancel": true,
+        "required": true,
+        "software": true,
+        "untrusted": true
+      },
+      "native_authentication_prompt_observed": true
+    },
+    "desktop_session_environment": {
+      "source": "owned Shell unit plus user manager Environment and active seat0 type",
+      "type": "x11",
+      "display": ":0",
+      "wayland_display": null,
+      "xauthority_supplied": true
+    },
+    "unattended_session_idle_inhibitor": true,
+    "package": {
+      "commit": "d272276b4c1ba8667b42a9a022146ca36921afba",
+      "version": "0.13.1",
+      "artifact": {
+        "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+        "bytes": 116902510,
+        "sha256": "b20b4af3f395bdc70f38b20ac09bb72e9c56878f1be6d05368f56a4226ff17a8"
+      }
+    }
+  },
+  "functional_smoke": {
+    "source_commit": "d272276b4c1ba8667b42a9a022146ca36921afba",
+    "source_dirty": false,
+    "automation_host": {
+      "platform": "linux",
+      "architecture": "x64",
+      "kernel": "7.0.0-1018-aws",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpus": 4,
+      "memory_bytes": 16464269312,
+      "node": "v24.22.3"
+    },
+    "scope": "Actual fresh GNOME-installed app: Sector, saved Version/report PDF/project, relaunch and full eight-Cell network functional smoke. The initial Project/PDF supporting case supplies chooser responses; separate native Project/PDF/Print-cancel/completed-local-print and full-layer dataset cases use actual OS controls. Other faults/parity/performance and full D11 acceptance remain separate.",
+    "result": "PASS",
+    "rf_posts": [
+      "/api/analyze-sector"
+    ],
+    "guest_session": "x11",
+    "phase": "actual native full-pack dataset import and activation",
+    "guest_engine": {
+      "electron": "44.11.6",
+      "chromium": "152.0.7977.169",
+      "embedded_node": "24.22.3"
+    },
+    "guest_processes": [
+      {
+        "pid": 5141,
+        "parent_pid": 5140,
+        "rss_bytes": 198275072,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5144,
+        "parent_pid": 5141,
+        "rss_bytes": 57331712,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5145,
+        "parent_pid": 5141,
+        "rss_bytes": 57417728,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5147,
+        "parent_pid": 5145,
+        "rss_bytes": 14381056,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5178,
+        "parent_pid": 5144,
+        "rss_bytes": 187531264,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5182,
+        "parent_pid": 5141,
+        "rss_bytes": 81997824,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5240,
+        "parent_pid": 5147,
+        "rss_bytes": 272023552,
+        "executable": "atom-desktop",
+        "pss_bytes": null
+      },
+      {
+        "pid": 5284,
+        "parent_pid": 5141,
+        "rss_bytes": 379977728,
+        "executable": "atom-api",
+        "pss_bytes": null
+      }
+    ],
+    "pdf": {
+      "bytes": 361519,
+      "sha256": "0c54d9aa468c04d4bfb53355e2671cf0638827bbad03a24dc19d65ff6f70dda0"
+    },
+    "project": {
+      "bytes": 831195,
+      "sha256": "e4205d0d2f2c35a8f6d69308765343de7357975a787e0eb9edf9e2d01d8e0ab2"
+    },
+    "network": {
+      "scope": "Actual production package; supplied project chooser response, real UI Evaluate/Optimize and Canvas, isolated profile and ordinary Quit. Functional smoke, not a performance/physical-display result.",
+      "phase": "relaunch",
+      "rf_posts": [
+        "/api/evaluate-network",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/optimize-network",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate",
+        "/api/simulate"
+      ],
+      "endpoints": {
+        "/api/evaluate-network": {
+          "status": 200,
+          "map_simulations": 8,
+          "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+        },
+        "/api/optimize-network": {
+          "status": 200,
+          "map_simulations": 8,
+          "request_sha256": "0f438b339acba40d61c727ca8edadab00f9fd3af8784632a0bfa529d255db273"
+        }
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "cell_ids": [
+        "LTE-35877",
+        "LTE-1221413",
+        "LTE-1221389",
+        "LTE-1221409",
+        "LTE-322850",
+        "LTE-322848",
+        "LTE-748049",
+        "LTE-322828"
+      ],
+      "import_created_independent_project_with_same_cell_inputs": true,
+      "rays_on_canvas": [
+        {
+          "width": 1622,
+          "height": 1008,
+          "painted_pixels": 41811,
+          "sha256": "28dd729a1eacf903044c03d5631753e22144973e339318200ca7734ffe26c236"
+        }
+      ],
+      "rays_off_canvas": [
+        {
+          "width": 1622,
+          "height": 1008,
+          "painted_pixels": 3621,
+          "sha256": "77b87d5cc13f6b8d3911d7b11545b9cd2e6aea2e1897985dac4002783f2502ea"
+        }
+      ],
+      "same_runtime_generation": true,
+      "saved_version_retains_network_result": true,
+      "saved_project": {
+        "bytes": 4446126,
+        "sha256": "4c791a525f4c335de53d086884321eef8fd665018f7a51745c94d1e205e3b58b"
+      },
+      "relaunch_preserved_project_and_file_without_rf": true,
+      "ordinary_quit_and_owned_cleanup": true,
+      "result": "PASS"
+    },
+    "native_files": {
+      "result": "PASS",
+      "scope": "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation, Unicode Save PDF, actual Print cancellation and completed local virtual-printer report output. No supplied chooser or Print response. Physical paper and full D11 acceptance remain separate.",
+      "dialogs": [
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Save A.T.O.M project",
+          "operation": "save",
+          "button": "Save",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 128
+              }
+            ]
+          },
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Native home — çığ spaces",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Save A.T.O.M project",
+          "operation": "cancel",
+          "button": "Cancel",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Documents — çığ/Cancelled — must not exist.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {},
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Home",
+              "role": "image"
+            },
+            {
+              "name": "Home",
+              "role": "label"
+            },
+            {
+              "name": "Desktop",
+              "role": "image"
+            },
+            {
+              "name": "Desktop",
+              "role": "label"
+            },
+            {
+              "name": "Documents",
+              "role": "image"
+            },
+            {
+              "name": "Documents",
+              "role": "label"
+            },
+            {
+              "name": "Downloads",
+              "role": "image"
+            },
+            {
+              "name": "Downloads",
+              "role": "label"
+            },
+            {
+              "name": "Music",
+              "role": "image"
+            },
+            {
+              "name": "Music",
+              "role": "label"
+            },
+            {
+              "name": "Pictures",
+              "role": "image"
+            },
+            {
+              "name": "Pictures",
+              "role": "label"
+            },
+            {
+              "name": "Videos",
+              "role": "image"
+            },
+            {
+              "name": "Videos",
+              "role": "label"
+            },
+            {
+              "name": "Other Locations",
+              "role": "image"
+            },
+            {
+              "name": "Other Locations",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "scroll pane"
+            },
+            {
+              "name": "Create Folder",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name Size Type Modified",
+              "role": "table row"
+            },
+            {
+              "name": "",
+              "role": "list"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Name",
+              "role": "filler"
+            },
+            {
+              "name": "Size",
+              "role": "filler"
+            },
+            {
+              "name": "Type",
+              "role": "filler"
+            },
+            {
+              "name": "Modified",
+              "role": "filler"
+            },
+            {
+              "name": "Çankaya Ağ Planı — çığ.atom-project.json 201.4 kB Program 16‎∶12",
+              "role": "table row"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+              "role": "table cell"
+            },
+            {
+              "name": "201.4 kB",
+              "role": "table cell"
+            },
+            {
+              "name": "Program",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Documents — çığ",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "201.4 kB",
+              "role": "label"
+            },
+            {
+              "name": "Program",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Open A.T.O.M project",
+          "operation": "cancel",
+          "button": "Cancel",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {},
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Native home — çığ spaces",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Open A.T.O.M project",
+          "operation": "open",
+          "button": "Select",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Documents — çığ/Çankaya Ağ Planı — çığ.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {},
+          "open_observations": {
+            "location_shortcut_requests": 1,
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 128
+              }
+            ]
+          },
+          "tree": [
+            {
+              "name": "",
+              "role": "scroll pane"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "config",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "data",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ],
+          "native_location_observation": {
+            "frames": 1,
+            "layout": 11,
+            "labels": {
+              "atom": true,
+              "cancel": true,
+              "open": true,
+              "project": true,
+              "select": true
+            },
+            "select_bounds": [
+              1158,
+              417,
+              1237,
+              451
+            ]
+          }
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Save A.T.O.M project",
+          "operation": "save",
+          "button": "Save",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Documents — çığ/Imported copy — çığ.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 125
+              }
+            ]
+          },
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Home",
+              "role": "image"
+            },
+            {
+              "name": "Home",
+              "role": "label"
+            },
+            {
+              "name": "Desktop",
+              "role": "image"
+            },
+            {
+              "name": "Desktop",
+              "role": "label"
+            },
+            {
+              "name": "Documents",
+              "role": "image"
+            },
+            {
+              "name": "Documents",
+              "role": "label"
+            },
+            {
+              "name": "Downloads",
+              "role": "image"
+            },
+            {
+              "name": "Downloads",
+              "role": "label"
+            },
+            {
+              "name": "Music",
+              "role": "image"
+            },
+            {
+              "name": "Music",
+              "role": "label"
+            },
+            {
+              "name": "Pictures",
+              "role": "image"
+            },
+            {
+              "name": "Pictures",
+              "role": "label"
+            },
+            {
+              "name": "Videos",
+              "role": "image"
+            },
+            {
+              "name": "Videos",
+              "role": "label"
+            },
+            {
+              "name": "Other Locations",
+              "role": "image"
+            },
+            {
+              "name": "Other Locations",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "scroll pane"
+            },
+            {
+              "name": "Create Folder",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name Size Type Modified",
+              "role": "table row"
+            },
+            {
+              "name": "",
+              "role": "list"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Name",
+              "role": "filler"
+            },
+            {
+              "name": "Size",
+              "role": "filler"
+            },
+            {
+              "name": "Type",
+              "role": "filler"
+            },
+            {
+              "name": "Modified",
+              "role": "filler"
+            },
+            {
+              "name": "Çankaya Ağ Planı — çığ.atom-project.json 201.4 kB Program 16‎∶12",
+              "role": "table row"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+              "role": "table cell"
+            },
+            {
+              "name": "201.4 kB",
+              "role": "table cell"
+            },
+            {
+              "name": "Program",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Documents — çığ",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "201.4 kB",
+              "role": "label"
+            },
+            {
+              "name": "Program",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Save A.T.O.M report",
+          "operation": "save",
+          "button": "Save",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Documents — çığ/Türkçe report — çığ.pdf",
+          "native_widgets_only": true,
+          "save_observations": {
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 111
+              }
+            ]
+          },
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Report (PDF)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Native home — çığ spaces",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Native home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶11",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        }
+      ],
+      "rf_posts": [
+        "/api/analyze-sector"
+      ],
+      "phase": "ordinary Quit",
+      "original_project": {
+        "bytes": 201374,
+        "sha256": "56ce6d0bd5dac4f32dd3c48a78ffb9990cdd2f510aeb313174a395149dc4b4ae"
+      },
+      "cancellation_preserved_project_bytes_and_association": true,
+      "actual_open_preserved_inputs_and_original_bytes": true,
+      "pdf": {
+        "bytes": 362150,
+        "sha256": "f3bae6a3c6e1ebeb8a807bc360d8ff00c65ba72fcd044697ae0d730ac59ef372"
+      },
+      "saved_pdf_unicode_text_preserved": true,
+      "print_observer": {
+        "installed": true,
+        "scope": "Real ReportFiles request/surface/native Print outcomes only"
+      },
+      "native_environment": {
+        "loaded_gtk_libraries": [
+          "libgdk-3.so.0.2409.32",
+          "libgtk-3.so.0.2409.32"
+        ],
+        "schema_key_presence": {
+          "org.gnome.desktop.interface": {
+            "present": true,
+            "keys": {
+              "font-antialiasing": true,
+              "font-hinting": true,
+              "font-rgba-order": true
+            }
+          },
+          "org.gnome.settings-daemon.plugins.xsettings": {
+            "present": true,
+            "keys": {
+              "antialiasing": false,
+              "hinting": false,
+              "rgba-order": false
+            }
+          }
+        },
+        "installed_cups_backend_modules": [
+          "gtk-3.0/3.0.0/printbackends/libprintbackend-cups.so",
+          "gtk-4.0/4.0.0/printbackends/libprintbackend-cups.so"
+        ]
+      },
+      "printers": [
+        {
+          "name": "AtomQualification"
+        },
+        {
+          "name": "PDF"
+        }
+      ],
+      "print_cancel": {
+        "scope": "Owned fresh VM actual native Print action only; completed output and full D11 acceptance require separate caller checks",
+        "action": "cancel",
+        "display_pixels": {
+          "width": 1600,
+          "height": 1200
+        },
+        "native_control_labels": {
+          "selected_local_queue": "AtomQualification",
+          "widgets": {
+            "cancel": {
+              "text": "Cancel",
+              "left": 536.6666666666666,
+              "top": 362.6666666666667,
+              "width": 43.333333333333336,
+              "height": 17.666666666666668
+            },
+            "print": {
+              "text": "Print",
+              "left": 1092,
+              "top": 364,
+              "width": 31,
+              "height": 12,
+              "control_region": [
+                1069,
+                354,
+                1147,
+                388
+              ]
+            },
+            "queue": {
+              "text": "AtomQualification",
+              "left": 559,
+              "top": 499,
+              "width": 123,
+              "height": 14,
+              "selection_region": [
+                526,
+                494,
+                1140,
+                518
+              ]
+            },
+            "title": {
+              "text": "Print",
+              "left": 817,
+              "top": 364,
+              "width": 33.333333333333336,
+              "height": 12
+            },
+            "general": {
+              "text": "General",
+              "left": 533.6666666666666,
+              "top": 405,
+              "width": 51.333333333333336,
+              "height": 17.333333333333332
+            },
+            "printer": {
+              "text": "Printer",
+              "left": 562.3333333333334,
+              "top": 450.3333333333333,
+              "width": 46.333333333333336,
+              "height": 11.333333333333334
+            }
+          }
+        },
+        "native_widgets_only": true,
+        "input": "one QEMU USB keyboard Escape",
+        "input_requests": 1
+      },
+      "print_observations": [
+        {
+          "output_invoked": true,
+          "mode": "print",
+          "invoked": true,
+          "calls": 1,
+          "callbacks": 1,
+          "surface_requested": true,
+          "load": {
+            "events": [
+              {
+                "event": "did-start-loading"
+              },
+              {
+                "event": "dom-ready"
+              },
+              {
+                "event": "did-finish-load"
+              }
+            ],
+            "network": [
+              {
+                "event": "onResponseStarted",
+                "type": "mainFrame",
+                "report_scheme": true,
+                "status": 200
+              },
+              {
+                "event": "onCompleted",
+                "type": "mainFrame",
+                "report_scheme": true,
+                "status": 200,
+                "error": "net::OK"
+              }
+            ]
+          },
+          "html_sha256": "eff62716b55a6cf7e1bcf76adfd331939f3a6b05c9b4045400576aa4836f1a14",
+          "surface_loaded": true,
+          "print_observer_installed": true,
+          "shown": true,
+          "success": false,
+          "reason": "Print job canceled",
+          "closed": true,
+          "output_resolved": true,
+          "canceled": true,
+          "printed": false
+        },
+        {
+          "output_invoked": true,
+          "mode": "print",
+          "invoked": true,
+          "calls": 1,
+          "callbacks": 1,
+          "surface_requested": true,
+          "load": {
+            "events": [
+              {
+                "event": "did-start-loading"
+              },
+              {
+                "event": "dom-ready"
+              },
+              {
+                "event": "did-finish-load"
+              }
+            ],
+            "network": [
+              {
+                "event": "onResponseStarted",
+                "type": "mainFrame",
+                "report_scheme": true,
+                "status": 200
+              },
+              {
+                "event": "onCompleted",
+                "type": "mainFrame",
+                "report_scheme": true,
+                "status": 200,
+                "error": "net::OK"
+              }
+            ]
+          },
+          "html_sha256": "b7ac487e7b2713de4309d40760be7eb9a971d5868177775c53d9cefd13c07cfa",
+          "surface_loaded": true,
+          "print_observer_installed": true,
+          "shown": true,
+          "success": true,
+          "reason": "other",
+          "closed": true,
+          "output_resolved": true,
+          "canceled": false,
+          "printed": true
+        }
+      ],
+      "print_cancel_preserved_saved_pdf_and_queue": true,
+      "print_submit": {
+        "scope": "Owned fresh VM actual native Print action only; completed output and full D11 acceptance require separate caller checks",
+        "action": "print",
+        "display_pixels": {
+          "width": 1600,
+          "height": 1200
+        },
+        "native_control_labels": {
+          "selected_local_queue": "AtomQualification",
+          "widgets": {
+            "cancel": {
+              "text": "Cancel",
+              "left": 536.6666666666666,
+              "top": 362.6666666666667,
+              "width": 43.333333333333336,
+              "height": 17.666666666666668
+            },
+            "print": {
+              "text": "Print",
+              "left": 1092,
+              "top": 364,
+              "width": 31,
+              "height": 12,
+              "control_region": [
+                1069,
+                354,
+                1147,
+                388
+              ]
+            },
+            "queue": {
+              "text": "AtomQualification",
+              "left": 559,
+              "top": 499,
+              "width": 123,
+              "height": 14,
+              "selection_region": [
+                526,
+                494,
+                1140,
+                518
+              ]
+            },
+            "title": {
+              "text": "Print",
+              "left": 817,
+              "top": 364,
+              "width": 33.333333333333336,
+              "height": 12
+            },
+            "general": {
+              "text": "General",
+              "left": 533.6666666666666,
+              "top": 405,
+              "width": 51.333333333333336,
+              "height": 17.333333333333332
+            },
+            "printer": {
+              "text": "Printer",
+              "left": 562.3333333333334,
+              "top": 450.3333333333333,
+              "width": 46.333333333333336,
+              "height": 11.333333333333334
+            }
+          }
+        },
+        "native_widgets_only": true,
+        "input": "one QEMU USB tablet click on observed native Print",
+        "input_requests": 1
+      },
+      "completed_print_job": {
+        "bytes": 342689,
+        "sha256": "928d5e0217301d06e1f6e1c392a053690453b84bee07107e5af4b1242b2a8aa8",
+        "queue": "AtomQualification",
+        "completed_jobs": 1
+      },
+      "printed_visual": {
+        "characters": 915,
+        "sha256": "b86da11ede3c46b16f04c225e79ca64dbfacc4fc9ff2e5f8180b3f9996954f90",
+        "project_label_recovered": true,
+        "run_label_recovered": true,
+        "report_title_recovered": true
+      },
+      "native_print_actions_preserved_retained_artifacts": true,
+      "ordinary_quit_and_owned_exit": true
+    },
+    "datasets": {
+      "result": "PASS",
+      "scope": "Actual graphically installed app, real native manifest chooser, full original layer bytes with explicit fixture IDs/names. Internal functional evidence only; data/provider/public-distribution approval and full D11 remain separate.",
+      "fixture_identity_only_changes": true,
+      "canonical_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+      "layer_sha256": {
+        "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+        "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+      },
+      "dialogs": [
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Export project copy",
+          "operation": "save",
+          "button": "Save",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset documents — çığ/Before dataset switch.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 135
+              }
+            ]
+          },
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Dataset home — çığ spaces",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Add A.T.O.M dataset pack",
+          "operation": "open",
+          "button": "Select",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset documents — çığ/Managed Ü/manifest.json",
+          "native_widgets_only": true,
+          "save_observations": {},
+          "open_observations": {
+            "location_shortcut_requests": 1,
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 119
+              }
+            ]
+          },
+          "tree": [
+            {
+              "name": "",
+              "role": "scroll pane"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "config",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "data",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Dataset manifest (manifest.json)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ],
+          "native_location_observation": {
+            "frames": 1,
+            "layout": 11,
+            "labels": {
+              "add": true,
+              "atom": true,
+              "cancel": true,
+              "dataset": true,
+              "pack": true,
+              "select": true
+            },
+            "select_bounds": [
+              1158,
+              417,
+              1237,
+              451
+            ]
+          }
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Add A.T.O.M dataset pack",
+          "operation": "open",
+          "button": "Select",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset documents — çığ/Reference İ/manifest.json",
+          "native_widgets_only": true,
+          "save_observations": {},
+          "open_observations": {
+            "location_shortcut_requests": 1,
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 121
+              }
+            ]
+          },
+          "tree": [
+            {
+              "name": "",
+              "role": "scroll pane"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "config",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "data",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Dataset manifest (manifest.json)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ],
+          "native_location_observation": {
+            "frames": 1,
+            "layout": 11,
+            "labels": {
+              "add": true,
+              "atom": true,
+              "cancel": true,
+              "dataset": true,
+              "pack": true,
+              "select": true
+            },
+            "select_bounds": [
+              1158,
+              417,
+              1237,
+              451
+            ]
+          }
+        },
+        {
+          "pid": 1916,
+          "portal": "xdg-desktop-portal-gnome",
+          "toolkit": "gtk4",
+          "title": "Export project copy",
+          "operation": "save",
+          "button": "Save",
+          "target": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset documents — çığ/After dataset switch.atom-project.json",
+          "native_widgets_only": true,
+          "save_observations": {
+            "filename_write_requests": 1,
+            "filename_observations": [
+              {
+                "matches_full_path": true,
+                "matches_basename": false,
+                "empty": false,
+                "characters": 134
+              }
+            ]
+          },
+          "open_observations": {},
+          "tree": [
+            {
+              "name": "state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "table cell"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "table cell"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "",
+              "role": "toggle button"
+            },
+            {
+              "name": "Name",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Size",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Type",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "Modified",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "A.T.O.M project (JSON)",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "home",
+              "role": "label"
+            },
+            {
+              "name": "runner",
+              "role": "label"
+            },
+            {
+              "name": "work",
+              "role": "label"
+            },
+            {
+              "name": "_temp",
+              "role": "label"
+            },
+            {
+              "name": "atom-fresh-gnome-t1n37fef",
+              "role": "label"
+            },
+            {
+              "name": "share",
+              "role": "label"
+            },
+            {
+              "name": "native-surfaces",
+              "role": "label"
+            },
+            {
+              "name": "Dataset home — çığ spaces",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/cache",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/config",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/data",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "/home/runner/work/_temp/atom-fresh-gnome-t1n37fef/share/native-surfaces/Dataset home — çığ spaces/state",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "cache",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "config",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "data",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "panel"
+            },
+            {
+              "name": "state",
+              "role": "label"
+            },
+            {
+              "name": "16‎∶12",
+              "role": "label"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            },
+            {
+              "name": "",
+              "role": "image"
+            }
+          ]
+        }
+      ],
+      "rf_posts": [],
+      "phase": "ordinary Quit and selected-pack persistence",
+      "fixture_manifest_sha256": {
+        "managed": "ab0961ede1480ce967adce7cc51fb32a523f7c4e61305860c126c771dbe3e57e",
+        "reference": "cd41e243dd0c13f1222e1e4e4033276b5fb3d190d3fa73640c76ab9302f824bc"
+      },
+      "managed_copy_independent_full_hashes": true,
+      "changed_reference_rejected_then_explicit_valid_activation": true,
+      "bound_project_retained_original_dataset_identity": true,
+      "selection_persisted_without_rf_and_owned_exit": true
+    }
+  },
+  "original_frame_sha256": {
+    "fresh-gnome-install.png": "9f5b03837b98c9990520ac9a41f82f7141f0187375811d578258782731250bf3",
+    "fresh-gnome-location-first-frame.png": "c361a161055fe7a53c1b6b4b74369eec9b0814db311ba94744663f4fe215b8cd",
+    "fresh-gnome-baseline.png": "b5dcd292554776081c29cf62fa9b9b170ee187e40463495829490c433566d58d",
+    "fresh-gnome-install-first-minute.png": "aa084f8d1e34c60c12e8c0a4899605953dbeb46da6d13db3c5c03364cf0b4db6",
+    "fresh-gnome-print-print-dialog.png": "d79eba3902e869bf1c91dd1c74c5d15d3672ff7fea16da7a804d416255998100",
+    "fresh-gnome-location-last-frame.png": "c361a161055fe7a53c1b6b4b74369eec9b0814db311ba94744663f4fe215b8cd",
+    "fresh-gnome-print-cancel-dialog.png": "ad97c6cd6131ab5066bdcc7c768f556136b8fa9ef3467ae2ccb09a93cfa025ab"
+  },
+  "inspected_frame_observation": "The actual dataset chooser and selected native virtual-printer surfaces are preserved by frame hashes. Complete real-input functional assertions pass; physical paper, minimum OS/reference hardware, original performance guidance and distribution approvals are not implied."
+}

@@ -1,0 +1,182 @@
+{
+  "scope": "Offline saved-frame OCR only; no app, native input, Print job or native acceptance.",
+  "platform": "x86_64",
+  "container_image_id": "sha256:8e80b4eeabf790e816bf1d1078c3335b543bd8daeb92852ff57d51f4738b4593",
+  "network": "none",
+  "cpus": 2,
+  "memory_MiB": 768,
+  "tesseract": "tesseract 5.3.4",
+  "packages": [
+    "python3-pil:amd64\t10.2.0-1ubuntu1.5",
+    "tesseract-ocr\t5.3.4-1build5",
+    "tesseract-ocr-eng\t1:4.1.0-2"
+  ],
+  "helper_sha256": {
+    "/driver.py": "08a288e31dd663885835e3d61e1d38c23840a936f650a1655870ff8e1cafc76c",
+    "/pixels.py": "6affe12a7e79184fdb2c8dafa9457de3d697f16803b6b700fe6cce5dc9e9090f",
+    "/probe.py": "f68d93db32b70ed5b3bfccab456ab7bfb437bf8d25d53744ded30e521cc995c6"
+  },
+  "frames": [
+    {
+      "frame": "x11",
+      "sha256": "91e6474a35f77ca713f0be5541ab4d79890432e4281b5876bb4a00b19338cfe8",
+      "original_full_frame_label_counts": {
+        "print": 1,
+        "cancel": 1,
+        "general": 1,
+        "printer": 0,
+        "atomqualification": 0
+      },
+      "widgets": {
+        "cancel": {
+          "text": "Cancel",
+          "left": 536.6666666666666,
+          "top": 362.6666666666667,
+          "width": 43.333333333333336,
+          "height": 17.666666666666668
+        },
+        "print": {
+          "text": "Print",
+          "left": 1092.0,
+          "top": 364.0,
+          "width": 31.0,
+          "height": 12.0,
+          "control_region": [
+            1069,
+            354,
+            1147,
+            388
+          ]
+        },
+        "queue": {
+          "text": "AtomQualification",
+          "left": 559.0,
+          "top": 499.0,
+          "width": 123.0,
+          "height": 14.0,
+          "selection_region": [
+            526,
+            494,
+            1140,
+            518
+          ]
+        },
+        "title": {
+          "text": "Print",
+          "left": 817.0,
+          "top": 364.0,
+          "width": 33.333333333333336,
+          "height": 12.0
+        },
+        "general": {
+          "text": "General",
+          "left": 533.6666666666666,
+          "top": 405.0,
+          "width": 51.333333333333336,
+          "height": 17.333333333333332
+        },
+        "printer": {
+          "text": "Printer",
+          "left": 562.3333333333334,
+          "top": 450.3333333333333,
+          "width": 46.333333333333336,
+          "height": 11.333333333333334
+        }
+      },
+      "identified": true,
+      "observation_seconds": 7.3945270529948175
+    },
+    {
+      "frame": "wayland",
+      "sha256": "11b7274a13e7ada5512c094279f3b5eac981dfadde2c76e78562a7c333f439db",
+      "original_full_frame_label_counts": {
+        "print": 1,
+        "cancel": 1,
+        "general": 1,
+        "printer": 1,
+        "atomqualification": 0
+      },
+      "widgets": {
+        "cancel": {
+          "text": "Cancel",
+          "left": 536.6666666666666,
+          "top": 378.6666666666667,
+          "width": 43.0,
+          "height": 17.666666666666668
+        },
+        "print": {
+          "text": "Print",
+          "left": 1092.0,
+          "top": 380.0,
+          "width": 31.0,
+          "height": 12.0,
+          "control_region": [
+            1069,
+            370,
+            1147,
+            404
+          ]
+        },
+        "queue": {
+          "text": "AtomQualification",
+          "left": 559.0,
+          "top": 515.0,
+          "width": 123.0,
+          "height": 14.0,
+          "selection_region": [
+            526,
+            510,
+            1140,
+            534
+          ]
+        },
+        "title": {
+          "text": "Print",
+          "left": 817.0,
+          "top": 380.0,
+          "width": 33.0,
+          "height": 12.0
+        },
+        "general": {
+          "text": "General",
+          "left": 533.6666666666666,
+          "top": 421.0,
+          "width": 51.0,
+          "height": 17.333333333333332
+        },
+        "printer": {
+          "text": "Printer",
+          "left": 562.3333333333334,
+          "top": 466.3333333333333,
+          "width": 46.0,
+          "height": 11.333333333333334
+        }
+      },
+      "identified": true,
+      "observation_seconds": 7.82867654900474
+    },
+    {
+      "frame": "no-dialog",
+      "sha256": "50a2ead2d20a2b740cab78ba7e9e9382d241819c55c3f2e0719beaf625e39bde",
+      "original_full_frame_label_counts": {
+        "print": 1,
+        "cancel": 0,
+        "general": 0,
+        "printer": 0,
+        "atomqualification": 0
+      },
+      "identified": false,
+      "reason": "Native Print Cancel count: 0",
+      "observation_seconds": 3.0475646470003994
+    }
+  ],
+  "input_requests": 0,
+  "preceding_three_second_probe": {
+    "helper_sha256": "b5b25d319f2ab2c917e74121397520e89d0c49aa9df23e1584d55e207c9435c1",
+    "first_expected_classification_assertion": "FAIL; per-frame result was not retained",
+    "following_same_helper_probe": "PASS on both dialogs; rejects no-dialog frame",
+    "cause": "unestablished",
+    "candidate_change": "Retain original ten-second per-OCR ceiling, capped by the unchanged thirty-five-second overall deadline."
+  },
+  "expected_frame_classifications_passed": true
+}

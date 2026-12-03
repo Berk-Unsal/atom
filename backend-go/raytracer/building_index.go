@@ -118,6 +118,7 @@ func LoadBuildingIndexFromGeoJSON(path string) (*BuildingIndex, BuildingIndexSta
 	collectionType := ""
 	featureIndex := 0
 	footprints := make([]*BuildingFootprint, 0, 1024)
+	pool := make(buildingStrings)
 	for decoder.More() {
 		keyToken, tokenErr := decoder.Token()
 		if tokenErr != nil {
@@ -137,12 +138,19 @@ func LoadBuildingIndexFromGeoJSON(path string) (*BuildingIndex, BuildingIndexSta
 			if arrayErr != nil || arrayStart != json.Delim('[') {
 				return nil, BuildingIndexStats{SourcePath: path}, errors.New("GeoJSON features must be an array")
 			}
+			var decoded feature
 			for decoder.More() {
-				var feature feature
-				if err := decoder.Decode(&feature); err != nil {
+				// Decoding into a map retains keys that are absent from the next
+				// object. Reset semantic fields while reusing temporary storage;
+				// appendFeatureFootprints owns its output tags and vertices.
+				decoded.ID = nil
+				clear(decoded.Properties)
+				decoded.Geometry.Type = ""
+				decoded.Geometry.Coordinates = decoded.Geometry.Coordinates[:0]
+				if err := decoder.Decode(&decoded); err != nil {
 					return nil, BuildingIndexStats{SourcePath: path}, err
 				}
-				footprints = appendFeatureFootprints(footprints, feature, featureIndex)
+				footprints = appendFeatureFootprintsWithStrings(footprints, decoded, featureIndex, pool)
 				featureIndex++
 			}
 			if _, err := decoder.Token(); err != nil {
@@ -173,7 +181,15 @@ func LoadBuildingIndexFromGeoJSON(path string) (*BuildingIndex, BuildingIndexSta
 }
 
 func appendFeatureFootprints(footprints []*BuildingFootprint, feature feature, featureIndex int) []*BuildingFootprint {
-	tags := feature.StringProperties()
+	return appendFeatureFootprintsWithStrings(footprints, feature, featureIndex, nil)
+}
+
+func appendFeatureFootprintsWithStrings(footprints []*BuildingFootprint, feature feature, featureIndex int, pool buildingStrings) []*BuildingFootprint {
+	var intern func(string) string
+	if pool != nil {
+		intern = pool.intern
+	}
+	tags := feature.stringProperties(intern)
 	heightMeters, heightSource, evidenceMeters, evidenceSource, evidenceTag := buildingHeightWithEvidence(feature)
 	material := buildingMaterial(tags)
 	weight := feature.FloatProperty("weight", 1.0)
@@ -215,6 +231,12 @@ func appendFeatureFootprints(footprints []*BuildingFootprint, feature feature, f
 	residentialConfidence := strings.TrimSpace(feature.StringProperty("residential_confidence", "none"))
 	if residentialConfidence == "" {
 		residentialConfidence = "none"
+	}
+	if intern != nil {
+		weightReason = intern(weightReason)
+		weightConfidence = intern(weightConfidence)
+		residentialReason = intern(residentialReason)
+		residentialConfidence = intern(residentialConfidence)
 	}
 
 	rings := feature.Geometry.OuterRings()

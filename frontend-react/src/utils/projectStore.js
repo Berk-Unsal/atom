@@ -4,6 +4,7 @@ import { validateScenarioRevision } from "../domain/scenario.js";
 import { validateRun } from "../domain/run.js";
 import { validateInventoryRevision } from "../domain/inventory.js";
 import { validateReportDefinition } from "../domain/report.js";
+import { normalizePlanInventoryDefaults } from "./planInventoryDefaults.js";
 
 export const PROJECT_SCHEMA_VERSION = 2;
 export const PROJECT_FILE_SCHEMA_VERSION = 3;
@@ -118,7 +119,11 @@ function planInputsForScenarioIdentity(plan) {
   const inputs = { ...(plan ?? {}) };
   delete inputs.selectedMapCellId;
   delete inputs.rayScope;
-  return inputs;
+  // Saving domain metadata (including a Report definition) round-trips Cell
+  // inventory with these existing defaults. Their explicit representation is
+  // not an input edit; compare both sides with the same defaults while keeping
+  // all actual profile, identity, provenance and coordinate changes visible.
+  return normalizePlanInventoryDefaults(inputs);
 }
 
 function equalPlanInputs(left, right) {
@@ -376,7 +381,7 @@ function compactWorkspace(workspace) {
       ...project,
       scenarios: project.scenarios.map((scenario) => retained.has(`${project.id}:${scenario.id}`)
         ? { ...scenario, artifacts: compactScenarioArtifacts(scenario.artifacts) }
-        : { ...scenario, artifacts: null, requiresRerun: Boolean(scenario.artifacts) }),
+        : scenario.artifacts ? { ...scenario, artifacts: null, requiresRerun: true } : scenario),
     })),
   };
 }

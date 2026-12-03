@@ -14,6 +14,17 @@ Quality completes 11/12 jobs. Both Go vet/race/vulnerability suites, frontend/de
 
 The full run retains eighty startup observations (twenty fresh-profile plus twenty same-profile per OS) and 132 exact native/standalone RF comparison pairs. All complete RF JSON pairs, metadata and technology comparisons match. Evaluate/Optimize median differences remain within 5% on both platforms. Fresh-profile launch/child guidance and Canvas/input markers pass; markers remain proxies rather than physical presentation/input qualification. Fresh profiles do not establish purged OS-cache cold starts. Full process trees and every raw sample remain in the receipt; PSS is not substituted for RSS.
 
+The same receipt separates the normal full-pack observation from the existing diagnostic sample-pack observation. Summing the recorded process RSS without changing the accounting gives:
+
+| SDK runner | Observed pack | Electron tree, excluding Go (MiB) | Go service (MiB) | Aggregate (MiB) |
+| --- | --- | --- | --- | --- |
+| macos | full pack | 443.34 | 364.73 | 808.08 |
+| macos | sample pack | 388.39 | 13.64 | 402.03 |
+| ubuntu | full pack | 791.20 | 379.11 | 1,170.31 |
+| ubuntu | sample pack | 784.13 | 15.47 | 799.60 |
+
+These are observations of separate app launches, not a controlled attribution of every byte to dataset contents. The Ubuntu Electron tree already exceeds 500 MiB in the diagnostic sample-pack launch; improving only Go load time or retained heap cannot make that measured aggregate meet the existing limit. The full default pack remains the acceptance input. This breakdown supplies resource-cost evidence for review, without adopting a new budget, switching to PSS, or qualifying declared reference hardware.
+
 Actual AMD64 backend and adapter scan tables each show zero fixed HIGH/CRITICAL OS/Go findings under unchanged Trivy 0.70.0 policy. The [backend SPDX](assets/desktop-go127-ci-sbom-backend.spdx.json) and [adapter SPDX](assets/desktop-go127-ci-sbom-adapter.spdx.json) record Go 1.27.4; the backend also records x/crypto 0.59.0, x/sys 0.50.0 and x/text 0.44.0. [Separate exact-head ARM checks](desktop-go127-container-qualification.md) retain nonroot HTTP readiness and scans. Inventory/technical checks do not grant license or data redistribution approval.
 
 The Mac SDK runner has three virtual CPUs and 7 GiB RAM, below the declared reference. Installed/reference hardware, physical input/presentation, proposed-minimum macOS 14, signing, default-data/provider/license decisions and final-byte release acceptance remain open. Fresh GNOME graphical-manager work is separate and must not be inferred from installed runner cases. Proposal #222 stays at `3efc6b8`; no budget is relaxed, default pack replaced, RF scope changed, issue closed or public native binary/data uploaded.

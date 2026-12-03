@@ -15,6 +15,11 @@ on:
         description: Fresh GNOME graphical installation; full D11 remains separate
         type: boolean
         default: false
+      fresh_session:
+        description: Display session inside the fresh full GNOME guest
+        type: choice
+        options: [wayland, x11]
+        default: wayland
 
 permissions:
   contents: read
@@ -86,6 +91,8 @@ jobs:
     name: Fresh GNOME graphical installation
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      ATOM_FRESH_GNOME_SESSION: ${{ inputs.fresh_session || 'wayland' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -104,6 +111,9 @@ jobs:
           node-version: 24
       - name: Check native helper failure redaction
         run: node --test desktop/test/fresh-gnome-errors.test.mjs
+
+      - name: Check fresh guest display argument boundaries
+        run: node --test desktop/test/fresh-gnome-session.test.mjs
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: backend-go/go.mod

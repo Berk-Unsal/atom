@@ -120,6 +120,21 @@ class DesktopSessionTest(unittest.TestCase):
         self.assertEqual(data["gdm_service"], {})
         self.assertNotIn("private", json.dumps(data))
 
+    def test_x11_guest_disables_wayland_before_real_session_selection(self):
+        import configparser
+        for session, enabled in [("wayland", True), ("x11", False)]:
+            with self.subTest(session=session):
+                config = configparser.ConfigParser()
+                config.read_string(vm.gdm_configuration("atom-ci", session))
+                self.assertEqual(config.getboolean("daemon", "WaylandEnable"), enabled)
+                self.assertTrue(config.getboolean("daemon", "AutomaticLoginEnable"))
+                self.assertEqual(config.get("daemon", "AutomaticLogin"), "atom-ci")
+
+    def test_foreign_session_or_account_cannot_change_the_owned_guest_configuration(self):
+        for user, session in [("foreign", "x11"), ("atom-ci", "foreign"), ("atom-ci", "x11\nWaylandEnable=true")]:
+            with self.subTest(user=user, session=session), self.assertRaises(AssertionError):
+                vm.gdm_configuration(user, session)
+
     def environment(self):
         return {"DISPLAY": ":1", "WAYLAND_DISPLAY": "wayland-1", "XAUTHORITY": "/run/user/1001/gdm/Xauthority",
                 "XDG_CURRENT_DESKTOP": "ubuntu:GNOME", "XDG_SESSION_TYPE": "tty"}

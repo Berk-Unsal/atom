@@ -9,6 +9,8 @@ import { fileURLToPath } from "node:url";
 import { launchNative } from "./native-launch.mjs";
 import { nativeChooserFailure } from "./qualification-support.mjs";
 
+import { guestDisplayArguments, ozoneArgument, validateGuestArguments } from "./fresh-gnome-session.mjs";
+
 const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`;
 const guestExecutable = "/opt/atom-planner/atom-desktop";
 
@@ -35,6 +37,7 @@ async function configuration(file) {
   assert.equal(session.XDG_RUNTIME_DIR, `/run/user/${config.uid}`);
   assert.equal(session.DBUS_SESSION_BUS_ADDRESS, `unix:path=/run/user/${config.uid}/bus`);
   assert.ok(["wayland", "x11"].includes(session.XDG_SESSION_TYPE));
+  assert.equal(config.requested_session, session.XDG_SESSION_TYPE);
   const key = path.join(transport, "id_ed25519"), stat = await fs.lstat(key);
   assert.equal(stat.isFile() && !stat.isSymbolicLink(), true); assert.equal(stat.uid, process.getuid()); assert.equal(stat.mode & 0o777, 0o600);
   return { ...config, transport, share: path.join(workspace, "share"), key };
@@ -53,10 +56,7 @@ function remotePython(config, code, payload) {
 
 export async function wrapperMain(file, args) {
   const config = await configuration(file), children = new Set(), servers = new Set();
-  assert.ok(args.includes("--inspect=0") && args.includes("--remote-debugging-port=0"));
-  const allowed = new Set(["--inspect=0", "--remote-debugging-port=0", "--no-proxy-server",
-    "--host-resolver-rules=MAP tile.openstreetmap.org ~NOTFOUND", "--ozone-platform=wayland"]);
-  assert.ok(args.every((arg) => allowed.has(arg)), "Unexpected remote application argument");
+  validateGuestArguments(args, config.requested_session);
   const cwd = await fs.realpath(process.cwd());
   assert.ok(cwd.startsWith(config.share + path.sep));
   const environment = { PATH: "/usr/bin:/bin", ...config.desktop_environment };
@@ -120,7 +120,11 @@ export async function guestTransport(file) {
   const wrapper = path.join(config.transport, "electron-ssh.mjs");
   await fs.writeFile(wrapper, `#!${process.execPath}\nimport { wrapperMain } from ${JSON.stringify(fileURLToPath(import.meta.url))};\nawait wrapperMain(${JSON.stringify(file)}, process.argv.slice(2));\n`, { mode: 0o700 });
   return {
-    async launch(options) { return launchNative({ ...options, executablePath: wrapper }); },
+    session: config.requested_session,
+    ozoneArgument: ozoneArgument(config.requested_session),
+    async launch(options) {
+      return launchNative({ ...options, args: guestDisplayArguments(options.args || [], config.requested_session), executablePath: wrapper });
+    },
     async processTree(wrapperPID) {
       assert.ok(Number.isSafeInteger(wrapperPID) && wrapperPID > 0);
       const rows = JSON.parse(remotePython(config, `import json,os,pathlib,subprocess,sys

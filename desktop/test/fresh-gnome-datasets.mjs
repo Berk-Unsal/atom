@@ -45,7 +45,7 @@ export async function freshDatasets({ transport, scratch, sourceCommit, version,
     });
   }
   async function launch() {
-    app = await transport.launch({ cwd: home, args: ["--ozone-platform=wayland"], env, chromiumSandbox: true, timeout: 60_000 });
+    app = await transport.launch({ cwd: home, args: [transport.ozoneArgument], env, chromiumSandbox: true, timeout: 60_000 });
     page = await app.firstWindow(); page.setDefaultTimeout(30_000);
     page.on("request", (request) => { if (request.method() === "POST" && request.url().startsWith("app://atom/api/") && !request.url().endsWith("/api/datasets/switch")) evidence.rf_posts.push(new URL(request.url()).pathname); });
     await page.waitForURL("app://atom/"); await page.getByRole("button", { name: "Run Sector", exact: true }).waitFor();

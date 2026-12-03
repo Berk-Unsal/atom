@@ -35,7 +35,7 @@ def advance_save_path(dialog, target, api, widgets, state, is_ready):
         if not accepted:
             raise ChooserActionError("Native filename entry refused text")
     try:
-        actual = entry.queryText().getText(0, -1)
+        actual = widgets.entry_text(entry)
     except widgets.READ_ERRORS:
         return False
     observation = {"matches_full_path": actual == str(target), "matches_basename": actual == target.name,

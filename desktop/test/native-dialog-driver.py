@@ -88,6 +88,16 @@ def activate(node, action_names=("click", "activate", "press")):
     return False
 
 
+def entry_text(node):
+    # GTK 4.14 editable GetText clamps a negative end offset to zero. Its
+    # CharacterCount property supplies the complete Unicode character range.
+    text = node.queryText()
+    count = text.characterCount
+    if not isinstance(count, int) or not 0 <= count <= 16_384:
+        raise RuntimeError("Native filename entry reported an invalid character count")
+    return text.getText(0, count)
+
+
 def set_save_path(dialog, target, api, is_ready=ready):
     entries = list(matching(dialog, lambda node: node.getRole() == api.ROLE_TEXT
                             and is_ready(node, api) and node.getState().contains(api.STATE_EDITABLE)))
@@ -98,7 +108,7 @@ def set_save_path(dialog, target, api, is_ready=ready):
     entry = candidates[0]
     if not entry.queryEditableText().setTextContents(str(target)):
         raise RuntimeError("Native filename entry refused text")
-    if entry.queryText().getText(0, -1) != str(target):
+    if entry_text(entry) != str(target):
         raise RuntimeError("Native filename entry did not retain the requested path")
     return True
 
@@ -139,7 +149,7 @@ def select_open_path(dialog, target, api, visited=None, is_ready=ready):
     for node in matching(dialog, lambda node: node.getRole() == api.ROLE_TEXT and is_ready(node, api) and node.name.strip(" :").casefold() in ("location", "file name", "name")):
         if not node.queryEditableText().setTextContents(str(target)):
             raise RuntimeError("Native location entry refused text")
-        return node.queryText().getText(0, -1) == str(target)
+        return entry_text(node) == str(target)
     for node in matching(dialog, lambda node: is_ready(node, api) and node.name.replace("_", "").casefold() in ("type a file name", "enter location")):
         activate(node)
         break

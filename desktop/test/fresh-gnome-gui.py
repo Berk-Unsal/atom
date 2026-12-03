@@ -25,6 +25,25 @@ def authentication_action(operation, description):
         raise AuthenticationActionError(description) from error
 
 
+def software_install_controls(application, widgets, api):
+    return list(widgets.matching(application, lambda node:
+        node.name.replace("_", "").strip().casefold() == "install" and node.getRole() == api.ROLE_PUSH_BUTTON, limit=8192))
+
+
+def software_log_observation(file, exit_code):
+    with Path(file).open("rb") as stream:
+        stream.seek(0, os.SEEK_END)
+        size = stream.tell()
+        stream.seek(max(0, size - 16384))
+        text = stream.read(16384).decode(errors="replace").casefold()
+    return {"launcher_exit_code": exit_code, "log_bytes": size,
+            "flags": {"missing_file": any(label in text for label in ["no such file or directory", "file does not exist"]),
+                      "unsupported_file": "unsupported" in text or "not supported" in text,
+                      "packagekit_mentioned": "packagekit" in text, "error_mentioned": "error" in text or "failed" in text,
+                      "bus_failure": "could not connect" in text and ("bus" in text or "dbus" in text),
+                      "permission_denied": "permission denied" in text}}
+
+
 def advance_authentication(application, widgets, api, password, evidence, submit_focused=None):
     # The real submit control is disabled while the native password entry is
     # empty. Fill that entry once, then observe submit becoming actionable.
@@ -308,6 +327,7 @@ def main():
     result = {"result": "FAIL", "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
               "install_button_activations": 0, "authentication_submissions": 0,
               "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": [], "ready_install_counts": [],
+              "software_observations": [],
               "software_gtk4_verified": True, "release_offer_postponements": 0,
               "password_entry_write_requests": 0, "password_entry_updated": False,
               "ready_password_entry_counts": [], "ready_authenticate_counts": [], "owned_accessible_applications": []}
@@ -349,10 +369,15 @@ def main():
                 tools = command("sh", "-c", 'for tool in node npm go git docker cc gcc; do command -v "$tool" && true; done; true').stdout.splitlines()
                 assert not tools, "Developer tools appeared during GUI install"
                 assert command("dpkg", "--audit").stdout.strip() == ""
+                dependencies = command("dpkg-query", "-W", "-f=${Depends}", "atom-planner")
+                assert dependencies.returncode == 0 and dependencies.stdout.strip(), "Installed package dependencies were not available"
+                libraries = command("dpkg-query", "-W", "-f=${Package}\t${Version}\n", "libgtk-4-1", "libgtk-3-0t64",
+                                    "xdg-desktop-portal", "xdg-desktop-portal-gnome", "xdg-desktop-portal-gtk", "cups", "printer-driver-cups-pdf")
                 result.update(result="GRAPHICAL_INSTALL_PASS", installed_version=args.version,
                               graphical_installation_verified=True,
                               root_owned_executable=True, developer_tools_found=tools,
-                              dependency_audit_empty=True)
+                              dependency_audit_empty=True, installed_dependencies=dependencies.stdout.strip().split(", "),
+                              runtime_packages=libraries.stdout.splitlines())
                 if args.default_launch:
                     result["default_launch_observations"] = {}
                     result["default_launch"] = default_launch(widgets, pyatspi, context, result["default_launch_observations"])
@@ -393,21 +418,26 @@ def main():
                     application.clear_cache()
                     # Snapshot labels/roles only; never editable values or a
                     # post-authentication tree containing fixture credentials.
+                    tree = []
                     if not result["password_entry_write_requests"]:
-                        tree = widgets.snapshot(application)
+                        tree = widgets.snapshot(application, limit=8192 if executable == "/usr/bin/gnome-software" else 768)
                         observed.extend(tree[:20] + tree[-100:])
                     if executable == "/usr/bin/gnome-software" and not result["install_button_activations"]:
-                        for node in widgets.matching(application, lambda node: node.name.replace("_", "").strip().casefold() == "install" and node.getRole() == pyatspi.ROLE_PUSH_BUTTON):
+                        controls = software_install_controls(application, widgets, pyatspi)
+                        for node in controls:
                             state = node.getState()
                             flags = {name: state.contains(getattr(pyatspi, "STATE_" + name.upper())) for name in ["showing", "visible", "enabled", "sensitive"]}
                             if flags not in result["button_state_observations"]:
                                 result["button_state_observations"].append(flags)
-                        buttons = list(widgets.matching(application, lambda node:
-                            node.getRole() == pyatspi.ROLE_PUSH_BUTTON and
-                            node.name.replace("_", "").strip().casefold() == "install" and widgets.gtk4_ready(node, pyatspi)))
+                        buttons = [node for node in controls if widgets.gtk4_ready(node, pyatspi)]
                         if len(buttons) not in result["ready_install_counts"]:
                             result["ready_install_counts"].append(len(buttons))
-                        if len(buttons) == 1 and any(row["name"].startswith("A.T.O.M") for row in widgets.snapshot(application)):
+                        package_label = any(row["name"].startswith("A.T.O.M") for row in tree)
+                        scene = {"nodes_observed": len(tree), "install_controls": len(controls),
+                                 "ready_install_controls": len(buttons), "package_label_present": package_label}
+                        if scene not in result["software_observations"] and len(result["software_observations"]) < 8:
+                            result["software_observations"].append(scene)
+                        if len(buttons) == 1 and package_label:
                             # Set before action: destruction of the widget must
                             # never cause a second installation request.
                             result["install_button_activations"] = 1
@@ -434,6 +464,10 @@ def main():
         # No raw package-manager log, desktop password, or arbitrary guest
         # filesystem content leaves this disposable guest.
         log.close()
+        try:
+            result["software_client"] = software_log_observation(log.name, launcher.poll() if launcher else None)
+        except OSError:
+            result["software_client"] = {"observation_available": False}
     print(json.dumps(result))
     return 0 if result["result"] == "GRAPHICAL_INSTALL_PASS" else 1
 

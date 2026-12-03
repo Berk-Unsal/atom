@@ -28,6 +28,8 @@ class Node:
     def getRoleName(self): return self.role
     def queryEditableText(self): return self
     def queryText(self): return self
+    @property
+    def characterCount(self): return len(self.text)
     def setTextContents(self, text):
         if self.refused: return False
         self.text = text
@@ -41,6 +43,31 @@ class Node:
 
 
 class NativeDriverTest(unittest.TestCase):
+    def test_gtk4_editable_full_text_uses_its_explicit_unicode_character_range(self):
+        class GTK4Entry(Node):
+            def __init__(self):
+                super().__init__("Name:", role="text")
+                self.reads = []
+            def getText(self, start, end):
+                self.reads.append((start, end))
+                return self.text[max(0, start):max(0, end)]
+        entry = GTK4Entry(); target = Path("/tmp/Çankaya Ağ Planı — çığ.json")
+        entry.text = str(target)
+        self.assertEqual(entry.getText(0, -1), "")
+        self.assertTrue(driver.set_save_path(Node("Save", [entry]), target, API))
+        self.assertEqual(entry.reads[-1], (0, len(str(target))))
+        self.assertTrue(driver.select_open_path(Node("Open", [entry]), target, API))
+        self.assertEqual(entry.reads[-1], (0, len(str(target))))
+
+    def test_invalid_native_text_lengths_never_trigger_an_unbounded_read(self):
+        for count in [-1, 16_385, "foreign"]:
+            with self.subTest(count=count):
+                node = Node("Name:")
+                node.queryText = lambda count=count: type("Text", (), {"characterCount": count,
+                    "getText": lambda *_args: self.fail("Invalid character count must not be read")})()
+                with self.assertRaisesRegex(RuntimeError, "invalid character count"):
+                    driver.entry_text(node)
+
     def test_explicit_menu_open_action_keeps_chooser_defaults_and_never_retries(self):
         control = Node("File")
         control.getName = lambda _index: "open"

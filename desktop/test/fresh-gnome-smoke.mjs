@@ -20,6 +20,7 @@ const result = { source_commit: identity.source_commit, source_dirty: identity.s
 result.guest_session = transport.session;
 assert.equal(result.source_dirty, false);
 const version = (await fs.readFile(path.join(root, "VERSION"), "utf8")).trim();
+const expectedElectron = JSON.parse(await fs.readFile(path.join(root, "desktop/package.json"), "utf8")).devDependencies.electron;
 const home = path.join(scratch, "Guest native home — çığ spaces"), file = path.join(scratch, "Türkçe guest.atom-project.json"), pdf = path.join(scratch, "Guest report — çığ.pdf");
 await fs.mkdir(home, { mode: 0o700 });
 const env = { ...process.env, HOME: home, PATH: "/usr/bin:/bin", XDG_DATA_HOME: path.join(home, "data"), XDG_CONFIG_HOME: path.join(home, "config"), XDG_CACHE_HOME: path.join(home, "cache"), XDG_STATE_HOME: path.join(home, "state"),
@@ -52,6 +53,9 @@ async function launch() {
   const info = await page.evaluate(() => window.atomDesktop.getInfo());
   assert.equal(info.commit, result.source_commit); assert.equal(info.rendererSandboxed, true);
   assert.deepEqual(await app.evaluate(({ app }) => ({ packaged: app.isPackaged, version: app.getVersion(), profile: app.getPath("userData") })), { packaged: true, version, profile: expected.profile });
+  const engine = await app.evaluate(() => ({ electron: process.versions.electron, chromium: process.versions.chrome, embedded_node: process.versions.node }));
+  assert.equal(engine.electron, expectedElectron);
+  result.guest_engine = engine;
   const tree = await transport.processTree(app.process().pid); pids = tree.processes.map((row) => row.pid);
   assert.equal(tree.processes.filter((row) => row.executable === "atom-api").length, 1);
   result.guest_processes = tree.processes;

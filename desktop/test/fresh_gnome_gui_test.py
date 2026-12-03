@@ -1,5 +1,7 @@
 import importlib.util
+import json
 from pathlib import Path
+import tempfile
 import unittest
 
 
@@ -45,6 +47,22 @@ def state():
 
 
 class AuthenticationSequenceTest(unittest.TestCase):
+    def test_software_install_search_covers_the_owned_scene_beyond_chooser_limits(self):
+        install = Node("Install", API.ROLE_PUSH_BUTTON)
+        software = Node("gnome-software", "application", [Node("", "panel") for _index in range(1000)] + [install])
+        self.assertEqual(list(widgets.matching(software, lambda node: node.name == "Install")), [])
+        self.assertEqual(gui.software_install_controls(software, widgets, API), [install])
+
+    def test_software_client_observation_keeps_flags_and_omits_private_log_text(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            file = Path(temporary) / "software.log"
+            file.write_text("private-fixture-password PackageKit failed: no such file or directory")
+            result = gui.software_log_observation(file, 0)
+            self.assertEqual(result["launcher_exit_code"], 0)
+            self.assertTrue(result["flags"]["packagekit_mentioned"])
+            self.assertTrue(result["flags"]["missing_file"])
+            self.assertNotIn("private", json.dumps(result))
+
     def fixture(self, immediate=True, accepted=True):
         events = []
         button = Node("Authenticate", API.ROLE_PUSH_BUTTON, enabled=False,

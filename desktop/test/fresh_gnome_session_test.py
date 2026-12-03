@@ -32,7 +32,7 @@ class NativeSaveObservationTest(unittest.TestCase):
             data["writes"].append(value)
             return accepted
         entry = fixtures.Node("Name:", self.API.ROLE_TEXT, write=write)
-        entry.queryText = lambda: SimpleNamespace(getText=lambda *_args: data["text"])
+        entry.queryText = lambda: SimpleNamespace(characterCount=len(data["text"]), getText=lambda *_args: data["text"])
         dialog = fixtures.Node("Save A.T.O.M project", "dialog", [entry])
         return dialog, data
 
@@ -48,6 +48,18 @@ class NativeSaveObservationTest(unittest.TestCase):
         self.assertTrue(chooser.advance_save_path(dialog, target, self.API, widgets, state, widgets.ready))
         self.assertEqual(data["writes"], [str(target)])
         self.assertEqual(state["filename_write_requests"], 1)
+
+    def test_fresh_save_observes_the_full_gtk4_editable_unicode_path(self):
+        dialog, data = self.fixture(); target = Path("/tmp/Çankaya Ağ Planı — çığ.atom-project.json")
+        entry = dialog.children[0]
+        entry.setTextContents = lambda value: data.update(text=value) or True
+        reads = []
+        def read(start, end):
+            reads.append((start, end))
+            return data["text"][max(0, start):max(0, end)]
+        entry.queryText = lambda: SimpleNamespace(characterCount=len(data["text"]), getText=read)
+        self.assertTrue(chooser.advance_save_path(dialog, target, self.API, widgets, {}, widgets.ready))
+        self.assertEqual(reads, [(0, len(str(target)))])
 
     def test_basename_alone_does_not_prove_the_requested_native_destination(self):
         target = Path("/tmp/Çankaya çığ.atom-project.json")

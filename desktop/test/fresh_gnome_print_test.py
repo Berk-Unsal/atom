@@ -13,6 +13,77 @@ location_spec.loader.exec_module(location)
 pixels_spec = importlib.util.spec_from_file_location("fresh_location_pixels", Path(__file__).with_name("fresh-gnome-location-pixels.py"))
 pixels = importlib.util.module_from_spec(pixels_spec)
 pixels_spec.loader.exec_module(pixels)
+print_spec = importlib.util.spec_from_file_location("fresh_print_pixels", Path(__file__).with_name("fresh-gnome-print-pixels.py"))
+print_pixels = importlib.util.module_from_spec(print_spec)
+print_spec.loader.exec_module(print_pixels)
+widgets_spec = importlib.util.spec_from_file_location("print_widgets", Path(__file__).with_name("native-print-driver.py"))
+widgets = importlib.util.module_from_spec(widgets_spec)
+widgets_spec.loader.exec_module(widgets)
+
+
+class PrintPixelsTest(unittest.TestCase):
+    def word(self, text, x, y, width=40):
+        return {"text": text, "left": x, "top": y, "width": width, "height": 14}
+
+    def fixture(self):
+        words = [self.word("Cancel", 100, 100), self.word("Print", 320, 100),
+                 self.word("General", 100, 145), self.word("Printer", 120, 180)]
+        return words, [self.word("Print", 600, 100)], [self.word("AtomQualification", 150, 220, 120)], (590, 92, 670, 122), (100, 212, 670, 240)
+
+    def test_selected_queue_and_native_header_geometry_are_required(self):
+        rows, accept, queue, button, selection = self.fixture()
+        result = print_pixels.identify(rows, accept, queue, button, selection, widgets)
+        self.assertEqual(result["queue"]["selection_region"], selection)
+        self.assertEqual(result["print"]["control_region"], button)
+        self.assertEqual(set(result), {"cancel", "print", "queue", "title", "general", "printer"})
+        self.assertEqual(print_pixels.identify(rows + accept, accept, queue, button, selection, widgets)["title"]["left"], 320)
+        for missing in range(4):
+            with self.assertRaises(RuntimeError): print_pixels.identify(rows[:missing] + rows[missing+1:], accept, queue, button, selection, widgets)
+
+    def test_unselected_wrong_ambiguous_or_outside_labels_are_rejected(self):
+        rows, accept, queue, button, selection = self.fixture()
+        for wrong_queue in [[], queue + queue, [self.word("OtherQueue", 150, 220)], [self.word("AtomQualification2", 150, 220)], [self.word("AtomQualification", 10, 220, 120)]]:
+            with self.assertRaises(RuntimeError): print_pixels.identify(rows, accept, wrong_queue, button, selection, widgets)
+        with self.assertRaises(RuntimeError): print_pixels.identify(rows + [rows[0]], accept, queue, button, selection, widgets)
+        with self.assertRaises(RuntimeError): print_pixels.identify(rows, [self.word("Print", 600, 160)], queue, button, selection, widgets)
+        wrong_order = [*rows[:3], self.word("Printer", 120, 130)]
+        with self.assertRaises(RuntimeError): print_pixels.identify(wrong_order, accept, queue, button, selection, widgets)
+
+    def test_band_comes_from_observed_unique_header_and_selected_row(self):
+        rows, _accept, _queue, button, selection = self.fixture()
+        self.assertEqual(print_pixels.native_band(rows, [button], [selection], (1600, 1200), widgets), ((75, 80, 682, 256), button, selection))
+        for buttons, selections in [([button, button], [selection]), ([button], [selection, selection]), ([], [selection]), ([button], [(100, 800, 670, 824)])]:
+            with self.assertRaises(RuntimeError): print_pixels.native_band(rows, buttons, selections, (1600, 1200), widgets)
+        with self.assertRaises(RuntimeError): print_pixels.native_band(rows + [rows[0]], [button], [selection], (1600, 1200), widgets)
+
+    def test_color_regions_distinguish_selected_row_from_small_controls(self):
+        class Image:
+            size = (360, 80)
+            def getdata(self):
+                return [(10, 160, 20) if 10 <= x < 90 and 10 <= y < 44 else
+                        (233, 84, 32) if 110 <= x < 350 and 10 <= y < 34 else (255, 255, 255)
+                        for y in range(80) for x in range(360)]
+        self.assertEqual(print_pixels.colored_regions(Image(), "accept"), [(10, 10, 90, 44)])
+        self.assertEqual(print_pixels.colored_regions(Image(), "selection"), [(110, 10, 350, 34)])
+        with self.assertRaises(ValueError): print_pixels.colored_regions(Image(), "unknown")
+
+    def test_native_deadline_is_checked_before_any_ocr_process(self):
+        image = SimpleNamespace(size=(1600, 1200)); image.convert = lambda _mode: image
+        fake_pil = SimpleNamespace(Image=SimpleNamespace(open=lambda _file: image), ImageOps=SimpleNamespace())
+        with mock.patch.dict("sys.modules", {"PIL": fake_pil}), mock.patch.object(print_pixels.subprocess, "run") as run:
+            with self.assertRaisesRegex(RuntimeError, "deadline"):
+                print_pixels.inspect_pixels(Path("frame.png"), Path("scratch"), 0, widgets)
+        run.assert_not_called()
+
+    def test_ocr_keeps_original_per_call_limit_and_remaining_deadline(self):
+        image = SimpleNamespace(size=(1600, 1200)); image.convert = lambda _mode: image
+        fake_pil = SimpleNamespace(Image=SimpleNamespace(open=lambda _file: image), ImageOps=SimpleNamespace())
+        parsing = SimpleNamespace(parse_words=mock.Mock(side_effect=RuntimeError("stop after OCR")))
+        for deadline, expected in [(30, 10), (8, 3)]:
+            with mock.patch.dict("sys.modules", {"PIL": fake_pil}), mock.patch.object(print_pixels.time, "monotonic", return_value=5), mock.patch.object(print_pixels.subprocess, "run", return_value=SimpleNamespace(stdout="")) as run:
+                with self.assertRaisesRegex(RuntimeError, "stop after OCR"):
+                    print_pixels.inspect_pixels(Path("frame.png"), Path("scratch"), deadline, parsing)
+            self.assertEqual(run.call_args.kwargs["timeout"], expected)
 
 
 class TabletInputTest(unittest.TestCase):

@@ -26,6 +26,16 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     const receipt = await transport.fileDialog({ operation, title, target, root });
     assert.equal(receipt.native_widgets_only, true); evidence.dialogs.push(receipt);
   }
+  async function verifyPrintOutcome(index, canceled) {
+    const rows = await app.evaluate(() => globalThis.__atomFreshPrintObservations || []);
+    evidence.print_observations = rows;
+    assert.equal(rows.length, index + 1);
+    const row = rows[index];
+    assert.ok(row.output_invoked && row.surface_requested && row.surface_loaded && row.shown && row.closed && row.invoked && row.print_observer_installed && row.output_resolved);
+    assert.equal(row.calls, 1); assert.equal(row.callbacks, 1);
+    assert.equal(row.success, !canceled); assert.equal(row.canceled, canceled); assert.equal(row.printed, !canceled);
+    if (canceled) assert.equal(row.reason, "Print job canceled");
+  }
   async function activeProject() {
     return page.evaluate(() => new Promise((resolve, reject) => {
       const request = indexedDB.open("atom-planning-workspace", 1);
@@ -117,6 +127,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     await page.getByRole("button", { name: "Print", exact: true }).click();
     evidence.print_cancel = await transport.printAction(appPID, "cancel");
     await until(() => page.getByRole("button", { name: "Print", exact: true }).isEnabled(), "Actual Print cancellation did not return");
+    await verifyPrintOutcome(0, true);
     assert.equal(sha256(await fs.readFile(pdf)), evidence.pdf.sha256);
     assert.deepEqual(await transport.printerState(), beforePrint); evidence.print_cancel_preserved_saved_pdf_and_queue = true;
     let retainedAfterPrint = await artifacts();
@@ -125,6 +136,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     await page.getByRole("button", { name: "Print", exact: true }).click();
     evidence.print_submit = await transport.printAction(appPID, "print");
     await until(() => page.getByRole("button", { name: "Print", exact: true }).isEnabled(), "Actual Print submission did not return");
+    await verifyPrintOutcome(1, false);
     await until(async () => { const state = await transport.printerState(); return state.completed_jobs.length === 1 && state.pdf_count === 1; }, "Actual local CUPS printer did not complete one report", 60_000);
     const printed = path.join(root, "printed-report.pdf"), state = await transport.printerState(printed);
     assert.equal(state.all_jobs.length, 1); assert.equal(state.completed_jobs.length, 1);

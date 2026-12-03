@@ -1,0 +1,60 @@
+{
+  "source_commit": "905b2ac30d0bd28bb5f3d01e4018c048618309fb",
+  "source_dirty": false,
+  "merge_parents": [
+    "cfc52306452030c0838c1de82bf10ae89fbdfc07",
+    "c08f5d475b0a956fbcd25cf940539f757bfc94f8"
+  ],
+  "scope": "Local integrated resource build and documentation/dependency checks only. No GUI/native/package/RF-parity/performance/reference-machine/release acceptance is claimed.",
+  "merge_resolution": {
+    "only_conflicted_file": "docs/doc-sources.json",
+    "resolution": "Union of both catalogs; all shared entries and top-level policy agree. No production-code resolution.",
+    "parent_changed_files_verified_identical_except_catalog": {
+      "cfc52306452030c0838c1de82bf10ae89fbdfc07": 11,
+      "c08f5d475b0a956fbcd25cf940539f757bfc94f8": 65
+    }
+  },
+  "build_info": {
+    "version": "0.13.1",
+    "commit": "905b2ac30d0bd28bb5f3d01e4018c048618309fb",
+    "platform": "darwin",
+    "arch": "arm64",
+    "shell": "electron",
+    "shellVersion": "44.11.6"
+  },
+  "backend_binary_sha256": "650330ff31ca25bff793fbd02ef1f47eaaa4efe6bfe3df297b8eb4a26913bc58",
+  "backend_go_build_version": "go1.27.4",
+  "dataset_manifest_sha256": "9f2341ca88d2ae421bb7f60c405af7addd1efb6452c529f2c8e4883acda122b5",
+  "dataset_layer_sha256": {
+    "ankara_5g_nodes.geojson": "c460c254d8748df52305d141b2f5e5147757a00b9d0581d8670084aa29ee3bd8",
+    "ankara_buildings.geojson": "d952a853b1146fe4e4136c2d8bac1b8e2c7152b33d78b0d9f82399350bfd50fc"
+  },
+  "build_validator_reported": {
+    "towers": 451,
+    "buildings": 161784
+  },
+  "npm_ci_audit": {
+    "frontend": "zero findings",
+    "desktop": "zero findings"
+  },
+  "documentation": {
+    "pinned_pandoc": "3.10",
+    "reference_rebuild_drift": false,
+    "validated_html_pages": 60,
+    "validated_api_paths": 43,
+    "classification_entries": 698,
+    "regression_tests_passed": 20,
+    "current_claim_checks": "PASS"
+  },
+  "metadata_checks": {
+    "runtime_versions": "Go 1.27.4, Node 24, Alpine 3.24 consistent",
+    "version": "0.13.1 consistent",
+    "external_workflow_action_pins": "11 workflows consistent"
+  },
+  "local_log_sha256": {
+    "atom-current-frontend-install.log": "a71761a2cdce9c62a9846b2cf77e0ff3c90579ddd87c14056281cacd6e8da68a",
+    "atom-current-desktop-install.log": "10246707e4acba91ed70c4d8b259d6a43920880507f495a59f3b6b382979446e",
+    "atom-current-resource-build.log": "45b7346b8a7e4e5eba59527da249f6261b9823ac0a4e34320644e0c2d35f47e7",
+    "atom-current-doc-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

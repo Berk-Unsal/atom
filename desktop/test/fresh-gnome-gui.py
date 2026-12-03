@@ -18,6 +18,32 @@ class AuthenticationActionError(Exception):
     """A requested authentication action must fail instead of being replayed."""
 
 
+class PackageOpenActionError(Exception):
+    """Opening the package is an action, never a replayable tree read."""
+
+
+def advance_package_open(application, widgets, api, evidence, open_package):
+    if evidence.get("package_open_requests"):
+        return True
+    frames = list(widgets.matching(application, lambda node: node.getRole() == api.ROLE_FRAME
+                                  and node.name == "Software" and widgets.gtk4_ready(node, api), limit=8192))
+    overviews = list(widgets.matching(application, lambda node: node.getRole() == api.ROLE_PANEL
+                                     and node.name.replace("_", "").strip() == "Explore"
+                                     and widgets.gtk4_ready(node, api), limit=8192))
+    observation = {"ready_software_frames": len(frames), "ready_explore_panels": len(overviews)}
+    observed = evidence.setdefault("software_warmup_observations", [])
+    if observation not in observed and len(observed) < 8:
+        observed.append(observation)
+    if len(frames) != 1 or len(overviews) != 1:
+        return False
+    evidence["package_open_requests"] = 1
+    try:
+        open_package()
+    except Exception as error:
+        raise PackageOpenActionError("Opening the local package failed") from error
+    return True
+
+
 def authentication_action(operation, description):
     try:
         return operation()
@@ -328,11 +354,13 @@ def main():
               "install_button_activations": 0, "authentication_submissions": 0,
               "native_widgets_only": True, "terminal_package_install": False, "button_state_observations": [], "ready_install_counts": [],
               "software_observations": [],
+              "package_open_requests": 0, "software_warmup_observations": [],
               "software_gtk4_verified": True, "release_offer_postponements": 0,
               "password_entry_write_requests": 0, "password_entry_updated": False,
               "ready_password_entry_counts": [], "ready_authenticate_counts": [], "owned_accessible_applications": []}
     log = (Path.home() / ".cache/atom-qualification-software.log").open("w")
     launcher = None
+    package_client = None
     last_tree = []
     def submit_focused(pid):
         request = candidate.parent / "authentication-enter-request.json"
@@ -352,17 +380,21 @@ def main():
                 return
             time.sleep(0.1)
         raise AuthenticationActionError("Owned keyboard adapter did not acknowledge authentication")
-    try:
-        launcher = subprocess.Popen(["gnome-software", "--local-filename=" + str(candidate)],
+    def open_package():
+        nonlocal package_client
+        package_client = subprocess.Popen(["gnome-software", "--local-filename=" + str(candidate)],
                                     stdin=subprocess.DEVNULL, stdout=log, stderr=log)
-        context = GLib.MainContext.default()
+    try:
         deadline = time.monotonic() + 480
+        launcher = subprocess.Popen(["gnome-software"], stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        context = GLib.MainContext.default()
         while time.monotonic() < deadline:
             while context.pending():
                 context.iteration(False)
             installed = command("dpkg-query", "-W", "-f=${Status}\t${Version}", "atom-planner")
             if installed.returncode == 0 and installed.stdout.strip() == "install ok installed\t" + args.version:
                 assert result["install_button_activations"] == 1
+                assert result["package_open_requests"] == 1
                 executable = Path("/opt/atom-planner/atom-desktop")
                 assert executable.is_file() and executable.stat().st_uid == 0
                 assert not Path("/opt/atom-planner/chrome-sandbox").exists()
@@ -423,6 +455,8 @@ def main():
                         tree = widgets.snapshot(application, limit=8192 if executable == "/usr/bin/gnome-software" else 768)
                         observed.extend(tree[:20] + tree[-100:])
                     if executable == "/usr/bin/gnome-software" and not result["install_button_activations"]:
+                        if not advance_package_open(application, widgets, pyatspi, result, open_package):
+                            continue
                         controls = software_install_controls(application, widgets, pyatspi)
                         for node in controls:
                             state = node.getState()
@@ -465,7 +499,8 @@ def main():
         # filesystem content leaves this disposable guest.
         log.close()
         try:
-            result["software_client"] = software_log_observation(log.name, launcher.poll() if launcher else None)
+            result["software_client"] = software_log_observation(log.name, package_client.poll() if package_client else None)
+            result["software_warmup_client_exit_code"] = launcher.poll() if launcher else None
         except OSError:
             result["software_client"] = {"observation_available": False}
     print(json.dumps(result))

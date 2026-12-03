@@ -5,25 +5,72 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import time
 
 
-def observe_location_text(png):
+class LocationLabelsMissing(RuntimeError):
+    pass
+
+
+def observe_location_text(png, mode=3, timeout=3):
     # Automatic layout retains GNOME's orange Select button in the observed
     # X11 frame; sparse mode 11 drops it even though the dialog is complete.
-    return subprocess.run(["tesseract", str(png), "stdout", "--psm", "3"],
-                          capture_output=True, text=True, timeout=10, check=True).stdout
+    return subprocess.run(["tesseract", str(png), "stdout", "--psm", str(mode)],
+                          capture_output=True, text=True, timeout=timeout, check=True).stdout
 
 
-def send_location_shortcut(qmp, observed, title):
+def location_labels(observed, title):
     required = {"cancel", "select", "atom"}
     titles = {"Open A.T.O.M project": {"open", "project"},
               "Add A.T.O.M dataset pack": {"add", "dataset", "pack"}}
     assert title in titles
     required |= titles[title]
     words = {"".join(char for char in word.casefold() if char.isalpha()) for word in observed.split()}
-    assert required <= words, "Actual native chooser title and action labels were not identified"
+    return {label: label in words for label in sorted(required)}
+
+
+def send_location_shortcut(qmp, observed, title):
+    assert all(location_labels(observed, title).values()), "Actual native chooser title and action labels were not identified"
     qmp("send-key", {"keys": [{"type": "qcode", "data": "ctrl"}, {"type": "qcode", "data": "l"}], "hold-time": 100})
     return {"kind": "native-location", "input_requests": 1, "input_sent": True}
+
+
+def observe_and_send_location(qmp, png, title, observations=None, deadline=None):
+    observations = [] if observations is None else observations
+    for mode in [3, 11, 12]:
+        if deadline is not None and time.monotonic() >= deadline:
+            break
+        try:
+            text = (observe_location_text(png, mode) if deadline is None else
+                    observe_location_text(png, mode, timeout=max(0.01, min(3, deadline - time.monotonic()))))
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
+            observations.append({"mode": mode, "ocr_error": type(error).__name__})
+            continue
+        labels = location_labels(text, title)
+        observations.append({"mode": mode, "labels": labels})
+        if all(labels.values()):
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            return send_location_shortcut(qmp, text, title)
+    raise LocationLabelsMissing("Native Location label observations: " + json.dumps(observations))
+
+
+def wait_for_location(qmp, capture, title):
+    deadline = time.monotonic() + 12
+    frames = 0
+    last_observations = []
+    while time.monotonic() < deadline:
+        frames += 1
+        last_observations = []
+        try:
+            receipt = observe_and_send_location(qmp, capture(frames), title, last_observations, deadline)
+            return {**receipt, "observation": {"frames": frames, "layout": last_observations[-1]["mode"],
+                                                "labels": last_observations[-1]["labels"]}}
+        except LocationLabelsMissing:
+            # Read-only paint/recognition observations are repeatable; QMP
+            # input failures are deliberately not caught or replayed here.
+            time.sleep(0.1)
+    raise RuntimeError("Native Location label observations: " + json.dumps({"frames": frames, "last": last_observations, "input_requests": 0}))
 
 
 def main():
@@ -34,15 +81,28 @@ def main():
     spec = importlib.util.spec_from_file_location("owned_native_display", Path(__file__).with_name("fresh-gnome-print-cancel.py"))
     display = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(display)
-    transport, qmp = display.owned_display(args.control)
-    frame = transport / "open-location.ppm"
-    qmp("screendump", {"filename": str(frame)})
-    from PIL import Image
-    image = Image.open(frame)
-    assert image.size == (1600, 1200), "Unexpected owned guest display geometry"
-    png = transport / "open-location.png"
-    image.save(png)
-    print(json.dumps(send_location_shortcut(qmp, observe_location_text(png), args.title)))
+    stage = "owned display"
+    try:
+        transport, qmp = display.owned_display(args.control)
+    except Exception as error:
+        raise RuntimeError("Native Location guard: " + json.dumps({"stage": stage, "failure_type": type(error).__name__, "input_requests": 0})) from None
+    def capture(number):
+        try:
+            frame = transport / "open-location.ppm"
+            qmp("screendump", {"filename": str(frame)})
+            from PIL import Image
+            image = Image.open(frame)
+            assert image.size == (1600, 1200)
+            output = Path(__file__).resolve().parents[1] / "test-results"
+            if number == 1:
+                image.save(output / "fresh-gnome-location-first-frame.png")
+            image.save(output / "fresh-gnome-location-last-frame.png")
+            png = transport / "open-location.png"
+            image.save(png)
+            return png
+        except Exception as error:
+            raise RuntimeError("Native Location guard: " + json.dumps({"stage": "native frame", "failure_type": type(error).__name__, "input_requests": 0})) from None
+    print(json.dumps(wait_for_location(qmp, capture, args.title)))
 
 
 if __name__ == "__main__":

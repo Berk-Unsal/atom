@@ -32,3 +32,14 @@ test("native helper waits for one actual input acknowledgment before its receipt
   }), receipt);
   assert.equal(inputs, 1);
 });
+
+test("host Location guard facts survive without private callback command arguments", async () => {
+  const script = `console.log(${JSON.stringify(JSON.stringify(request))}); process.stdin.resume(); process.stdin.on('end', () => process.exit(1));`;
+  await assert.rejects(runNativeChooser(process.execPath, ["-e", script], expected, async () => {
+    throw { message: "--control /private/automation.json", stderr: 'Traceback /private/automation.json\nRuntimeError: Native Location label observations: [{"mode":3,"labels":{"select":false}}]\n' };
+  }), (error) => {
+    assert.ok(error.stderr.includes('"select":false'));
+    assert.ok(!error.stderr.includes("private"));
+    return true;
+  });
+});

@@ -155,19 +155,27 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
         "python3", path.join(config.share, "installer/fresh-gnome-file-dialog.py"),
         "--title", title, "--action", operation, "--target", target, "--root", root, "--nonce", config.nonce];
       let receipt;
+      let locationObservation;
       try {
         receipt = await runNativeChooser("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
           { title, operation, target }, async () => {
             const driver = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-open-location.py");
-            return JSON.parse(execFileSync("python3", [driver, "--control", file, "--title", title],
+            const { observation, ...acknowledgment } = JSON.parse(execFileSync("python3", [driver, "--control", file, "--title", title],
               { encoding: "utf8", timeout: 15_000, maxBuffer: 4096 }));
+            assert.ok(Number.isSafeInteger(observation.frames) && observation.frames > 0 && observation.frames <= 120);
+            assert.ok([3, 11, 12].includes(observation.layout));
+            const expectedLabels = title === "Open A.T.O.M project" ? ["atom", "cancel", "open", "project", "select"] : ["add", "atom", "cancel", "dataset", "pack", "select"];
+            assert.deepEqual(Object.keys(observation.labels).sort(), expectedLabels);
+            assert.ok(Object.values(observation.labels).every((value) => value === true));
+            locationObservation = observation;
+            return acknowledgment;
           });
       } catch (error) {
         // Keep the native helper's bounded failure facts, not the SSH command,
         // session environment or private control arguments in public receipts.
         throw new Error(nativeChooserFailure(error));
       }
-      return receipt;
+      return locationObservation ? { ...receipt, native_location_observation: locationObservation } : receipt;
     },
     async captureFailureFrame() {
       const output = path.join(path.dirname(fileURLToPath(import.meta.url)), "../test-results/fresh-gnome-smoke-failure.png");

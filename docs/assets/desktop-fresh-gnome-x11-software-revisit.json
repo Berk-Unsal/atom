@@ -1,0 +1,759 @@
+{
+  "source_commit": "ea133a198e18a8c589352223dd056f4f58f4c54b",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47083453825",
+  "requested_session": "x11",
+  "hosted_fixture_regressions": {
+    "python": 72,
+    "node": 13
+  },
+  "scope": "Exact-source failed fresh execution; prior source passes are retained separately. No Print diagnostic, full D11 or release acceptance follows.",
+  "raw_json_sha256": {
+    "fresh-gnome-host.json": "53f34b60f67e145bb34fc678450c8377c4bbc4cf8253b535f4c358761407e813",
+    "fresh-gnome-baseline.json": "aef9c29172efea043514cece78137440e9eac70b298dc802e88a1b44a53b90ea",
+    "fresh-gnome-install.json": "586098e7142066dbb96342a4f975ade9a78b587f82b3d98986f4adf63748bc39"
+  },
+  "host": {
+    "source_commit": "ea133a198e18a8c589352223dd056f4f58f4c54b",
+    "source_dirty": false,
+    "scope": "Disposable runner KVM feasibility only: paused 128 MiB QEMU machine, no guest disk/OS/application. Does not qualify a fresh GNOME graphical installation, D11, performance or distribution.",
+    "reference": {
+      "kernel": "7.0.0-1018-aws",
+      "architecture": "x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 16464277504
+    },
+    "kvm_device_present": true,
+    "kvm_device_accessible": true,
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "exit_code": 0,
+    "stderr": "",
+    "kvm": {
+      "enabled": true,
+      "present": true
+    },
+    "owned_paused_process_exited": true,
+    "result": "PASS"
+  },
+  "baseline": {
+    "source_commit": "ea133a198e18a8c589352223dd056f4f58f4c54b",
+    "source_dirty": false,
+    "scope": "Fresh full Ubuntu GNOME preparation, actual graphical installation/default launch and installed functional/native-file smoke. Full D11, physical input/presentation, performance and distribution acceptance remain separate.",
+    "guest_resources": {
+      "vcpus": 4,
+      "memory_MiB": 9216
+    },
+    "application_qualified": false,
+    "phase": "actual GNOME Software local package installation",
+    "requested_session": "x11",
+    "official_image": {
+      "url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "checksums_url": "https://cloud-images.ubuntu.com/noble/20261017/SHA256SUMS",
+      "manifest_url": "https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.manifest",
+      "scope": "Official pinned Ubuntu 24.04 amd64 cloud base; GNOME/current vendor updates and app acceptance are separate steps. Never uploaded as an artifact."
+    },
+    "baseline": {
+      "gnome_session": {
+        "seat": "seat0",
+        "type": "x11",
+        "active": true,
+        "class": "user"
+      },
+      "kernel": "6.8.0-151-generic",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "packages": [
+        "gdm3\t46.2-1ubuntu1~24.04.9",
+        "gnome-shell\t46.0-0ubuntu6~24.04.18",
+        "gnome-software\t46.0-1ubuntu2",
+        "ubuntu-session\t46.0-1ubuntu4"
+      ],
+      "developer_tools_found": [],
+      "display_pixels": {
+        "width": 1600,
+        "height": 1200
+      },
+      "fixture_share_fs": "9p",
+      "app_preinstalled": false,
+      "reboot_after_vendor_updates": true
+    },
+    "result": "FAIL",
+    "failure": "Fresh graphical install/default-launch stage did not pass; see scoped receipt",
+    "preparation_observations": {
+      "exit_code": 0,
+      "json_status_parsed": true,
+      "package_stage_mentioned": false,
+      "user_scripts_mentioned": false,
+      "gdm_service": {}
+    },
+    "kvm_at_launch": {
+      "uid": 1001,
+      "effective_uid": 1001,
+      "gid": 993,
+      "supplementary_gids": [
+        4,
+        100,
+        116,
+        993,
+        999,
+        1001
+      ],
+      "device_owner": 0,
+      "device_group": 993,
+      "device_mode": "0o660",
+      "accessible": true
+    },
+    "boot_observation": {
+      "serial_output_present": true,
+      "kernel_banner_observed": true,
+      "cloud_init_observed": true,
+      "kernel_panic_observed": false,
+      "no_bootable_device_observed": false
+    },
+    "owned_guest_and_private_image_key_cleanup": true
+  },
+  "graphical_install": {
+    "result": "FAIL",
+    "scope": "Actual GNOME Software local-file installation only; not D11 or distribution approval",
+    "install_button_activations": 0,
+    "authentication_submissions": 0,
+    "native_widgets_only": true,
+    "terminal_package_install": false,
+    "button_state_observations": [],
+    "ready_install_counts": [
+      0
+    ],
+    "software_observations": [
+      {
+        "nodes_observed": 22,
+        "install_controls": 0,
+        "ready_install_controls": 0,
+        "package_label_present": false
+      },
+      {
+        "nodes_observed": 301,
+        "install_controls": 0,
+        "ready_install_controls": 0,
+        "package_label_present": false
+      },
+      {
+        "nodes_observed": 295,
+        "install_controls": 0,
+        "ready_install_controls": 0,
+        "package_label_present": false
+      }
+    ],
+    "software_gtk4_verified": true,
+    "release_offer_postponements": 1,
+    "password_entry_write_requests": 0,
+    "password_entry_updated": false,
+    "ready_password_entry_counts": [],
+    "ready_authenticate_counts": [],
+    "owned_accessible_applications": [
+      {
+        "pid": 1429,
+        "application": "gnome-shell",
+        "executable": "/usr/bin/gnome-shell"
+      },
+      {
+        "pid": 1564,
+        "application": "gsd-color",
+        "executable": "/usr/libexec/gsd-color"
+      },
+      {
+        "pid": 1568,
+        "application": "gsd-keyboard",
+        "executable": "/usr/libexec/gsd-keyboard"
+      },
+      {
+        "pid": 1573,
+        "application": "gsd-media-keys",
+        "executable": "/usr/libexec/gsd-media-keys"
+      },
+      {
+        "pid": 1575,
+        "application": "gsd-power",
+        "executable": "/usr/libexec/gsd-power"
+      },
+      {
+        "pid": 1605,
+        "application": "gsd-wacom",
+        "executable": "/usr/libexec/gsd-wacom"
+      },
+      {
+        "pid": 1585,
+        "application": "evolution-alarm-notify",
+        "executable": "/usr/libexec/evolution-data-server/evolution-alarm-notify"
+      },
+      {
+        "pid": 1849,
+        "application": "ibus-x11",
+        "executable": "/usr/libexec/ibus-x11"
+      },
+      {
+        "pid": 1607,
+        "application": "gsd-xsettings",
+        "executable": "/usr/libexec/gsd-xsettings"
+      },
+      {
+        "pid": 1842,
+        "application": "ibus-extension-gtk3",
+        "executable": "/usr/libexec/ibus-extension-gtk3"
+      },
+      {
+        "pid": 2020,
+        "application": "xdg-desktop-portal-gtk",
+        "executable": "/usr/libexec/xdg-desktop-portal-gtk"
+      },
+      {
+        "pid": 2193,
+        "application": "gjs",
+        "executable": "/usr/bin/gjs-console"
+      },
+      {
+        "pid": 1602,
+        "application": "gnome-software",
+        "executable": "/usr/bin/gnome-software"
+      },
+      {
+        "pid": 3839,
+        "application": "update-notifier",
+        "executable": "/usr/bin/update-notifier"
+      },
+      {
+        "pid": 3854,
+        "application": "check-new-release-gtk",
+        "executable": "/usr/bin/python3.12"
+      },
+      {
+        "pid": 1461,
+        "application": "mutter-x11-frames",
+        "executable": "/usr/libexec/mutter-x11-frames"
+      }
+    ],
+    "failure": "GNOME Software did not complete a single graphical installation within 480 seconds",
+    "pre_auth_widget_labels": [
+      {
+        "name": "gnome-software",
+        "role": "application"
+      },
+      {
+        "name": "Software",
+        "role": "frame"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "_Explore",
+        "role": "panel"
+      },
+      {
+        "name": "_Installed",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "_Updates",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "Déjà Dup Backups",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "SoundCraft",
+        "role": "label"
+      },
+      {
+        "name": "Record, edit and mix audio and MIDI",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Builder",
+        "role": "label"
+      },
+      {
+        "name": "An IDE for GNOME",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Files",
+        "role": "label"
+      },
+      {
+        "name": "Access and organize files",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Boxes",
+        "role": "label"
+      },
+      {
+        "name": "Virtualization made simple",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "GridCraft",
+        "role": "label"
+      },
+      {
+        "name": "Spreadsheet for calculating, analysing and charting data",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "BingWall - Bing wallpaper of the day",
+        "role": "label"
+      },
+      {
+        "name": "Bing Wallpaper of the day to Gnome Based Desktop",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Evolution",
+        "role": "label"
+      },
+      {
+        "name": "Manage your email, contacts and schedule",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Defold",
+        "role": "label"
+      },
+      {
+        "name": "The game engine for high-performance cross-platform games",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Todoist: To Do List & Calendar",
+        "role": "label"
+      },
+      {
+        "name": "Organize tasks, capture ideas by voice, and keep your teamwork on the same page.",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Slack",
+        "role": "label"
+      },
+      {
+        "name": "Team communication for the 21st century.",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "Calendar",
+        "role": "label"
+      },
+      {
+        "name": "Manage your schedule",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "",
+        "role": "panel"
+      },
+      {
+        "name": "iamb",
+        "role": "label"
+      },
+      {
+        "name": "A Matrix client for Vim addicts",
+        "role": "label"
+      },
+      {
+        "name": "Protect yourself from data loss",
+        "role": "label"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      },
+      {
+        "name": "",
+        "role": "image"
+      }
+    ],
+    "software_client": {
+      "launcher_exit_code": 0,
+      "log_bytes": 0,
+      "flags": {
+        "missing_file": false,
+        "unsupported_file": false,
+        "packagekit_mentioned": false,
+        "error_mentioned": false,
+        "bus_failure": false,
+        "permission_denied": false
+      }
+    },
+    "passive_first_minute_observation": {
+      "captured": true
+    },
+    "authentication_keyboard": {},
+    "desktop_session_environment": {
+      "source": "owned Shell unit plus user manager Environment and active seat0 type",
+      "type": "x11",
+      "display": ":0",
+      "wayland_display": null,
+      "xauthority_supplied": true
+    },
+    "unattended_session_idle_inhibitor": true,
+    "package": {
+      "commit": "ea133a198e18a8c589352223dd056f4f58f4c54b",
+      "version": "0.13.1",
+      "artifact": {
+        "file": "atom-0.13.1-linux-x64-internal-unsigned.deb",
+        "bytes": 116205446,
+        "sha256": "e1e255bc5bc471c7fbd4158bec9b28616941e49a5f0c3cba33826a2ef598d5b2"
+      }
+    }
+  },
+  "inspected_frame": {
+    "name": "fresh-gnome-install.png",
+    "sha256": "7381fbcf57a0bf9024afb890e0252831e27e2ca2bd5c54f72e07510f2db57dd0",
+    "display_pixels": {
+      "width": 1600,
+      "height": 1200
+    },
+    "observation": "Actual Software Explore view, no target package title or Install. Local-package client exits zero with no log bytes; no Install/authentication request occurs through 480 seconds. Prior successful X11 installation remains a separate source-bound result."
+  }
+}

@@ -13,6 +13,47 @@ location_spec.loader.exec_module(location)
 
 
 class TabletInputTest(unittest.TestCase):
+    def test_incomplete_paint_is_observed_again_before_exactly_one_shortcut(self):
+        captures = []; current = {"frame": 0}
+        def capture(number):
+            current["frame"] = number; captures.append(number); return Path("same-owned-frame.png")
+        def observe(_png, _mode, **_kwargs):
+            return "Open A.T.O.M project Cancel" + (" Select" if current["frame"] == 2 else "")
+        calls, qmp = self.fixture()
+        with mock.patch.object(location, "observe_location_text", side_effect=observe), mock.patch.object(location.time, "sleep"):
+            receipt = location.wait_for_location(qmp, capture, "Open A.T.O.M project")
+        self.assertEqual(captures, [1, 2]); self.assertEqual(len(calls), 1)
+        self.assertEqual(receipt["observation"]["frames"], 2)
+        self.assertTrue(all(receipt["observation"]["labels"].values()))
+
+    def test_qmp_input_failure_is_fatal_without_another_frame_or_input(self):
+        calls = []; captures = []
+        def qmp(*args):
+            calls.append(args); raise RuntimeError("QMP rejected input")
+        with mock.patch.object(location, "observe_location_text", return_value="Open A.T.O.M project Cancel Select"), self.assertRaisesRegex(RuntimeError, "QMP rejected"):
+            location.wait_for_location(qmp, lambda number: captures.append(number) or Path("frame.png"), "Open A.T.O.M project")
+        self.assertEqual(captures, [1]); self.assertEqual(len(calls), 1)
+
+    def test_location_layouts_observe_the_same_frame_before_one_input(self):
+        seen = []
+        def observe(png, mode):
+            seen.append((png, mode))
+            return "Open A.T.O.M project Cancel" + (" Select" if mode == 11 else "")
+        calls, qmp = self.fixture()
+        with mock.patch.object(location, "observe_location_text", side_effect=observe):
+            location.observe_and_send_location(qmp, Path("one-owned-frame.png"), "Open A.T.O.M project")
+        self.assertEqual(seen, [(Path("one-owned-frame.png"), 3), (Path("one-owned-frame.png"), 11)])
+        self.assertEqual(len(calls), 1)
+
+    def test_incomplete_layouts_are_not_combined_into_an_input_permission(self):
+        calls, qmp = self.fixture()
+        values = ["Open A.T.O.M project Cancel", "Select", "Open project Cancel Select"]
+        with mock.patch.object(location, "observe_location_text", side_effect=values), self.assertRaisesRegex(RuntimeError, "Native Location label observations") as error:
+            location.observe_and_send_location(qmp, Path("one-owned-frame.png"), "Open A.T.O.M project")
+        self.assertEqual(calls, [])
+        self.assertNotIn("one-owned-frame", str(error.exception))
+        self.assertIn('"select": false', str(error.exception))
+
     def test_location_ocr_keeps_the_visible_orange_select_control(self):
         def observe(command, **_kwargs):
             # The retained X11 frame drops Select in sparse mode 11.

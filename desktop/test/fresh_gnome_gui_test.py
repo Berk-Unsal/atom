@@ -47,6 +47,46 @@ def state():
 
 
 class AuthenticationSequenceTest(unittest.TestCase):
+    def test_local_package_opens_once_after_the_real_software_overview_is_ready(self):
+        class WarmAPI(API):
+            ROLE_FRAME, ROLE_PANEL = "frame", "panel"
+            STATE_VISIBLE, STATE_DEFUNCT = 4, 5
+        class WarmNode(Node):
+            def contains(self, flag): return self.enabled and flag != WarmAPI.STATE_DEFUNCT
+        frame = WarmNode("Software", "frame")
+        root = WarmNode("gnome-software", "application", [frame]); calls = []; evidence = {}
+        self.assertFalse(gui.advance_package_open(root, widgets, WarmAPI, evidence, lambda: calls.append("open")))
+        frame.children = [WarmNode("_Explore", "panel")]
+        self.assertTrue(gui.advance_package_open(root, widgets, WarmAPI, evidence, lambda: calls.append("open")))
+        self.assertTrue(gui.advance_package_open(root, widgets, WarmAPI, evidence, lambda: calls.append("replay")))
+        self.assertEqual(calls, ["open"]); self.assertEqual(evidence["package_open_requests"], 1)
+
+    def test_ambiguous_or_disabled_software_overviews_never_open_a_package(self):
+        class WarmAPI(API):
+            ROLE_FRAME, ROLE_PANEL = "frame", "panel"
+            STATE_VISIBLE, STATE_DEFUNCT = 4, 5
+        class WarmNode(Node):
+            def contains(self, flag): return self.enabled and flag != WarmAPI.STATE_DEFUNCT
+        for overviews in [[WarmNode("_Explore", "panel", enabled=False)],
+                          [WarmNode("_Explore", "panel"), WarmNode("Explore", "panel")]]:
+            root = WarmNode("gnome-software", "application", [WarmNode("Software", "frame", overviews)])
+            self.assertFalse(gui.advance_package_open(root, widgets, WarmAPI, {}, lambda: self.fail("Ambiguous/unready view received an action")))
+
+    def test_refused_local_package_open_is_not_replayed_as_an_accessibility_read(self):
+        class WarmAPI(API):
+            ROLE_FRAME, ROLE_PANEL = "frame", "panel"
+            STATE_VISIBLE, STATE_DEFUNCT = 4, 5
+        class WarmNode(Node):
+            def contains(self, flag): return self.enabled and flag != WarmAPI.STATE_DEFUNCT
+        root = WarmNode("gnome-software", "application", [WarmNode("Software", "frame", [WarmNode("_Explore", "panel")])])
+        evidence = {}; calls = []
+        def refused():
+            calls.append("open")
+            raise RuntimeError("native open failed")
+        with self.assertRaises(gui.PackageOpenActionError): gui.advance_package_open(root, widgets, WarmAPI, evidence, refused)
+        self.assertTrue(gui.advance_package_open(root, widgets, WarmAPI, evidence, refused))
+        self.assertEqual(calls, ["open"])
+
     def test_software_install_search_covers_the_owned_scene_beyond_chooser_limits(self):
         install = Node("Install", API.ROLE_PUSH_BUTTON)
         software = Node("gnome-software", "application", [Node("", "panel") for _index in range(1000)] + [install])

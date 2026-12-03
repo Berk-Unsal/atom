@@ -16,7 +16,7 @@ export async function runNativeChooser(command, args, expected, location) {
   const child = spawn(command, args, { stdio: ["pipe", "pipe", "pipe"] });
   const lines = createInterface({ input: child.stdout });
   const state = { requested: false };
-  let stderr = "", receipt, failure;
+  let stderr = "", receipt, failure, hostDetail;
   child.stderr.on("data", (chunk) => { stderr = (stderr + chunk).slice(-128 * 1024); });
   child.stdin.on("error", () => {}); // A closing native helper may already have closed its input.
   const terminal = new Promise((resolve) => {
@@ -38,12 +38,14 @@ export async function runNativeChooser(command, args, expected, location) {
         receipt = value;
       }
     }
-  } catch (_error) {
+  } catch (error) {
     failure = true;
+    hostDetail = String(error?.stderr || "").split("\n").findLast((line) => /^RuntimeError: Native Location (guard|label observations):/.test(line))?.slice(0, 4096);
     child.stdin.end();
   }
   const status = await terminal;
   clearTimeout(timeout);
+  if (hostDetail) stderr += "\n" + hostDetail;
   if (failure || status !== 0 || !receipt) throw { status, stderr };
   assert.equal(receipt.title, expected.title);
   assert.equal(receipt.operation, expected.operation);

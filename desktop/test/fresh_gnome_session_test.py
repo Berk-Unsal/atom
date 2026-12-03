@@ -50,6 +50,42 @@ class DesktopSessionTest(unittest.TestCase):
 
 
 class DesktopLaunchTest(unittest.TestCase):
+    def test_quit_menu_accepts_exact_command_with_or_without_its_accelerator(self):
+        class API(fixtures.API): ROLE_MENU_ITEM = "menu item"
+        for label in ["Quit", "Quit Ctrl+Q", "Quit\tCtrl+Q"]:
+            with self.subTest(label=label):
+                control = fixtures.Node(label, API.ROLE_MENU_ITEM)
+                application = fixtures.Node("A.T.O.M", "application", [control])
+                evidence = {}
+                self.assertIs(gui.quit_menu_control(application, widgets, API, evidence), control)
+                self.assertEqual(evidence["quit_menu_observations"][0]["ready_quit_controls"], 1)
+
+    def test_quit_menu_rejects_near_names_wrong_roles_disabled_and_duplicates(self):
+        class API(fixtures.API): ROLE_MENU_ITEM = "menu item"
+        for controls in [[fixtures.Node("Quit and discard", API.ROLE_MENU_ITEM)],
+                         [fixtures.Node("Quit Ctrl+W", API.ROLE_MENU_ITEM)],
+                         [fixtures.Node("Quit Ctrl+Q", "button")],
+                         [fixtures.Node("Quit Ctrl+Q", API.ROLE_MENU_ITEM, enabled=False)],
+                         [fixtures.Node("Quit", API.ROLE_MENU_ITEM), fixtures.Node("Quit Ctrl+Q", API.ROLE_MENU_ITEM)]]:
+            with self.subTest(labels=[node.name for node in controls]):
+                application = fixtures.Node("A.T.O.M", "application", controls)
+                evidence = {}
+                self.assertIsNone(gui.quit_menu_control(application, widgets, API, evidence))
+                gui.quit_menu_control(application, widgets, API, evidence)
+                self.assertEqual(len(evidence["quit_menu_observations"]), 1)
+
+    def test_quit_menu_survives_a_stale_read_without_requesting_any_action(self):
+        class API(fixtures.API): ROLE_MENU_ITEM = "menu item"
+        class Stale(fixtures.Node):
+            def __getattribute__(self, name):
+                if name == "name": raise RuntimeError("expired menu item")
+                return super().__getattribute__(name)
+        control = fixtures.Node("Quit Ctrl+Q", API.ROLE_MENU_ITEM)
+        application = fixtures.Node("A.T.O.M", "application", [Stale("Quit", API.ROLE_MENU_ITEM), control])
+        evidence = {}
+        self.assertIs(gui.quit_menu_control(application, widgets, API, evidence), control)
+        self.assertEqual(evidence["quit_menu_observations"][0]["quit_labels"], ["Quit Ctrl+Q"])
+
     def test_file_menu_uses_its_advertised_open_verb_once(self):
         requests = []
         control = fixtures.Node("File", "popup button", click=lambda: requests.append("open") or True)

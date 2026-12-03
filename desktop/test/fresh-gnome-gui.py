@@ -130,6 +130,32 @@ def open_file_menu(application, widgets, api, observations):
     assert widgets.activate(ready[0], action_names=("open", "click", "activate", "press")), "Native File menu exposes no supported action"
 
 
+def quit_menu_control(application, widgets, api, observations):
+    # Chromium MenuItemView appends the displayed accelerator to its accessible
+    # name. Accept only this application's exact Unix Quit command/accelerator.
+    items = list(widgets.matching(application, lambda node: node.getRole() == api.ROLE_MENU_ITEM, limit=8192))
+    candidates, ready, labels = [], [], []
+    for node in items:
+        try:
+            label = node.name
+            if label == "Quit" or label.startswith("Quit "):
+                if len(labels) < 4:
+                    labels.append(label[:96])
+            if " ".join(label.split()) in ("Quit", "Quit Ctrl+Q"):
+                actionable = widgets.ready(node, api)
+                candidates.append(node)
+                if actionable:
+                    ready.append(node)
+        except widgets.READ_ERRORS:
+            continue
+    state = {"menu_items_observed": len(items), "exact_quit_candidates": len(candidates), "ready_quit_controls": len(ready),
+             "quit_labels": labels}
+    states = observations.setdefault("quit_menu_observations", [])
+    if state not in states and len(states) < 8:
+        states.append(state)
+    return ready[0] if len(ready) == 1 else None
+
+
 def default_launch(widgets, api, context, observations):
     """Use the installed desktop entry with no inspection/automation flags."""
     from gi.repository import Gio
@@ -220,11 +246,13 @@ def default_launch(widgets, api, context, observations):
         while context.pending():
             context.iteration(False)
         application.clear_cache()
-        buttons = list(widgets.matching(application, lambda node:
-            node.name == "Quit" and node.getRole() == api.ROLE_MENU_ITEM and widgets.ready(node, api)))
-        if len(buttons) == 1:
+        button = quit_menu_control(application, widgets, api, observations)
+        if button is not None:
             quit_invoked = True
-            assert widgets.activate(buttons[0]), "Ordinary native Quit refused activation"
+            action = button.queryAction()
+            observations["quit_action_names"] = [action.getName(index)[:48] for index in range(min(action.nActions, 8))]
+            observations["quit_activation_requests"] = 1
+            assert widgets.activate(button), "Ordinary native Quit refused activation"
             break
         time.sleep(0.1)
     assert quit_invoked, "Native Quit menu item was not available"

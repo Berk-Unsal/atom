@@ -80,6 +80,33 @@ class DesktopLaunchTest(unittest.TestCase):
         self.assertEqual(list(widgets.matching(application, lambda node: node.name == "Run Sector")), [])
         self.assertEqual(gui.workspace_buttons(application, widgets, fixtures.API), [button])
 
+    def test_assistive_attribute_read_reveals_lazy_web_content_without_action(self):
+        button = fixtures.Node("Run Sector", fixtures.API.ROLE_PUSH_BUTTON)
+        frame = fixtures.Node("A.T.O.M", "frame")
+        application = fixtures.Node("A.T.O.M", "application", [frame])
+        calls = []
+        def read_frame():
+            calls.append("frame attributes")
+            frame.children = [button]
+            return ["private-attribute:never-retained"]
+        application.getAttributes = lambda: calls.append("application attributes") or []
+        frame.getAttributes = read_frame
+        self.assertEqual(gui.workspace_buttons(application, widgets, fixtures.API), [])
+        self.assertEqual(gui.observe_accessibility_attributes(application, widgets), 2)
+        self.assertEqual(calls, ["application attributes", "frame attributes"])
+        self.assertEqual(gui.workspace_buttons(application, widgets, fixtures.API), [button])
+
+    def test_attribute_reads_are_bounded_and_tolerate_stale_observations(self):
+        nodes = [fixtures.Node("", "panel") for _index in range(20)]
+        application = fixtures.Node("A.T.O.M", "application", nodes)
+        calls = []
+        def stale(): raise RuntimeError("stale accessible")
+        application.getAttributes = stale
+        for index, node in enumerate(nodes):
+            node.getAttributes = lambda index=index: calls.append(index) or []
+        self.assertEqual(gui.observe_accessibility_attributes(application, widgets), 7)
+        self.assertEqual(calls, list(range(7)))
+
 
 if __name__ == "__main__":
     unittest.main()

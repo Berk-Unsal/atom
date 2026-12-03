@@ -95,6 +95,23 @@ def workspace_buttons(application, widgets, api):
         node.name == "Run Sector" and node.getRole() == api.ROLE_PUSH_BUTTON, limit=8192))
 
 
+def observe_accessibility_attributes(application, widgets):
+    """Read extended properties as an ordinary assistive client; retain no values.
+
+    Chromium's AtkGetAttributes enables its web-content accessibility tree.
+    Merely enumerating children/roles can leave only the application/frame.
+    The caller must first verify the application's actual process ownership/exe.
+    """
+    reads = 0
+    for node in widgets.descendants(application, limit=8):
+        try:
+            node.getAttributes()
+            reads += 1
+        except widgets.READ_ERRORS:
+            continue
+    return reads
+
+
 def default_launch(widgets, api, context, observations):
     """Use the installed desktop entry with no inspection/automation flags."""
     from gi.repository import Gio
@@ -102,7 +119,7 @@ def default_launch(widgets, api, context, observations):
     assert entry is not None and entry.get_executable() == "/opt/atom-planner/atom-desktop"
     observations.update(session_type=os.environ.get("XDG_SESSION_TYPE"), display=os.environ.get("DISPLAY"),
                         wayland_display=os.environ.get("WAYLAND_DISPLAY"), xauthority_supplied=bool(os.environ.get("XAUTHORITY")),
-                        accessible_app_pids=[], workspace_observations=[])
+                        accessible_app_pids=[], workspace_observations=[], accessibility_attribute_reads={})
     launch_log = Path.home() / ".cache/atom-qualification-default-launch.log"
     observations["launcher_returned"] = launch_desktop_entry(entry, launch_log)
     assert observations["launcher_returned"], "Normal installed desktop launcher refused launch"
@@ -120,6 +137,10 @@ def default_launch(widgets, api, context, observations):
                     pid = candidate.get_process_id()
                     if pid not in observations["accessible_app_pids"] and len(observations["accessible_app_pids"]) < 8:
                         observations["accessible_app_pids"].append(pid)
+                    if pid not in observations["accessibility_attribute_reads"]:
+                        reads = observe_accessibility_attributes(candidate, widgets)
+                        if reads:
+                            observations["accessibility_attribute_reads"][pid] = reads
                     controls = workspace_buttons(candidate, widgets, api)
                     buttons = [node for node in controls if widgets.ready(node, api)]
                     states = {"nodes_observed": sum(1 for _node in widgets.descendants(candidate, limit=8192)),

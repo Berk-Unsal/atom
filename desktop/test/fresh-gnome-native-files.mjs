@@ -104,7 +104,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     assert.ok(savedText.includes("Çankaya Ağ Planı") && savedText.includes("Simulation Run"));
     evidence.saved_pdf_unicode_text_preserved = true;
     evidence.phase = "actual native Print cancellation";
-    await app.evaluate(observeNativePrint);
+    evidence.print_observer = await app.evaluate(observeNativePrint);
     const appPID = await app.evaluate(() => process.pid);
     nativePID = appPID;
     evidence.native_environment = await transport.nativeEnvironment(appPID);

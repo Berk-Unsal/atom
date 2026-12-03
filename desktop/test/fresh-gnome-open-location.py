@@ -30,13 +30,23 @@ def location_labels(observed, title):
 
 
 def send_location_shortcut(qmp, observed, title):
-    assert all(location_labels(observed, title).values()), "Actual native chooser title and action labels were not identified"
+    return send_checked_location(qmp, location_labels(observed, title), title)
+
+
+def send_checked_location(qmp, labels, title):
+    assert set(labels) == set(location_labels("", title)) and all(value is True for value in labels.values()), "Actual native chooser title and action labels were not identified"
     qmp("send-key", {"keys": [{"type": "qcode", "data": "ctrl"}, {"type": "qcode", "data": "l"}], "hold-time": 100})
     return {"kind": "native-location", "input_requests": 1, "input_sent": True}
 
 
-def observe_and_send_location(qmp, png, title, observations=None, deadline=None):
+def observe_and_send_location(qmp, png, title, observations=None, deadline=None, localizer=None):
     observations = [] if observations is None else observations
+    if localizer is not None:
+        localized = localizer(png, title, deadline, location_labels)
+        observations.append(localized)
+        labels = localized.get("labels", {})
+        if labels and all(labels.values()) and time.monotonic() < deadline:
+            return send_checked_location(qmp, labels, title)
     for mode in [3, 11, 12]:
         if deadline is not None and time.monotonic() >= deadline:
             break
@@ -55,7 +65,7 @@ def observe_and_send_location(qmp, png, title, observations=None, deadline=None)
     raise LocationLabelsMissing("Native Location label observations: " + json.dumps(observations))
 
 
-def wait_for_location(qmp, capture, title):
+def wait_for_location(qmp, capture, title, localizer=None):
     deadline = time.monotonic() + 12
     frames = 0
     last_observations = []
@@ -63,9 +73,10 @@ def wait_for_location(qmp, capture, title):
         frames += 1
         last_observations = []
         try:
-            receipt = observe_and_send_location(qmp, capture(frames), title, last_observations, deadline)
+            receipt = observe_and_send_location(qmp, capture(frames), title, last_observations, deadline, localizer)
             return {**receipt, "observation": {"frames": frames, "layout": last_observations[-1]["mode"],
-                                                "labels": last_observations[-1]["labels"]}}
+                                                "labels": last_observations[-1]["labels"],
+                                                **({"select_bounds": last_observations[-1]["select_bounds"]} if "select_bounds" in last_observations[-1] else {})}}
         except LocationLabelsMissing:
             # Read-only paint/recognition observations are repeatable; QMP
             # input failures are deliberately not caught or replayed here.
@@ -102,7 +113,8 @@ def main():
             return png
         except Exception as error:
             raise RuntimeError("Native Location guard: " + json.dumps({"stage": "native frame", "failure_type": type(error).__name__, "input_requests": 0})) from None
-    print(json.dumps(wait_for_location(qmp, capture, args.title)))
+    pixels = display.module("owned_native_location_pixels", "fresh-gnome-location-pixels.py")
+    print(json.dumps(wait_for_location(qmp, capture, args.title, localizer=pixels.observe_header)))
 
 
 if __name__ == "__main__":

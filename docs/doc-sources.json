@@ -2757,6 +2757,18 @@
     "docs/assets/desktop-fresh-gnome-x11-software-revisit.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact-source fresh X11 Software Explore-only failure before Install; previous source installation passes remain separate, no deterministic acceptance inferred."
+    },
+    "docs/assets/desktop-fresh-gnome-print-precall-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh Wayland native Open/PDF passes and failed Print observation with actual GTK3/runtime facts; no completed Print inference."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-header-ocr-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh X11 graphical/default-launch/supporting passes followed by observed native-header OCR rejection with zero input; no Open/Print acceptance."
+    },
+    "docs/assets/desktop-native-header-ocr-diagnostic.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Offline Ubuntu 5.3.4 saved-frame OCR reproduction and exact candidate-helper fingerprints with mocked input; not native application acceptance."
     }
   }
 }

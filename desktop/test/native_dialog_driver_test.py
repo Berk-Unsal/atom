@@ -43,6 +43,27 @@ class Node:
 
 
 class NativeDriverTest(unittest.TestCase):
+    def test_transient_negative_child_count_does_not_break_accessibility_traversal(self):
+        class ChangingTree(Node):
+            def __len__(self): return -1
+        current = Node("current row")
+        root = ChangingTree("chooser", [current])
+        with self.assertRaisesRegex(ValueError, "__len__"):
+            list(root)
+        self.assertEqual(list(driver.descendants(root)), [root, current])
+        self.assertEqual(driver.snapshot(root), [{"name": "chooser", "role": "dialog"},
+                                                 {"name": "current row", "role": "dialog"}])
+
+    def test_negative_count_sequence_matches_actual_pyatspi_getitem_semantics(self):
+        class StaleSequence:
+            def __len__(self): return -1
+            def __getitem__(self, index):
+                if index >= -1: raise IndexError
+                raise AssertionError("Stale children must not be requested")
+        root = StaleSequence()
+        with self.assertRaises(ValueError): list(root)
+        self.assertEqual(list(driver.descendants(root)), [root])
+
     def test_gtk4_editable_full_text_uses_its_explicit_unicode_character_range(self):
         class GTK4Entry(Node):
             def __init__(self):

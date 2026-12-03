@@ -5,9 +5,30 @@ import unittest
 spec = importlib.util.spec_from_file_location("fresh_print", Path(__file__).with_name("fresh-gnome-print-cancel.py"))
 driver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(driver)
+location_spec = importlib.util.spec_from_file_location("fresh_location", Path(__file__).with_name("fresh-gnome-open-location.py"))
+location = importlib.util.module_from_spec(location_spec)
+location_spec.loader.exec_module(location)
 
 
 class TabletInputTest(unittest.TestCase):
+    def test_location_shortcut_requires_the_actual_native_title_and_select_cancel_controls(self):
+        calls, qmp = self.fixture()
+        for title, observed in [("Open A.T.O.M project", "Open A.T.O.M project Select Cancel"),
+                                ("Add A.T.O.M dataset pack", "Add A.T.O.M dataset pack Select Cancel")]:
+            receipt = location.send_location_shortcut(qmp, observed, title)
+            self.assertEqual(receipt, {"kind": "native-location", "input_requests": 1, "input_sent": True})
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], ("send-key", {"keys": [{"type": "qcode", "data": "ctrl"},
+                                                         {"type": "qcode", "data": "l"}], "hold-time": 100}))
+
+    def test_foreign_or_incomplete_chooser_labels_send_no_location_input(self):
+        calls, qmp = self.fixture()
+        for title, observed in [("Foreign", "Open A.T.O.M project Select Cancel"),
+                                ("Open A.T.O.M project", "Open A.T.O.M project Cancel"),
+                                ("Add A.T.O.M dataset pack", "Open A.T.O.M project Select Cancel")]:
+            with self.assertRaises(AssertionError): location.send_location_shortcut(qmp, observed, title)
+        self.assertEqual(calls, [])
+
     def fixture(self, absolute=True):
         calls = []
         def qmp(command, arguments=None):

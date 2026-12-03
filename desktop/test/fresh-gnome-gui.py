@@ -203,7 +203,7 @@ def default_launch(widgets, api, context, observations):
     while time.monotonic() < deadline:
         while context.pending():
             context.iteration(False)
-        for candidate in list(api.Registry.getDesktop(0)):
+        for candidate in api.Registry.getDesktop(0):
             try:
                 process = Path(f"/proc/{candidate.get_process_id()}")
                 if (process.stat().st_uid == os.getuid() and
@@ -383,7 +383,7 @@ def main():
                     result["default_launch"] = default_launch(widgets, pyatspi, context, result["default_launch_observations"])
                 break
             observed = []
-            for application in list(pyatspi.Registry.getDesktop(0)):
+            for application in pyatspi.Registry.getDesktop(0):
                 try:
                     pid = application.get_process_id()
                     process = Path(f"/proc/{pid}")

@@ -8,6 +8,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launchNative } from "./native-launch.mjs";
 import { nativeChooserFailure } from "./qualification-support.mjs";
+import { runNativeChooser } from "./fresh-gnome-chooser-transport.mjs";
 
 import { guestDisplayArguments, ozoneArgument, validateGuestArguments } from "./fresh-gnome-session.mjs";
 
@@ -155,14 +156,18 @@ print(json.dumps(result))`, { mapping: path.join(config.share, `launch-${wrapper
         "--title", title, "--action", operation, "--target", target, "--root", root, "--nonce", config.nonce];
       let receipt;
       try {
-        receipt = execFileSync("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
-          { encoding: "utf8", timeout: 35_000, maxBuffer: 128 * 1024 });
+        receipt = await runNativeChooser("ssh", [...sshArgs(config), `${config.user}@127.0.0.1`, args.map(quote).join(" ")],
+          { title, operation, target }, async () => {
+            const driver = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-open-location.py");
+            return JSON.parse(execFileSync("python3", [driver, "--control", file, "--title", title],
+              { encoding: "utf8", timeout: 15_000, maxBuffer: 4096 }));
+          });
       } catch (error) {
         // Keep the native helper's bounded failure facts, not the SSH command,
         // session environment or private control arguments in public receipts.
         throw new Error(nativeChooserFailure(error));
       }
-      return JSON.parse(receipt);
+      return receipt;
     },
     async captureFailureFrame() {
       const output = path.join(path.dirname(fileURLToPath(import.meta.url)), "../test-results/fresh-gnome-smoke-failure.png");

@@ -17,7 +17,9 @@ def descendants(root, limit=768):
             continue
         yield node
         try:
-            queue.extend(node)
+            # PyAT-SPI aliases __len__ to get_child_count, which may briefly
+            # return -1. A generator avoids Python's failing length hint.
+            queue.extend(child for child in node)
         except READ_ERRORS:
             continue
 

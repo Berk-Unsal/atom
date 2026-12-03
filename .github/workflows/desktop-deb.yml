@@ -114,6 +114,8 @@ jobs:
 
       - name: Check fresh guest display argument boundaries
         run: node --test desktop/test/fresh-gnome-session.test.mjs
+      - name: Check owned native chooser input protocol
+        run: node --test desktop/test/fresh-gnome-chooser-transport.test.mjs
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: backend-go/go.mod

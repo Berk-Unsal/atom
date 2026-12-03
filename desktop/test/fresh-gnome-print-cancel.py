@@ -30,15 +30,11 @@ def tablet_click(qmp, point, size=(1600, 1200)):
     qmp("input-send-event", {"events": [{"type": "btn", "data": {"button": "left", "down": False}}]})
 
 
-def main():
+def owned_display(control):
     if (os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
             or sys.platform != "linux" or platform.machine() != "x86_64" or os.getuid() < 1001):
         raise SystemExit("Fresh GNOME Print input requires the owned disposable hosted Ubuntu VM")
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--control", required=True)
-    parser.add_argument("--action", choices=["cancel", "print"], default="cancel")
-    args = parser.parse_args()
-    control = Path(args.control)
+    control = Path(control)
     assert control.is_absolute() and control.resolve(strict=True) == control
     transport, workspace = control.parent, control.parent.parent
     assert transport.name == "transport" and workspace.name.startswith("atom-fresh-gnome-")
@@ -51,10 +47,19 @@ def main():
     monitor = transport / "qmp.sock"
     assert stat.S_ISSOCK(monitor.lstat().st_mode) and monitor.stat().st_uid == os.getuid()
     vm = module("owned_fresh_vm", "fresh-gnome-vm.py")
-    widgets = module("print_pixel_labels", "native-print-driver.py")
     owner = SimpleNamespace(monitor=monitor)
     qmp = lambda execute, arguments=None: vm.Guest.qmp(owner, execute, arguments)
     assert qmp("query-name") == {"name": "atom-fresh-gnome-owned"}
+    return transport, qmp
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--control", required=True)
+    parser.add_argument("--action", choices=["cancel", "print"], default="cancel")
+    args = parser.parse_args()
+    transport, qmp = owned_display(args.control)
+    widgets = module("print_pixel_labels", "native-print-driver.py")
     from PIL import Image
     output = Path(__file__).resolve().parents[1] / f"test-results/fresh-gnome-print-{args.action}-dialog.png"
     deadline = time.monotonic() + 35

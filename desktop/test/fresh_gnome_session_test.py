@@ -23,6 +23,45 @@ chooser = module("fresh_native_chooser", "fresh-gnome-file-dialog.py")
 
 
 class NativeSaveObservationTest(unittest.TestCase):
+    def test_gtk4_open_exposes_location_once_then_writes_and_observes_the_exact_path(self):
+        dialog, data = self.fixture(); entry = dialog.children.pop()
+        entry.name = "Location"; target = Path("/tmp/Çankaya çığ.atom-project.json")
+        calls = []; state = {}
+        def shortcut(): calls.append("Ctrl+L")
+        dialog.children = [fixtures.Node("selected folder", "table row")]
+        for _index in range(2):
+            self.assertFalse(chooser.advance_open_path(dialog, target, self.API, widgets, state, widgets.ready, shortcut))
+        self.assertEqual(calls, ["Ctrl+L"])
+        dialog.children.append(entry)
+        self.assertFalse(chooser.advance_open_path(dialog, target, self.API, widgets, state, widgets.ready, shortcut))
+        data["text"] = str(target)
+        self.assertTrue(chooser.advance_open_path(dialog, target, self.API, widgets, state, widgets.ready, shortcut))
+        self.assertEqual(data["writes"], [str(target)])
+        self.assertEqual(state["location_shortcut_requests"], 1)
+
+    def test_gtk4_open_refused_shortcut_is_not_replayed_and_ambiguous_entries_get_no_input(self):
+        dialog, data = self.fixture(); entry = dialog.children[0]
+        dialog.children = [fixtures.Node("file list", "list")]
+        calls = []; state = {}
+        def refused():
+            calls.append("Ctrl+L")
+            raise RuntimeError("native input failed")
+        with self.assertRaisesRegex(chooser.ChooserActionError, "shortcut failed"):
+            chooser.advance_open_path(dialog, Path("/tmp/p.json"), self.API, widgets, state, widgets.ready, refused)
+        self.assertFalse(chooser.advance_open_path(dialog, Path("/tmp/p.json"), self.API, widgets, state, widgets.ready, refused))
+        self.assertEqual(calls, ["Ctrl+L"])
+        dialog.children = [entry, entry]
+        self.assertFalse(chooser.advance_open_path(dialog, Path("/tmp/p.json"), self.API, widgets, {}, widgets.ready, refused))
+        self.assertEqual(data["writes"], [])
+
+    def test_gtk4_open_without_a_focused_owned_widget_sends_no_shortcut(self):
+        dialog, _data = self.fixture(); dialog.children = []
+        dialog.contains = lambda flag: flag != self.API.STATE_FOCUSED
+        state = {}
+        self.assertFalse(chooser.advance_open_path(dialog, Path("/tmp/p.json"), self.API, widgets, state, widgets.ready,
+                                                  lambda: self.fail("Unfocused chooser must not receive input")))
+        self.assertEqual(state, {})
+
     class API(fixtures.API):
         ROLE_TEXT, STATE_EDITABLE = "text", 5
 

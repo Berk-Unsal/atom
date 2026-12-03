@@ -2693,6 +2693,10 @@
     "docs/desktop-gtk-text-range-qualification.md": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Dated source-bound real native-dialog regression, separate from fresh installs, physical printing, reference performance and release acceptance."
+    },
+    "docs/assets/desktop-accessibility-traversal-regression.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source actual installed GTK file/Print regression for negative child-count handling; SDK scope and printed-text limitation retained, no fresh/full D11 inference."
     }
   }
 }

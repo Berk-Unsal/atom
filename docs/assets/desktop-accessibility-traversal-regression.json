@@ -1,0 +1,6687 @@
+{
+  "source_commit": "37bb6997575b8f217cf5189aa1864ce1269458d5",
+  "workflow_run": "https://github.com/Berk-Unsal/atom/actions/runs/47079145517",
+  "scope": "Shared accessibility traversal regression through actual installed-app GTK portal file/Print flows on SDK runners. Not fresh GNOME graphical-manager, GTK4 Open, physical output, original performance or distribution acceptance.",
+  "workflow": {
+    "conclusion": "success",
+    "databaseId": 47079145517,
+    "headBranch": "codex/atom-fresh-gnome",
+    "headSha": "37bb6997575b8f217cf5189aa1864ce1269458d5",
+    "jobs": [
+      {
+        "completedAt": "2026-12-03T09:48:21Z",
+        "conclusion": "success",
+        "databaseId": 144158162657,
+        "name": "Production GTK dialogs (x11)",
+        "startedAt": "2026-12-03T09:45:15Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-03T09:45:17Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-03T09:45:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:45:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-03T09:45:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:45:29Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+            "number": 3,
+            "startedAt": "2026-12-03T09:45:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:45:32Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+            "number": 4,
+            "startedAt": "2026-12-03T09:45:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:12Z",
+            "conclusion": "success",
+            "name": "Prepare Ubuntu, native sessions, actual GTK portal and accessibility",
+            "number": 5,
+            "startedAt": "2026-12-03T09:45:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:12Z",
+            "conclusion": "success",
+            "name": "Configure only a local virtual printer on the disposable VM",
+            "number": 6,
+            "startedAt": "2026-12-03T09:46:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:15Z",
+            "conclusion": "success",
+            "name": "Run npm ci --prefix frontend-react",
+            "number": 7,
+            "startedAt": "2026-12-03T09:46:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:16Z",
+            "conclusion": "success",
+            "name": "Run npm ci --prefix desktop",
+            "number": 8,
+            "startedAt": "2026-12-03T09:46:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:26Z",
+            "conclusion": "success",
+            "name": "Run npm run build --prefix desktop",
+            "number": 9,
+            "startedAt": "2026-12-03T09:46:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:45Z",
+            "conclusion": "success",
+            "name": "Run npm run package --prefix desktop",
+            "number": 10,
+            "startedAt": "2026-12-03T09:46:26Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:47:43Z",
+            "conclusion": "success",
+            "name": "Run npm run package:deb --prefix desktop",
+            "number": 11,
+            "startedAt": "2026-12-03T09:46:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:47:48Z",
+            "conclusion": "success",
+            "name": "Install the internal candidate on the disposable VM",
+            "number": 12,
+            "startedAt": "2026-12-03T09:47:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:16Z",
+            "conclusion": "success",
+            "name": "Exercise actual production Open, Save and Cancel in X11",
+            "number": 13,
+            "startedAt": "2026-12-03T09:47:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:16Z",
+            "conclusion": "skipped",
+            "name": "Exercise actual production Open, Save and Cancel in native Wayland",
+            "number": 14,
+            "startedAt": "2026-12-03T09:48:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:18Z",
+            "conclusion": "success",
+            "name": "Remove only the qualification package",
+            "number": 15,
+            "startedAt": "2026-12-03T09:48:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:19Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 16,
+            "startedAt": "2026-12-03T09:48:18Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:19Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+            "number": 30,
+            "startedAt": "2026-12-03T09:48:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:19Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+            "number": 31,
+            "startedAt": "2026-12-03T09:48:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:19Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 32,
+            "startedAt": "2026-12-03T09:48:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:19Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 33,
+            "startedAt": "2026-12-03T09:48:19Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Berk-Unsal/atom/actions/runs/47079145517/job/144158162657"
+      },
+      {
+        "completedAt": "2026-12-03T09:49:14Z",
+        "conclusion": "success",
+        "databaseId": 144158163144,
+        "name": "Production GTK dialogs (wayland)",
+        "startedAt": "2026-12-03T09:45:16Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-03T09:45:19Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-03T09:45:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:45:31Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-03T09:45:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:45:36Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+            "number": 3,
+            "startedAt": "2026-12-03T09:45:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:45:39Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+            "number": 4,
+            "startedAt": "2026-12-03T09:45:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:33Z",
+            "conclusion": "success",
+            "name": "Prepare Ubuntu, native sessions, actual GTK portal and accessibility",
+            "number": 5,
+            "startedAt": "2026-12-03T09:45:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:33Z",
+            "conclusion": "success",
+            "name": "Configure only a local virtual printer on the disposable VM",
+            "number": 6,
+            "startedAt": "2026-12-03T09:46:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:38Z",
+            "conclusion": "success",
+            "name": "Run npm ci --prefix frontend-react",
+            "number": 7,
+            "startedAt": "2026-12-03T09:46:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:39Z",
+            "conclusion": "success",
+            "name": "Run npm ci --prefix desktop",
+            "number": 8,
+            "startedAt": "2026-12-03T09:46:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:46:51Z",
+            "conclusion": "success",
+            "name": "Run npm run build --prefix desktop",
+            "number": 9,
+            "startedAt": "2026-12-03T09:46:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:47:13Z",
+            "conclusion": "success",
+            "name": "Run npm run package --prefix desktop",
+            "number": 10,
+            "startedAt": "2026-12-03T09:46:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:29Z",
+            "conclusion": "success",
+            "name": "Run npm run package:deb --prefix desktop",
+            "number": 11,
+            "startedAt": "2026-12-03T09:47:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:33Z",
+            "conclusion": "success",
+            "name": "Install the internal candidate on the disposable VM",
+            "number": 12,
+            "startedAt": "2026-12-03T09:48:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:48:33Z",
+            "conclusion": "skipped",
+            "name": "Exercise actual production Open, Save and Cancel in X11",
+            "number": 13,
+            "startedAt": "2026-12-03T09:48:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:09Z",
+            "conclusion": "success",
+            "name": "Exercise actual production Open, Save and Cancel in native Wayland",
+            "number": 14,
+            "startedAt": "2026-12-03T09:48:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:11Z",
+            "conclusion": "success",
+            "name": "Remove only the qualification package",
+            "number": 15,
+            "startedAt": "2026-12-03T09:49:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:12Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 16,
+            "startedAt": "2026-12-03T09:49:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:13Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+            "number": 30,
+            "startedAt": "2026-12-03T09:49:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:13Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+            "number": 31,
+            "startedAt": "2026-12-03T09:49:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:13Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 32,
+            "startedAt": "2026-12-03T09:49:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-03T09:49:13Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 33,
+            "startedAt": "2026-12-03T09:49:13Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Berk-Unsal/atom/actions/runs/47079145517/job/144158163144"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/Berk-Unsal/atom/actions/runs/47079145517"
+  },
+  "sessions": {
+    "x11": {
+      "raw_json_sha256": "461b68827adeb7f8bf9eee84f1373fc2765fb3d394037e66c4fd233230275d03",
+      "portal_api_response": "(<uint32 3>,)",
+      "receipt": {
+        "source_commit": "37bb6997575b8f217cf5189aa1864ce1269458d5",
+        "source_dirty": false,
+        "reference": {
+          "platform": "linux",
+          "architecture": "x64",
+          "kernel": "7.0.0-1020-azure",
+          "cpu": "AMD EPYC 9V45 96-Core Processor",
+          "logical_cpus": 4,
+          "memory_bytes": 16760320000,
+          "node": "v24.22.3"
+        },
+        "platform": "linux",
+        "arch": "x64",
+        "session": "x11",
+        "scope": "Installed production app; GTK file choosers via AT-SPI, Print controls via owned compositor pixels/native input and a local CUPS-PDF queue; no chooser response or Electron dialog method replacement. Headless session, not graphical installer or physical printer qualification.",
+        "dialogs": [
+          {
+            "pid": 6462,
+            "title": "Export project copy",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Current planning inputs.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Open A.T.O.M project",
+            "operation": "open",
+            "button": "Select",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Legacy Scenario — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Recent",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Save A.T.O.M project",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "PathBar Layer",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "scroll pane"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Save A.T.O.M project",
+            "operation": "cancel",
+            "button": "Cancel",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Cancelled — must not exist.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "270.8 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Open A.T.O.M project",
+            "operation": "cancel",
+            "button": "Cancel",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Recent",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Open A.T.O.M project",
+            "operation": "open",
+            "button": "Select",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "270.8 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Recent",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Save A.T.O.M report",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Türkçe retained report — çığ.md",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Save A.T.O.M report",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Türkçe report — çığ.pdf",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6462,
+            "title": "Save A.T.O.M report",
+            "operation": "cancel",
+            "button": "Cancel",
+            "target": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Cancelled — must not exist.pdf",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-eZDvP8",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Desktop",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶47",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6602,
+            "title": "Print",
+            "operation": "cancel",
+            "button": "Cancel",
+            "method": "Observed compositor pixels and OCR bounds",
+            "input_method": "X11 owned native window and real XTest pointer click",
+            "native_widgets_only": true,
+            "capture": {
+              "method": "Mutter ScreenCast/PipeWire compositor pixels",
+              "width": 1440,
+              "height": 900,
+              "bytes": 132467,
+              "sha256": "4b2d7af5124c9a940f30a6fa9a83672384edeb7b3842921272dce0f13cf90680",
+              "file": "native-print-cancel.png"
+            },
+            "widgets": {
+              "cancel": {
+                "text": "Cancel",
+                "left": 469,
+                "top": 517,
+                "width": 42,
+                "height": 11,
+                "blue_region": null
+              },
+              "print": {
+                "text": "Print",
+                "left": 566,
+                "top": 519,
+                "width": 29,
+                "height": 9,
+                "blue_region": null
+              },
+              "queue": {
+                "text": "Atomqualification",
+                "left": 46,
+                "top": 140,
+                "width": 116,
+                "height": 13,
+                "blue_region": [
+                  13,
+                  135,
+                  622,
+                  158
+                ]
+              }
+            }
+          },
+          {
+            "pid": 6602,
+            "title": "Print",
+            "operation": "print",
+            "button": "Print",
+            "method": "Observed compositor pixels and OCR bounds",
+            "input_method": "X11 owned native window and real XTest pointer click",
+            "native_widgets_only": true,
+            "capture": {
+              "method": "Mutter ScreenCast/PipeWire compositor pixels",
+              "width": 1440,
+              "height": 900,
+              "bytes": 132488,
+              "sha256": "44d559c5be97fa16c0bc51578e8aa486ec3497cd3d66fab7e29ab2a7257728a5",
+              "file": "native-print-print.png"
+            },
+            "widgets": {
+              "cancel": {
+                "text": "Cancel",
+                "left": 469,
+                "top": 517,
+                "width": 42,
+                "height": 11,
+                "blue_region": null
+              },
+              "print": {
+                "text": "Print",
+                "left": 566,
+                "top": 519,
+                "width": 29,
+                "height": 9,
+                "blue_region": null
+              },
+              "queue": {
+                "text": "Atomqualification",
+                "left": 46,
+                "top": 140,
+                "width": 116,
+                "height": 13,
+                "blue_region": [
+                  13,
+                  135,
+                  622,
+                  158
+                ]
+              }
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "9bcf5b77a1faa96ec51d8f70f64a5cb8ae7d34eab8c7b1e7ca8b549ec255283b",
+          "path_characters": 141
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "61e02a55d0d3545ceb9f800fc38b5c0977212ffd27b8b8d5f16ca1df78bc12ab"
+        },
+        "pdf": {
+          "bytes": 362385,
+          "sha256": "6b5afc9a1bbf5593989cb506a07b84b2b7023fd7f15e4dde2e2a15afd58334ec"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "printer": {
+          "name": "AtomQualification",
+          "cups_default": "system default destination: AtomQualification",
+          "state": "3"
+        },
+        "real_print_cancel_preserved_artifacts_pdf_and_queue": true,
+        "real_print_completed_local_job": {
+          "bytes": 348495,
+          "sha256": "d8c98ad0ccd9d139deafe0fac5b075d3def4513d74c82fdbe160999e86685511",
+          "rendered_project_and_run_labels": true
+        },
+        "printed_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\n[none]                               Type 3            Custom           yes no  yes     42  0\n[none]                               Type 3            Custom           yes no  yes    265  0\n[none]                               Type 3            Custom           yes no  yes    278  0\n[none]                               Type 3            Custom           yes no  yes    360  0\n[none]                               Type 3            Custom           yes no  yes    276  0\n[none]                               Type 3            Custom           yes no  yes    370  0\n[none]                               Type 3            Custom           yes no  yes    371  0\n[none]                               Type 3            Custom           yes no  yes    367  0\n[none]                               Type 3            Custom           yes no  yes    423  0\n[none]                               Type 3            Custom           yes no  yes    428  0\n[none]                               Type 3            Custom           yes no  yes    425  0\n[none]                               Type 3            Custom           yes no  yes    427  0\n[none]                               Type 3            Custom           yes no  yes    508  0\n[none]                               Type 3            Custom           yes no  yes    513  0\n[none]                               Type 3            Custom           yes no  yes    510  0\n[none]                               Type 3            Custom           yes no  yes    511  0\n[none]                               Type 3            Custom           yes no  yes    512  0\n[none]                               Type 3            Custom           yes no  yes    532  0\n[none]                               Type 3            Custom           yes no  yes    533  0\n[none]                               Type 3            Custom           yes no  yes    529  0\n[none]                               Type 3            Custom           yes no  yes    535  0\n[none]                               Type 3            Custom           yes no  yes    531  0\n[none]                               Type 3            Custom           yes no  yes    534  0\n[none]                               Type 3            Custom           yes no  yes    566  0\n[none]                               Type 3            Custom           yes no  yes    564  0\n[none]                               Type 3            Custom           yes no  yes    568  0\n[none]                               Type 3            Custom           yes no  yes    562  0\n[none]                               Type 3            Custom           yes no  yes    563  0\n[none]                               Type 3            Custom           yes no  yes    560  0\n[none]                               Type 3            Custom           yes no  yes    561  0\n[none]                               Type 3            Custom           yes no  yes    577  0\n[none]                               Type 3            Custom           yes no  yes    581  0\n[none]                               Type 3            Custom           yes no  yes    583  0\n[none]                               Type 3            Custom           yes no  yes    580  0\n[none]                               Type 3            Custom           yes no  yes    575  0\n[none]                               Type 3            Custom           yes no  yes    578  0\n[none]                               Type 3            Custom           yes no  yes    576  0\n[none]                               Type 3            Custom           yes no  yes    579  0\n[none]                               Type 3            Custom           yes no  yes    594  0\n[none]                               Type 3            Custom           yes no  yes    590  0\n[none]                               Type 3            Custom           yes no  yes    593  0\n[none]                               Type 3            Custom           yes no  yes    591  0\n[none]                               Type 3            Custom           yes no  yes    592  0\n[none]                               Type 3            Custom           yes no  yes    589  0\n",
+        "printed_text": {
+          "characters": 13121,
+          "sha256": "12e15298d14529eb9995c38cd033fdfd879fa87a2b909246500684a4d9b59107",
+          "project_label_recovered": false,
+          "run_label_recovered": false
+        },
+        "printed_visual": {
+          "characters": 948,
+          "sha256": "417e22fe41d15be870bfc1216c48f32d5b44c85dc06f46ede5d6183ffb04b2fa",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        },
+        "file_status_before_quit": [
+          {
+            "id": "project-4840a61c-39b9-4e8a-a2f7-745d93ad86c5",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-a7db8198-37c3-4286-97cf-da49e5e0dcd0",
+            "path": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-09ee1ca2-01a2-4dd5-af04-3073718ac5ee",
+            "path": "/tmp/atom-native-surfaces-eZDvP8/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "result": "PASS"
+      }
+    },
+    "wayland": {
+      "raw_json_sha256": "e136b1d21fcc02371ad509a0fe793a4da1b2151724c828819c7d71ed5f8f8e19",
+      "portal_api_response": "(<uint32 3>,)",
+      "receipt": {
+        "source_commit": "37bb6997575b8f217cf5189aa1864ce1269458d5",
+        "source_dirty": false,
+        "reference": {
+          "platform": "linux",
+          "architecture": "x64",
+          "kernel": "7.0.0-1018-aws",
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "logical_cpus": 4,
+          "memory_bytes": 16464277504,
+          "node": "v24.22.3"
+        },
+        "platform": "linux",
+        "arch": "x64",
+        "session": "wayland",
+        "scope": "Installed production app; GTK file choosers via AT-SPI, Print controls via owned compositor pixels/native input and a local CUPS-PDF queue; no chooser response or Electron dialog method replacement. Headless session, not graphical installer or physical printer qualification.",
+        "dialogs": [
+          {
+            "pid": 6588,
+            "title": "Export project copy",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Current planning inputs.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Open A.T.O.M project",
+            "operation": "open",
+            "button": "Select",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Legacy Scenario — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "PathBar Layer",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "scroll pane"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Recent",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Save A.T.O.M project",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "list item"
+              },
+              {
+                "name": "Browse Header Stack",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "PathBar Layer",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "scroll pane"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Save A.T.O.M project",
+            "operation": "cancel",
+            "button": "Cancel",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Cancelled — must not exist.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "PathBar Layer",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "scroll pane"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "270.8 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Open A.T.O.M project",
+            "operation": "cancel",
+            "button": "Cancel",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Recent",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Open A.T.O.M project",
+            "operation": "open",
+            "button": "Select",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "",
+                "role": "panel"
+              },
+              {
+                "name": "Create Folder",
+                "role": "toggle button"
+              },
+              {
+                "name": "Files",
+                "role": "table"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "",
+                "role": "scroll bar"
+              },
+              {
+                "name": "Remote location — only searching the current folder",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "201.4 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "139.1 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "270.8 kB",
+                "role": "table cell"
+              },
+              {
+                "name": "Program",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Recent",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Current planning inputs.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Legacy Scenario — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Save A.T.O.M report",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Türkçe retained report — çığ.md",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Save A.T.O.M report",
+            "operation": "save",
+            "button": "Save",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Türkçe report — çığ.pdf",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6588,
+            "title": "Save A.T.O.M report",
+            "operation": "cancel",
+            "button": "Cancel",
+            "target": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Cancelled — must not exist.pdf",
+            "native_widgets_only": true,
+            "tree": [
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "",
+                "role": "filler"
+              },
+              {
+                "name": "Native home — çığ spaces",
+                "role": "toggle button"
+              },
+              {
+                "name": "atom-native-surfaces-e31HXF",
+                "role": "toggle button"
+              },
+              {
+                "name": "tmp",
+                "role": "toggle button"
+              },
+              {
+                "name": "File System Root",
+                "role": "toggle button"
+              },
+              {
+                "name": "Up Path",
+                "role": "push button"
+              },
+              {
+                "name": "Down Path",
+                "role": "push button"
+              },
+              {
+                "name": "Name",
+                "role": "table column header"
+              },
+              {
+                "name": "Size",
+                "role": "table column header"
+              },
+              {
+                "name": "Type",
+                "role": "table column header"
+              },
+              {
+                "name": "Modified",
+                "role": "table column header"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Home",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "atom",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "New bookmark",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "Add",
+                "role": "icon"
+              },
+              {
+                "name": "Other Locations",
+                "role": "label"
+              },
+              {
+                "name": "",
+                "role": "icon"
+              },
+              {
+                "name": "",
+                "role": "push button"
+              },
+              {
+                "name": "Spinner",
+                "role": "animation"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "Documents — Türkçe uzun klasör with spaces",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "cache",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "config",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "data",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "",
+                "role": "table cell"
+              },
+              {
+                "name": "state",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              },
+              {
+                "name": "09‎∶48",
+                "role": "table cell"
+              }
+            ]
+          },
+          {
+            "pid": 6681,
+            "title": "Print",
+            "operation": "cancel",
+            "button": "Cancel",
+            "method": "Observed compositor pixels and OCR bounds",
+            "input_method": "Native Wayland Mutter RemoteDesktop pointer click",
+            "native_widgets_only": true,
+            "capture": {
+              "method": "Mutter ScreenCast/PipeWire compositor pixels",
+              "width": 1440,
+              "height": 900,
+              "bytes": 153314,
+              "sha256": "f84a872a39b845480c7e14d425fc21dda528556d4410eec611107cf3924d8c38",
+              "file": "native-print-cancel.png"
+            },
+            "widgets": {
+              "cancel": {
+                "text": "Cancel",
+                "left": 399,
+                "top": 215,
+                "width": 47,
+                "height": 11,
+                "blue_region": null
+              },
+              "print": {
+                "text": "Print",
+                "left": 1000,
+                "top": 215,
+                "width": 32,
+                "height": 11,
+                "blue_region": [
+                  975,
+                  204,
+                  1058,
+                  238
+                ]
+              },
+              "queue": {
+                "text": "AtomQualification",
+                "left": 421,
+                "top": 350,
+                "width": 130,
+                "height": 13,
+                "blue_region": [
+                  388,
+                  344,
+                  1051,
+                  368
+                ]
+              }
+            }
+          },
+          {
+            "pid": 6681,
+            "title": "Print",
+            "operation": "print",
+            "button": "Print",
+            "method": "Observed compositor pixels and OCR bounds",
+            "input_method": "Native Wayland Mutter RemoteDesktop pointer click",
+            "native_widgets_only": true,
+            "capture": {
+              "method": "Mutter ScreenCast/PipeWire compositor pixels",
+              "width": 1440,
+              "height": 900,
+              "bytes": 153012,
+              "sha256": "cf2892def5be4b8cd10a53f1be53b989d49fc6e08268c02e4595883e9c724c35",
+              "file": "native-print-print.png"
+            },
+            "widgets": {
+              "cancel": {
+                "text": "Cancel",
+                "left": 399,
+                "top": 215,
+                "width": 47,
+                "height": 11,
+                "blue_region": null
+              },
+              "print": {
+                "text": "Print",
+                "left": 1000,
+                "top": 215,
+                "width": 32,
+                "height": 11,
+                "blue_region": [
+                  975,
+                  204,
+                  1058,
+                  238
+                ]
+              },
+              "queue": {
+                "text": "AtomQualification",
+                "left": 421,
+                "top": 350,
+                "width": 130,
+                "height": 13,
+                "blue_region": [
+                  388,
+                  344,
+                  1051,
+                  368
+                ]
+              }
+            }
+          }
+        ],
+        "rf_posts": [
+          "/api/analyze-sector"
+        ],
+        "saved_project": {
+          "bytes": 270782,
+          "sha256": "5b633d7c42177ab91978db770409fc4435b64c4c8b4d2bc72194d0f622f17245",
+          "path_characters": 141
+        },
+        "initial_save_workspace_changes": [],
+        "original_file_contains_legacy_scenario_without_domain_metadata": true,
+        "project_save_open_cancellation_preserved_workspace_bytes_and_association": true,
+        "opened_same_file_identity_and_bytes": true,
+        "markdown_saved_exact_retained_hash": {
+          "bytes": 14515,
+          "sha256": "c97919dc5b98b1addd5b502a0610c631fc524426a655e71eaa975a78712266e8"
+        },
+        "pdf": {
+          "bytes": 362367,
+          "sha256": "e8a1746e2a0d3df3ad365b2fae1d8bf301e6111bd74812d911e8153e28a0fccd"
+        },
+        "saved_pdf_unicode_text_preserved": true,
+        "report_cancellation_preserved_retained_artifacts_and_saved_pdf": true,
+        "printer": {
+          "name": "AtomQualification",
+          "cups_default": "system default destination: AtomQualification",
+          "state": "3"
+        },
+        "real_print_cancel_preserved_artifacts_pdf_and_queue": true,
+        "real_print_completed_local_job": {
+          "bytes": 347055,
+          "sha256": "cac5b8dd43029a932ea83c466010f3cc5755f3d76efad9ce5baeab230bb8f7ed",
+          "rendered_project_and_run_labels": true
+        },
+        "printed_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\n[none]                               Type 3            Custom           yes no  yes     42  0\n[none]                               Type 3            Custom           yes no  yes    270  0\n[none]                               Type 3            Custom           yes no  yes    272  0\n[none]                               Type 3            Custom           yes no  yes    364  0\n[none]                               Type 3            Custom           yes no  yes    360  0\n[none]                               Type 3            Custom           yes no  yes    363  0\n[none]                               Type 3            Custom           yes no  yes    425  0\n[none]                               Type 3            Custom           yes no  yes    420  0\n[none]                               Type 3            Custom           yes no  yes    422  0\n[none]                               Type 3            Custom           yes no  yes    424  0\n[none]                               Type 3            Custom           yes no  yes    510  0\n[none]                               Type 3            Custom           yes no  yes    505  0\n[none]                               Type 3            Custom           yes no  yes    507  0\n[none]                               Type 3            Custom           yes no  yes    508  0\n[none]                               Type 3            Custom           yes no  yes    509  0\n[none]                               Type 3            Custom           yes no  yes    529  0\n[none]                               Type 3            Custom           yes no  yes    530  0\n[none]                               Type 3            Custom           yes no  yes    532  0\n[none]                               Type 3            Custom           yes no  yes    526  0\n[none]                               Type 3            Custom           yes no  yes    531  0\n[none]                               Type 3            Custom           yes no  yes    528  0\n[none]                               Type 3            Custom           yes no  yes    561  0\n[none]                               Type 3            Custom           yes no  yes    557  0\n[none]                               Type 3            Custom           yes no  yes    562  0\n[none]                               Type 3            Custom           yes no  yes    559  0\n[none]                               Type 3            Custom           yes no  yes    560  0\n[none]                               Type 3            Custom           yes no  yes    566  0\n[none]                               Type 3            Custom           yes no  yes    563  0\n[none]                               Type 3            Custom           yes no  yes    576  0\n[none]                               Type 3            Custom           yes no  yes    573  0\n[none]                               Type 3            Custom           yes no  yes    574  0\n[none]                               Type 3            Custom           yes no  yes    577  0\n[none]                               Type 3            Custom           yes no  yes    575  0\n[none]                               Type 3            Custom           yes no  yes    579  0\n[none]                               Type 3            Custom           yes no  yes    581  0\n[none]                               Type 3            Custom           yes no  yes    578  0\n[none]                               Type 3            Custom           yes no  yes    590  0\n[none]                               Type 3            Custom           yes no  yes    587  0\n[none]                               Type 3            Custom           yes no  yes    588  0\n[none]                               Type 3            Custom           yes no  yes    592  0\n[none]                               Type 3            Custom           yes no  yes    591  0\n[none]                               Type 3            Custom           yes no  yes    589  0\n",
+        "printed_text": {
+          "characters": 13123,
+          "sha256": "222066075ebd891a9c48d81ae76c7cf6aebae7b4b510aa40ef45ee8c2b5baba6",
+          "project_label_recovered": false,
+          "run_label_recovered": false
+        },
+        "printed_visual": {
+          "characters": 948,
+          "sha256": "5b37c5c597a481ad1d9039749af2701b5bc0de07594f204387f4caa44ae2290b",
+          "project_label_recovered": true,
+          "run_label_recovered": true,
+          "report_title_recovered": true
+        },
+        "file_status_before_quit": [
+          {
+            "id": "project-c432fe13-64f2-420e-a17e-e7846bc14e00",
+            "path": null,
+            "name": null,
+            "dirty": true
+          },
+          {
+            "id": "project-3a0751cc-7edc-4999-9b46-0a6b1ec18944",
+            "path": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          },
+          {
+            "id": "project-0ba1357a-dd98-41f7-ab58-cf24b13abdd0",
+            "path": "/tmp/atom-native-surfaces-e31HXF/Native home — çığ spaces/Documents — Türkçe uzun klasör with spaces/Çankaya Ağ Planı — çığ.atom-project.json",
+            "name": "Çankaya Ağ Planı — çığ.atom-project.json",
+            "dirty": false
+          }
+        ],
+        "original_project_changes": [],
+        "ordinary_quit_and_owned_process_cleanup": true,
+        "result": "PASS"
+      }
+    }
+  }
+}

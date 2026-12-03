@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { waitForRuntime } from "./runtime-wait.mjs";
 import { sleep, sha256 } from "./qualification-support.mjs";
 import { exportProjectFile } from "../../frontend-react/src/utils/projectStore.js";
+import { observeNativePrint } from "./fresh-gnome-print-observation.mjs";
 
 export async function freshNativeFiles({ transport, scratch, sourceCommit, version, evidence }) {
   const root = path.join(scratch, "native-surfaces"), home = path.join(root, "Native home — çığ spaces"), documents = path.join(root, "Documents — çığ");
@@ -14,7 +15,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
   const env = { ...process.env, HOME: home, PATH: "/usr/bin:/bin", XDG_DATA_HOME: path.join(home, "data"), XDG_CONFIG_HOME: path.join(home, "config"), XDG_CACHE_HOME: path.join(home, "cache"), XDG_STATE_HOME: path.join(home, "state") };
   delete env.ELECTRON_RUN_AS_NODE;
   Object.assign(evidence, { result: "FAIL", scope: "Actual fresh GNOME-installed app and real GTK/GNOME file portal; Project Open/Save/cancellation, Unicode Save PDF, actual Print cancellation and completed local virtual-printer report output. No supplied chooser or Print response. Physical paper and full D11 acceptance remain separate.", dialogs: [], rf_posts: [] });
-  let app, page, owned = [];
+  let app, page, owned = [], nativePID;
   async function until(predicate, message, timeout = 30_000) {
     const deadline = Date.now() + timeout;
     while (Date.now() < deadline) { if (await predicate()) return; await sleep(50); }
@@ -103,7 +104,10 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     assert.ok(savedText.includes("Çankaya Ağ Planı") && savedText.includes("Simulation Run"));
     evidence.saved_pdf_unicode_text_preserved = true;
     evidence.phase = "actual native Print cancellation";
+    await app.evaluate(observeNativePrint);
     const appPID = await app.evaluate(() => process.pid);
+    nativePID = appPID;
+    evidence.native_environment = await transport.nativeEnvironment(appPID);
     evidence.printers = await app.evaluate(async ({ BrowserWindow }) => (await BrowserWindow.getAllWindows()[0].webContents.getPrintersAsync()).map((printer) => ({ name: printer.name, status: printer.status })));
     assert.ok(evidence.printers.some((printer) => printer.name === "AtomQualification"));
     const beforePrint = await transport.printerState();
@@ -136,6 +140,7 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     retainedAfterPrint = await artifacts();
     for (const artifact of retainedArtifacts) assert.ok(retainedAfterPrint.some((row) => row.id === artifact.id && row.hash === artifact.hash));
     evidence.native_print_actions_preserved_retained_artifacts = true;
+    evidence.print_observations = await app.evaluate(() => globalThis.__atomFreshPrintObservations || []);
     await command("atom-project-save"); await settledDialog(); await until(() => clean(copy), "Final native Save did not finish clean");
     await until(async () => (await states()).filter((state) => state.path).every((state) => !state.dirty), "Associated files did not all finish hashing clean");
     assert.equal(sha256(await fs.readFile(file)), sha256(saved)); assert.deepEqual(evidence.rf_posts, ["/api/analyze-sector"]);
@@ -149,6 +154,8 @@ export async function freshNativeFiles({ transport, scratch, sourceCommit, versi
     app = null; await transport.assertExited(owned); evidence.ordinary_quit_and_owned_exit = true; evidence.result = "PASS";
   } catch (error) {
     evidence.failure = error.message;
+    if (app) evidence.print_observations = await app.evaluate(() => globalThis.__atomFreshPrintObservations || []).catch(() => []);
+    if (nativePID) evidence.native_environment_after_print_failure = await transport.nativeEnvironment(nativePID).catch(() => ({ unavailable: true }));
     evidence.failure_frame = await transport.captureFailureFrame().catch(() => ({ captured: false }));
     throw error;
   } finally {

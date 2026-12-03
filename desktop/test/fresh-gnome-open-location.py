@@ -7,6 +7,13 @@ from pathlib import Path
 import subprocess
 
 
+def observe_location_text(png):
+    # Automatic layout retains GNOME's orange Select button in the observed
+    # X11 frame; sparse mode 11 drops it even though the dialog is complete.
+    return subprocess.run(["tesseract", str(png), "stdout", "--psm", "3"],
+                          capture_output=True, text=True, timeout=10, check=True).stdout
+
+
 def send_location_shortcut(qmp, observed, title):
     required = {"cancel", "select", "atom"}
     titles = {"Open A.T.O.M project": {"open", "project"},
@@ -35,9 +42,7 @@ def main():
     assert image.size == (1600, 1200), "Unexpected owned guest display geometry"
     png = transport / "open-location.png"
     image.save(png)
-    observed = subprocess.run(["tesseract", str(png), "stdout", "--psm", "11"],
-                              capture_output=True, text=True, timeout=10, check=True)
-    print(json.dumps(send_location_shortcut(qmp, observed.stdout, args.title)))
+    print(json.dumps(send_location_shortcut(qmp, observe_location_text(png), args.title)))
 
 
 if __name__ == "__main__":

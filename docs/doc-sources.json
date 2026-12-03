@@ -2741,6 +2741,14 @@
     "docs/assets/desktop-fresh-gnome-x11-stale-tree-attempt.json": {
       "classification": "HISTORICAL AUDIT / QUALIFICATION",
       "reason": "Exact-source fresh GNOME X11 baseline passes, but a transient negative accessibility length fails before any Install action; no app qualification."
+    },
+    "docs/assets/desktop-fresh-gnome-print-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh Wayland installation/default launch/Open/Unicode PDF pass followed by failed Print before native input; command/control arguments redacted, no full D11 acceptance."
+    },
+    "docs/assets/desktop-fresh-gnome-x11-open-observation-attempt.json": {
+      "classification": "HISTORICAL AUDIT / QUALIFICATION",
+      "reason": "Exact-source fresh X11 installation/default launch/full supporting network/Save/cancellation pass followed by a native Open OCR guard failure; no full D11 acceptance."
     }
   }
 }

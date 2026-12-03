@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location("fresh_print", Path(__file__).with_name("fresh-gnome-print-cancel.py"))
 driver = importlib.util.module_from_spec(spec)
@@ -11,6 +13,17 @@ location_spec.loader.exec_module(location)
 
 
 class TabletInputTest(unittest.TestCase):
+    def test_location_ocr_keeps_the_visible_orange_select_control(self):
+        def observe(command, **_kwargs):
+            # The retained X11 frame drops Select in sparse mode 11.
+            text = "Open A.T.O.M project Cancel" + (" Select" if command[-1] == "3" else "")
+            return SimpleNamespace(stdout=text)
+        with mock.patch.object(location.subprocess, "run", side_effect=observe):
+            text = location.observe_location_text(Path("owned-native-frame.png"))
+        calls, qmp = self.fixture()
+        location.send_location_shortcut(qmp, text, "Open A.T.O.M project")
+        self.assertEqual(len(calls), 1)
+
     def test_location_shortcut_requires_the_actual_native_title_and_select_cancel_controls(self):
         calls, qmp = self.fixture()
         for title, observed in [("Open A.T.O.M project", "Open A.T.O.M project Select Cancel"),

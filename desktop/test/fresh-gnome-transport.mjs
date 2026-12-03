@@ -7,7 +7,7 @@ import net from "node:net";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launchNative } from "./native-launch.mjs";
-import { nativeChooserFailure } from "./qualification-support.mjs";
+import { nativeChooserFailure, nativePrintFailure } from "./qualification-support.mjs";
 import { runNativeChooser } from "./fresh-gnome-chooser-transport.mjs";
 
 import { guestDisplayArguments, ozoneArgument, validateGuestArguments } from "./fresh-gnome-session.mjs";
@@ -187,6 +187,29 @@ image.save(p['output'])
 print(json.dumps({'captured':True,'scope':'Owned VM passive native failure frame before app cleanup','display_pixels':{'width':1600,'height':1200},'input_requests':0}))`],
         { input: JSON.stringify({ transport: config.transport, output, source }) + "\n", encoding: "utf8", timeout: 15_000, maxBuffer: 4096 }));
     },
+    async nativeEnvironment(appPID) {
+      assert.ok(Number.isSafeInteger(appPID) && appPID > 0);
+      return JSON.parse(remotePython(config, `import json,os,pathlib,sys
+from gi.repository import Gio
+pid=json.loads(sys.stdin.readline()); process=pathlib.Path('/proc/%s'%pid)
+assert process.stat().st_uid==os.getuid()
+executable=(process/'exe').resolve(strict=True)
+assert str(executable)=='${guestExecutable}' and executable.stat().st_uid==0
+libraries=set()
+for line in (process/'maps').read_text().splitlines():
+ name=pathlib.Path(line.split()[-1]).name
+ if name.startswith(('libgtk-','libgdk-')) and '.so' in name: libraries.add(name)
+source=Gio.SettingsSchemaSource.get_default(); schemas={}
+for name,keys in [('org.gnome.desktop.interface',['font-antialiasing','font-hinting','font-rgba-order']),('org.gnome.settings-daemon.plugins.xsettings',['antialiasing','hinting','rgba-order'])]:
+ schema=source.lookup(name,True) if source else None
+ schemas[name]={'present':schema is not None,'keys':{key:bool(schema and schema.has_key(key)) for key in keys}}
+modules=[]
+for major in ['3.0','4.0']:
+ root=pathlib.Path('/usr/lib/x86_64-linux-gnu/gtk-'+major)
+ for module in root.glob('*/printbackends/*cups*.so'):
+  if module.is_file() and module.stat().st_uid==0: modules.append(str(module.relative_to(root.parent)))
+print(json.dumps({'loaded_gtk_libraries':sorted(libraries),'schema_key_presence':schemas,'installed_cups_backend_modules':sorted(modules)}))`, appPID));
+    },
     async printAction(appPID, action = "cancel") {
       assert.ok(Number.isSafeInteger(appPID) && appPID > 0);
       assert.ok(["cancel", "print"].includes(action));
@@ -196,7 +219,9 @@ assert process.stat().st_uid==os.getuid()
 executable=(process/'exe').resolve(strict=True)
 assert str(executable)=='${guestExecutable}' and executable.stat().st_uid==0`, appPID);
       const driver = path.join(path.dirname(fileURLToPath(import.meta.url)), "fresh-gnome-print-cancel.py");
-      return JSON.parse(execFileSync("python3", [driver, "--control", file, "--action", action], { encoding: "utf8", timeout: 90_000, maxBuffer: 128 * 1024 }));
+      try {
+        return JSON.parse(execFileSync("python3", [driver, "--control", file, "--action", action], { encoding: "utf8", timeout: 90_000, maxBuffer: 128 * 1024 }));
+      } catch (error) { throw new Error(nativePrintFailure(error)); }
     },
     async printerState(destination = null) {
       const root = path.join(config.share, "native-surfaces");

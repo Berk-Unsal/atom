@@ -7,7 +7,7 @@ RUN npm ci
 COPY frontend-react/ ./
 RUN npm run build
 
-FROM golang:1.26.10-alpine@sha256:5cb67f19c5e7994dcb80c074f7cfca8aeeada45bbdca035f73df269cefdcce61 AS backend-build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS backend-build
 WORKDIR /src/backend-go
 
 ARG VERSION
